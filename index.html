@@ -137,8 +137,8 @@
   .menu-sec{display:flex;align-items:center;gap:1.5cqw;font-size:1.52cqw;font-weight:700;letter-spacing:.29em;text-indent:.29em;text-transform:uppercase;color:#8a6d3b;margin:1.35cqw 0 .65cqw}
   .menu-sec::before,.menu-sec::after{content:"";flex:1;height:1px;background:rgba(138,109,59,.42)}
   .menu-list{list-style:none;text-align:left}
-  .menu-list li{display:flex;align-items:baseline;gap:1.15cqw;padding:.58cqw 0}
-  .menu-drink{font-family:var(--serif);font-size:2.62cqw;font-weight:600;line-height:1.04;white-space:nowrap}
+  .menu-list li{display:flex;align-items:baseline;gap:1.15cqw;padding:.42cqw 0}
+  .menu-drink{font-family:var(--serif);font-size:2.42cqw;font-weight:600;line-height:1.04;white-space:nowrap}
   .menu-ing{display:block;font-family:var(--sans);font-size:1.66cqw;color:#6f5d45;line-height:1.28;margin-top:.3cqw;white-space:normal}
   .menu-dots{flex:1;min-width:2.4cqw;height:.42cqw;transform:translateY(-.62cqw);background-image:radial-gradient(circle,#b49b6d 0 .16cqw,transparent .19cqw);background-size:.88cqw .42cqw;background-repeat:repeat-x;background-position:left bottom}
   .menu-price{font-family:var(--serif);font-size:2.58cqw;font-weight:600;color:#6d5327;white-space:nowrap}
@@ -171,7 +171,7 @@
   .poster-sun{width:11.1cqw;height:11.1cqw;margin:1.85cqw auto 1.45cqw;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffb35c,#d84f2a 72%);box-shadow:0 0 4.2cqw rgba(216,79,42,.34);position:relative;flex:none}
   .poster-kicker{text-align:center;font-size:1.42cqw;font-weight:700;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:#8a6d3b;white-space:nowrap;line-height:1.25}
   .poster-title{text-align:center;font-family:var(--serif);font-weight:600;font-size:7.45cqw;line-height:.96;letter-spacing:.035em;margin:1.1cqw 0 1.45cqw;white-space:nowrap}
-  .poster-title .outline{display:block;color:transparent;-webkit-text-stroke:1px #1d1a2e}
+  .poster-title .outline{display:block;color:#b03a20}
   .poster-date{display:flex;justify-content:center;align-items:center;gap:1.7cqw;font-size:1.58cqw;font-weight:700;letter-spacing:.17em;text-transform:uppercase;white-space:nowrap;line-height:1.25}
   .poster-date::before,.poster-date::after{content:"";width:3.6cqw;height:1px;background:#c9a24b;flex:none}
   .poster-lineup{margin-top:1.75cqw;border-top:1px solid rgba(29,26,46,.34);padding-top:1.45cqw;text-align:center}
@@ -181,9 +181,6 @@
   .poster-foot{margin-top:auto;padding-top:1.6cqw;border-top:1px solid rgba(29,26,46,.22);display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}
   .poster-venue{font-size:1.34cqw;line-height:1.42;letter-spacing:.1em;text-transform:uppercase;color:#4c4638;white-space:nowrap}
   .poster-venue strong{display:block;font-size:1.62cqw;color:#1d1a2e;letter-spacing:.16em}
-  .barcode-wrap{text-align:center;flex:none}
-  .barcode{width:10.5cqw;height:3.7cqw;background:repeating-linear-gradient(90deg,#1d1a2e 0 .42cqw,transparent .42cqw .74cqw,#1d1a2e .74cqw .98cqw,transparent .98cqw 1.55cqw)}
-  .barcode-num{margin-top:.35cqw;font-size:1.05cqw;letter-spacing:.24em;color:#4c4638;white-space:nowrap}
   .glass-shine{position:absolute;z-index:8;inset:-20% -45%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.12) 49%,rgba(255,255,255,.03) 54%,transparent 61%);transform:translateX(-38%);animation:shine 7s ease-in-out infinite}
   @keyframes shine{0%,55%{transform:translateX(-38%)}78%,100%{transform:translateX(38%)}}
   @media (max-width:820px){.poster{height:79%;top:10.5%}.tape.tl,.tape.tr{top:11.6%}}
@@ -254,7 +251,7 @@
   @media (max-width:820px){.sign-board{top:16%}.facade-door{height:31%}.facade-window{height:25.5%;bottom:25%}.facade-sill{bottom:23.1%}}
 
 
-:root{--bg:#12100d;--bg2:#171410;--panel:#1c1813;--cream:#f2ead9;--muted:#b9ac94;--faint:#9a8d74;--gold:#c9a24b;--gold-soft:#d9bc77;--line:rgba(201,162,75,.18);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+:root{--bg:#12100d;--bg2:#171410;--panel:#1c1813;--cream:#f2ead9;--muted:#c9bda4;--faint:#b7a98d;--gold:#c9a24b;--gold-soft:#d9bc77;--line:rgba(201,162,75,.18);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -274,7 +271,7 @@ nav a:hover,nav a.active{color:var(--gold-soft)}
 @media(max-width:640px){nav{gap:16px}.brand-sub{display:none}.brand-name{font-size:20px}nav a{font-size:11px}}
 .hero{padding:142px 0 64px;position:relative}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 340px at 85% 0%,rgba(201,162,75,.12),transparent 65%)}
-.eyebrow{font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-soft);display:flex;align-items:center;gap:14px;margin-bottom:24px}
 .eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,6.6vw,72px);line-height:1.05;max-width:14ch}
 h1 em,h2 em{font-style:italic;color:var(--gold-soft)}
@@ -302,7 +299,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.4vw,46px);lin
 .scene-time{font-size:12px;letter-spacing:.28em;color:var(--gold);margin-bottom:6px}
 .scene-copy h3{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.15;margin:0}
 .scene-copy p{color:var(--muted);font-size:15px;margin-top:6px;max-width:none;line-height:1.5}
-.scene-tag{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.scene-tag{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
 @media(max-width:820px){.night{grid-template-columns:1fr;gap:48px}}
 /* servizi */
 .services{margin-top:36px;border-top:1px solid var(--line)}
@@ -360,6 +357,29 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
 
 
+/* hero: prova visiva */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:56px;align-items:center;position:relative}
+.hero-visual{position:relative;min-height:430px}
+.mini{position:absolute;border:1px solid rgba(201,162,75,.35);border-radius:18px;box-shadow:0 28px 60px rgba(0,0,0,.45);overflow:hidden}
+.mini-poster{right:34%;top:8px;width:46%;aspect-ratio:3/4.1;background:linear-gradient(170deg,#f7edd8,#eadfc6);color:#1d1a2e;padding:22px 18px;transform:rotate(-4deg);text-align:center}
+.mini-poster small{font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#6d5327}
+.mini-sun{width:54px;height:54px;margin:18px auto 12px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffb35c,#d84f2a 72%)}
+.mini-poster strong{display:block;font-family:var(--serif);font-size:34px;line-height:.95;letter-spacing:.03em}
+.mini-poster strong span{color:#b03a20}
+.mini-poster em{display:block;margin-top:14px;font-style:normal;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.mini-menu{right:2%;top:74px;width:42%;aspect-ratio:3/4;background:linear-gradient(160deg,#f9f1de,#e9d8b8);color:#2a2118;padding:24px 20px;transform:rotate(3.5deg);text-align:center}
+.mini-menu strong{font-family:var(--serif);font-size:30px;letter-spacing:.28em;text-indent:.28em}
+.mini-menu small{display:block;margin:4px 0 18px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#8a6d3b}
+.mini-menu i{display:block;height:1px;background:rgba(138,109,59,.35);margin:13px 0}
+.mini-menu span{display:flex;justify-content:space-between;font-family:var(--serif);font-size:16px;font-weight:600}
+.mini-phone{right:27%;bottom:0;width:31%;aspect-ratio:9/16.5;background:#111;border:2px solid #55504a;border-radius:30px;padding:7px;transform:rotate(-2deg)}
+.mini-phone-in{height:100%;border-radius:24px;background:linear-gradient(165deg,#f6e3bd,#cd743e);color:#fff7e8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+.mini-phone-in small{font-size:8px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.mini-phone-in strong{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1;margin-top:8px}
+.hero-caption{position:absolute;right:2%;bottom:8px;color:var(--faint);font-size:12px;letter-spacing:.08em}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}.hero-visual{min-height:360px;max-width:560px;width:100%}}
+@media(max-width:480px){.hero-visual{min-height:310px}.mini-poster{right:36%}.mini-menu{top:58px}.mini-phone{right:25%}.hero-caption{display:none}}
+
 /* Napoli + mobile + compattezza */
 .wrap{max-width:1200px;padding:0 clamp(20px,4vw,40px)}
 .hero-sub{max-width:58ch}
@@ -370,7 +390,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 .launch-list li{padding-left:20px;position:relative}
 .launch-list li::before{content:"—";position:absolute;left:0;color:var(--gold)}
 .launch-list strong{color:var(--cream);font-weight:500}
-.frame{background:linear-gradient(160deg,rgba(201,162,75,.09),rgba(201,162,75,.02));border:1px solid rgba(201,162,75,.4);outline:1px dashed rgba(201,162,75,.35);outline-offset:-8px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.frame{background:linear-gradient(160deg,rgba(201,162,75,.07),rgba(201,162,75,.015));border:1px solid rgba(201,162,75,.32);outline:1px dashed rgba(201,162,75,.28);outline-offset:-7px;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .frame p{color:var(--muted);max-width:16ch}
 .faq details p{max-width:78ch}
 .zone strong{color:var(--cream);font-weight:500}
@@ -420,13 +440,18 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 <nav><a href="#lavori">Lavori</a><a href="#servizi">Servizi</a><a href="#contatti">Contatti</a></nav>
 </div></header>
 <main id="top">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Ciao, siamo LUME · Grafica per bar e locali a Napoli</p>
 <h1>Il tuo locale merita di essere <em>notato</em>.</h1>
 <p class="hero-sub">Locandine, menu, post e loghi: <strong>le cose che la gente guarda prima di entrare</strong>. Le disegniamo noi, perché chi passa si fermi e scelga te.</p>
-<div class="hero-links"><a class="btn solid" href="#lavori">Guarda i lavori</a><a class="btn" href="#come">Come funziona</a><span class="hero-note">A Napoli e online ovunque.</span></div>
+<div class="hero-links"><a class="btn solid" href="#lavori">Guarda i lavori</a><a class="btn" href="#contatti">Scrivici</a><span class="hero-note">Ti risponde uno di noi. Nessun impegno.</span></div>
 <p class="for-who"><b>Per chi</b><span>Bar · Cocktail bar · Enoteche · Osterie · Club · Pizzerie</span></p>
-</div></section>
+</div><div class="hero-visual" aria-hidden="true">
+<div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Sabato 19 dicembre</em></div>
+<div class="mini mini-menu"><strong>VELA</strong><small>Menu cocktail</small><span>Spritz <b>7 €</b></span><i></i><span>Negroni <b>9 €</b></span><i></i><span>Signature <b>12 €</b></span></div>
+<div class="mini mini-phone"><div class="mini-phone-in"><small>Vela · Terrazza</small><strong>Aperitivo<br>in terrazza</strong></div></div>
+<p class="hero-caption">Bozze di stile, non lavori di clienti.</p>
+</div></div></section>
 
 <section class="section alt" id="lavori"><div class="wrap">
 <div class="reveal"><h2>Una serata, <em>quattro momenti</em></h2>
@@ -479,8 +504,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
                   <svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
                 </div>
-                <p class="ig-likes">Piace a 248 persone</p>
-                <p class="ig-caption"><strong>vela.napoli</strong> Terrazza aperta: tagliere in omaggio col primo drink.<span class="tags">#aperitivo #napoli</span></p>
+                <p class="ig-likes">Post di esempio</p>
+                <p class="ig-caption"><strong>vela.napoli</strong> Aperitivo in terrazza, ogni giorno dalle 18.<span class="tags">#aperitivo #napoli</span></p>
                 <div class="ig-nav" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
@@ -510,13 +535,15 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
               <ul class="menu-list">
                 <li><span class="menu-drink">Spritz della casa<span class="menu-ing">Aperol, prosecco, soda, arancia</span></span><span class="menu-dots"></span><span class="menu-price">7&nbsp;€</span></li>
                 <li><span class="menu-drink">Negroni<span class="menu-ing">Gin, bitter, vermouth rosso</span></span><span class="menu-dots"></span><span class="menu-price">9&nbsp;€</span></li>
+                <li><span class="menu-drink">Hugo<span class="menu-ing">Prosecco, sambuco, menta, lime</span></span><span class="menu-dots"></span><span class="menu-price">8&nbsp;€</span></li>
               </ul>
               <p class="menu-sec">Signature</p>
               <ul class="menu-list">
                 <li><span class="menu-drink">Vela al tramonto<span class="menu-ing">Mezcal, passion fruit, lime, sale affumicato</span></span><span class="menu-dots"></span><span class="menu-price">12&nbsp;€</span></li>
                 <li><span class="menu-drink">Gin tonic botanico<span class="menu-ing">Gin alle erbe, tonica, rosmarino</span></span><span class="menu-dots"></span><span class="menu-price">10&nbsp;€</span></li>
+                <li><span class="menu-drink">Analcolico Vela<span class="menu-ing">Agrumi, zenzero, tonica, basilico</span></span><span class="menu-dots"></span><span class="menu-price">6&nbsp;€</span></li>
               </ul>
-              <p class="menu-foot">Chiedi il drink del giorno</p>
+              <p class="menu-foot">Prezzi IVA inclusa · Allergeni in cassa</p>
             </div>
             <div class="coaster"></div>
             <svg class="tumbler" viewBox="0 0 150 180" fill="none" aria-hidden="true">
@@ -550,19 +577,19 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
           <div class="stage stage-window" role="img" aria-label="Concept: locandina di una serata attaccata alla vetrina del locale di notte">
             <span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span><span class="bokeh b4"></span>
             <div class="poster">
-              <div class="poster-top"><span>Vela Club</span><span>Napoli · Chiaia</span></div>
+              <div class="poster-top"><span>Vela</span><span>Napoli</span></div>
               <div class="poster-sun"></div>
               <p class="poster-kicker">Cocktail bar &amp; pista</p>
               <p class="poster-title">NOTTE<span class="outline">FONDA</span></p>
-              <p class="poster-date">Venerdì 20 · dalle 22</p>
+              <p class="poster-date">Sabato 19 dicembre · 22:00</p>
               <div class="poster-lineup">
-                <p>Mara Veltri <span>DJ set</span></p>
-                <p>Kiosko <span>b2b</span> Anselmo</p>
+                <p>DJ set <span>· musica dal vivo</span></p>
+                <p>Cocktail <span>· terrazza</span></p>
               </div>
-              <p class="poster-entry">Ingresso libero fino alle 23:30</p>
+              <p class="poster-entry">Ingresso su prenotazione</p>
               <div class="poster-foot">
-                <p class="poster-venue"><strong>Vela Club</strong>Via Partenope 12</p>
-                <div class="barcode-wrap" aria-hidden="true"><div class="barcode"></div><p class="barcode-num">8 012345 678905</p></div>
+                <p class="poster-venue"><strong>Vela</strong>Cocktail bar · Napoli</p>
+                <p class="poster-venue" style="text-align:right"><strong>Concept</strong>Bozza grafica</p>
               </div>
             </div>
             <span class="tape tl"></span><span class="tape tr"></span>
@@ -578,14 +605,14 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
             <p>Un segno semplice e luminoso si ricorda domani.</p>
             <span class="scene-tag">Logo e insegna · Concept</span>
           </div>
-          <div class="stage stage-sign" role="img" aria-label="Concept: insegna luminosa di un'osteria sulla facciata di notte">
+          <div class="stage stage-sign" role="img" aria-label="Concept: insegna luminosa del cocktail bar Vela sulla facciata di notte">
             <div class="brickwork" aria-hidden="true"></div>
             <div class="string-lights" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 8 Q500 72 1000 8" fill="none" stroke="rgba(255,224,178,.62)" stroke-width="2.4"/><g stroke="rgba(255,224,178,.55)" stroke-width="2"><path d="M70 19v12M240 42v12M420 53v12M590 53v12M760 42v12M910 19v12"/></g><g fill="#ffd98f"><circle cx="70" cy="39" r="8"/><circle cx="240" cy="62" r="8"/><circle cx="420" cy="73" r="8"/><circle cx="590" cy="73" r="8"/><circle cx="760" cy="62" r="8"/><circle cx="910" cy="39" r="8"/></g><g fill="#fff3c4"><circle cx="67" cy="36" r="2.6"/><circle cx="237" cy="59" r="2.6"/><circle cx="417" cy="70" r="2.6"/><circle cx="587" cy="70" r="2.6"/><circle cx="757" cy="59" r="2.6"/><circle cx="907" cy="36" r="2.6"/></g></svg></div>
             <span class="sconce left" aria-hidden="true"></span><span class="sconce right" aria-hidden="true"></span>
             <div class="sign-board">
-              <div class="sign-arch">9</div>
-              <p class="sign-name">NOVE</p>
-              <p class="sign-sub">Osteria · Cucina · Vino</p>
+              <div class="sign-arch">V</div>
+              <p class="sign-name">VELA</p>
+              <p class="sign-sub">Cocktail · Terrazza · Cucina</p>
             </div>
             <div class="sidewalk" aria-hidden="true"></div>
             <div class="facade-door"><span class="door-handle" aria-hidden="true"></span></div>
@@ -602,22 +629,22 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 <div class="reveal"><h2>Il locale è buono.<br>Deve solo <em>vedersi</em>.</h2>
 <p class="lead">Locandina fatta in fretta, menu illeggibile, Instagram fermo: è lì che si perdono clienti. Parti da una sola cosa, quella che ti serve adesso.</p></div>
 <div class="services reveal">
-<div class="service"><span class="num">01</span><h3>Locandine per le serate</h3><p>Si leggono da lontano, si ricordano da vicino.</p></div>
-<div class="service"><span class="num">02</span><h3>Menu e listini</h3><p>Chiari, ordinati, belli da tenere in mano.</p></div>
-<div class="service"><span class="num">03</span><h3>Post per Instagram</h3><p>Uno stile riconoscibile, settimana dopo settimana.</p></div>
-<div class="service"><span class="num">04</span><h3>Logo e immagine</h3><p>Un segno chiaro, riconoscibile ovunque.</p></div>
-<div class="service"><span class="num">05</span><h3>Volantini e stampa</h3><p>File pronti per la tipografia, senza pensieri.</p></div>
+<div class="service"><span class="num">01</span><h3>Locandine per le serate</h3><p>PDF stampa + versione social, formati a scelta.</p></div>
+<div class="service"><span class="num">02</span><h3>Menu e listini</h3><p>Pagine e listini impaginati, PDF pronto per la tipografia.</p></div>
+<div class="service"><span class="num">03</span><h3>Post per Instagram</h3><p>Grafiche pronte da pubblicare, in formato post e storia.</p></div>
+<div class="service"><span class="num">04</span><h3>Logo e immagine</h3><p>Logo vettoriale + versioni per insegna, menu e social.</p></div>
+<div class="service"><span class="num">05</span><h3>Volantini e stampa</h3><p>File con margini e abbondanze corretti per la tipografia.</p></div>
 </div></div></section>
 
 <section class="section alt" id="come"><div class="wrap">
 <div class="reveal"><h2>Come si <em>comincia</em></h2></div>
 <div class="steps reveal">
 <div class="step"><span class="num">1</span><h3>Ci scrivi due righe</h3><p>Nome del locale e cosa ti serve. Basta questo.</p></div>
-<div class="step"><span class="num">2</span><h3>Vedi una prima idea</h3><p>In pochi giorni, pensata per il tuo locale.</p></div>
-<div class="step"><span class="num">3</span><h3>Se ti piace, la finiamo</h3><p>La rifiniamo insieme, finché sei convinto.</p></div>
+<div class="step"><span class="num">2</span><h3>Vedi una prima idea</h3><p>Una bozza per il tuo locale, di norma entro 3 giorni lavorativi.</p></div>
+<div class="step"><span class="num">3</span><h3>Se ti piace, la finiamo</h3><p>Due giri di modifiche inclusi, poi file definitivi.</p></div>
 </div>
-<div class="launch reveal"><h3>Pacchetto lancio: chi comincia con noi, <em>ci guadagna</em>.</h3>
-<ul class="launch-list"><li><strong>Prima idea gratuita</strong>, senza impegno: se non ti convince, finisce lì.</li><li><strong>Primo lavoro a prezzo di lancio</strong>, bloccato per chi parte adesso.</li><li><strong>Prezzo chiuso prima di cominciare</strong>: nessuna sorpresa.</li><li>Modifiche finché sei convinto e file pronti per stampa e social.</li></ul></div>
+<div class="launch reveal"><h3>Pacchetto lancio per i <em>primi locali</em></h3>
+<ul class="launch-list"><li><strong>Prima idea gratuita</strong>: una bozza pensata per il tuo locale, di norma entro 3 giorni lavorativi. Nessun impegno; i file definitivi arrivano solo se andiamo avanti.</li><li><strong>Primo lavoro a prezzo di lancio</strong>, bloccato per chi parte adesso.</li><li><strong>Prezzo chiuso prima di cominciare</strong>: nessuna sorpresa.</li><li>Due giri di modifiche inclusi e file pronti per stampa e social.</li></ul></div>
 </div></section>
 
 <section class="section" id="chi-siamo"><div class="wrap"><div class="about">
@@ -627,7 +654,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 <div class="frame"><span class="n">N° 01</span><p>Riservato al primo locale</p></div>
 <div class="frame"><span class="n">N° 02</span><p>Riservato al secondo locale</p></div>
 <div class="frame"><span class="n">N° 03</span><p>Riservato al terzo locale</p></div>
-<p class="frames-note">I primi locali stanno arrivando. Non riempiamo questo spazio con clienti inventati: il primo nome vero potrebbe essere il tuo.</p>
+<p class="frames-note">Nessun cliente inventato: il primo nome vero potrebbe essere il tuo.</p>
 </div></div>
 </div></div></section>
 
@@ -635,28 +662,28 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 <div class="reveal"><h2>Le domande dei <em>titolari</em></h2></div>
 <div class="faq reveal">
 <details><summary>Quanto costa?</summary><p>Dipende dal lavoro: prezzo chiuso prima di cominciare, nessuna sorpresa.</p></details>
-<details><summary>In quanto tempo è pronto?</summary><p>Prima idea in pochi giorni. Poi ci organizziamo intorno alla data della tua serata.</p></details>
-<details><summary>Posso chiedere modifiche?</summary><p>Sì, finché sei convinto. Senza tassametro a ogni ritocco.</p></details>
+<details><summary>In quanto tempo è pronto?</summary><p>Di norma: prima idea entro 3 giorni lavorativi, locandina finita in 2–3 giorni dall’ok, menu in 4–5. Logo e immagine completa: tempi concordati prima.</p></details>
+<details><summary>Posso chiedere modifiche?</summary><p>Sono inclusi due giri di modifiche. Se serve altro, lo concordiamo prima, senza sorprese.</p></details>
 <details><summary>Stampate anche voi?</summary><p>Ti consegniamo file pronti per la tipografia, nelle misure giuste.</p></details>
-<details><summary>Come si comincia, e come si paga?</summary><p>Ci scrivi su WhatsApp. Paghi solo se andiamo avanti, con modalità semplici da concordare.</p></details>
+<details><summary>Come si comincia, e come si paga?</summary><p>Ci scrivi su WhatsApp e vedi la prima idea gratis. Se andiamo avanti, prezzo e modalità sono scritti prima di cominciare.</p></details>
 </div></div></section>
 
 <section class="contact" id="contatti"><div class="wrap reveal">
 <h2>Scrivici. Raccontaci <em>il tuo locale</em>.</h2>
-<p>Due righe bastano: nome del locale e cosa ti serve.</p>
+<p>Due righe bastano: nome del locale e cosa ti serve. Ti risponde uno di noi, senza impegno e senza venditori.</p>
 <a class="btn-wa" href="https://wa.me/393715402893?text=Ciao!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener">Scrivici su WhatsApp</a>
 <p class="zone">Siamo a <strong>Napoli</strong>: passiamo di persona in città e dintorni. Lontano? Lavoriamo online ovunque.</p>
 </div></section>
 </main>
 <footer><div class="wrap footer-in">
 <span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
-<span>Grafica per bar e locali · Napoli e online ovunque · © 2026</span>
+<span>Grafica per bar e locali · Napoli · © 2026</span>
 </div></footer>
 <a class="wa-fixed" href="https://wa.me/393715402893?text=Ciao!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
 <script>
 const header=document.getElementById('header');
 addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>10),{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.01,rootMargin:'0px 0px -4% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('nav a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
