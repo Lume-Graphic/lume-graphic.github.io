@@ -700,11 +700,12 @@ body{animation:page-in .45s ease both}
 <h2>Contattaci <em>via email</em></h2>
 <p>Compila due righe: la leggiamo tutti e tre e ti rispondiamo appena possibile.</p>
 <p class="email-direct">Email diretta: <a href="mailto:lume.studiocreativo@outlook.com">lume.studiocreativo@outlook.com</a></p>
-<form class="email-form" id="email-form" action="https://formsubmit.co/lume.studiocreativo@outlook.com" method="POST" novalidate>
+<form class="email-form" id="email-form" action="https://formsubmit.co/lume.studiocreativo@outlook.com" method="POST">
 <input type="hidden" name="_subject" id="form-subject" value="Nuovo contatto dal sito LUME">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_autoresponse" value="Grazie per averci scritto! Abbiamo ricevuto il tuo messaggio e ti ricontatteremo appena possibile. — LUME Studio Creativo, Napoli">
-<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://lume-graphic.github.io/contatti.html?inviato=1#email">
+<input type="hidden" name="_replyto" id="form-replyto" value="">
 <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="nome">Nome</label><input id="nome" name="Nome" type="text" autocomplete="given-name" placeholder="Il tuo nome" required></div>
 <div class="field"><label for="cognome">Cognome</label><input id="cognome" name="Cognome" type="text" autocomplete="family-name" placeholder="Il tuo cognome" required></div>
@@ -767,55 +768,46 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   .catch(function(){try{if(!counted)sessionStorage.removeItem('lume-visit-counted');}catch(e){}});
 })();
 
-// form email gratuito via FormSubmit AJAX, senza ricaricare la pagina
+// form email via FormSubmit: invio HTML normale (niente AJAX e captcha attivo,
+// altrimenti _autoresponse non parte). Dopo l'invio FormSubmit rimanda qui con ?inviato=1.
 (function(){
  var form=document.getElementById('email-form');
  if(!form)return;
  var status=document.getElementById('form-status');
  var button=document.getElementById('form-submit');
- var subject=document.getElementById('form-subject');
+ var email=document.getElementById('email-cliente');
+ var replyto=document.getElementById('form-replyto');
  function showStatus(type,text){
   status.className='form-status show '+type;
   status.textContent=text;
  }
+ // ritorno da FormSubmit dopo un invio riuscito
+ try{
+  var params=new URLSearchParams(location.search);
+  if(params.get('inviato')==='1'){
+   showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un\u2019ora.');
+   var wrap=document.getElementById('email');
+   if(wrap)wrap.classList.add('in');
+   params.delete('inviato');
+   var query=params.toString();
+   history.replaceState(null,'',location.pathname+(query?'?'+query:'')+location.hash);
+  }
+ }catch(e){}
  form.addEventListener('submit',function(event){
-  event.preventDefault();
   status.className='form-status';
   status.textContent='';
   if(!form.checkValidity()){
+   event.preventDefault();
    form.reportValidity();
    showStatus('error','Controlla i campi obbligatori: nome, cognome, email valida e messaggio.');
    return;
   }
-  subject.value='Nuovo contatto dal sito LUME';
-  var data=new FormData(form);
-  data.set('_subject',subject.value);
-  data.set('_replyto',document.getElementById('email-cliente').value.trim());
-  data.set('_autoresponse','Grazie per averci scritto! Abbiamo ricevuto il tuo messaggio e ti ricontatteremo appena possibile. — LUME Studio Creativo, Napoli');
-  button.disabled=true;
-  button.textContent='Invio in corso…';
-  fetch('https://formsubmit.co/ajax/lume.studiocreativo@outlook.com',{
-   method:'POST',
-   headers:{'Accept':'application/json'},
-   body:data
-  })
-  .then(function(response){
-   return response.json().catch(function(){return {};}).then(function(result){
-    if(!response.ok||result.success===false||result.success==='false')throw new Error('FormSubmit');
-    return result;
-   });
-  })
-  .then(function(){
-   form.reset();
-   showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un’ora.');
-  })
-  .catch(function(){
-   showStatus('error','Non siamo riusciti a inviare il messaggio. Riprova tra poco oppure scrivici su WhatsApp.');
-  })
-  .finally(function(){
-   button.disabled=false;
-   button.textContent='Invia email';
-  });
+  // valido: nessun preventDefault, parte il POST normale verso FormSubmit
+  email.value=email.value.trim();
+  replyto.value=email.value;
+  button.textContent='Invio in corso\u2026';
+  button.setAttribute('aria-disabled','true');
+  setTimeout(function(){button.disabled=true;},0);
  });
 })();
 </script>
