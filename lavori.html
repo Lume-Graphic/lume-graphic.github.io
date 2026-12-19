@@ -766,12 +766,41 @@ h2,.team-names,.service .price{text-shadow:none}
  .works-actions{display:grid;grid-template-columns:1fr}
  .works-actions .btn,.works-actions .btn-wa{width:100%;justify-content:center}
 }
+.visit-counter{display:none;align-items:center;gap:7px;color:var(--faint);font-size:13px}.visit-counter.show{display:inline-flex}.visit-counter b{color:var(--gold-soft);font-weight:600}
+
+/* ottimizzazione telefono finale */
+html,body{overflow-x:hidden}
+img{max-width:100%}
+@media(max-width:640px){
+ .wrap{padding-left:18px;padding-right:18px}
+ header .header-in{min-height:64px;gap:10px}
+ nav{gap:14px;margin-left:auto}
+ nav a{font-size:12px;letter-spacing:.08em;padding:14px 2px;min-height:44px;display:inline-flex;align-items:center}
+ .brand-name{font-size:19px}
+ .hero{padding-top:104px}
+ .hero h1{font-size:clamp(40px,12vw,54px)}
+ .hero-sub{font-size:16.5px}
+ .hero-links .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:13px 22px}
+ .section{padding:48px 0}
+ h2{font-size:clamp(30px,9vw,40px)}
+ .lead,p{font-size:16px}
+ .service{grid-template-columns:34px 1fr auto;gap:12px;padding:18px 4px}
+ .service p{grid-column:2/4}
+ .price{font-size:20px;white-space:nowrap}
+ .steps,.frames{grid-template-columns:1fr}
+ .faq summary{min-height:52px;display:flex;align-items:center}
+ .footer-in{gap:10px}
+ .wa-slide-wrap{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));place-items:center}
+ .wa-slide{width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;border-radius:24px}
+ .wa-write{min-height:54px}
+}
+@media(max-width:380px){nav{gap:10px}nav a{font-size:11px;letter-spacing:.05em}.brand svg{width:28px;height:28px}}
 </style>
 </head>
 <body>
 <header id="header"><div class="wrap header-in">
 <a class="brand" href="index.html" aria-label="LUME Studio Creativo"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lc"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lc)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><span><span class="brand-name">LUME</span><span class="brand-sub">Studio Creativo</span></span></a>
-<nav><a class="active" href="lavori.html" aria-current="page">Lavori</a><a href="index.html#servizi">Servizi</a><a href="contatti.html">Contatti</a></nav>
+<nav><a class="active" href="lavori.html" aria-current="page">Lavori</a><a href="servizi.html">Servizi</a><a href="contatti.html">Contatti</a></nav>
 </div></header>
 <main id="top">
 <section class="section alt works-page" id="lavori"><div class="wrap">
@@ -954,7 +983,7 @@ h2,.team-names,.service .price{text-shadow:none}
 </main>
 <footer><div class="wrap footer-in">
 <span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
-<span>Grafica per bar e locali · Napoli · © 2026</span><a class="footer-home" href="index.html">Torna alla home</a>
+<span>Grafica per bar e locali · Napoli · © 2026</span><span class="visit-counter" id="visit-counter" title="Visite reali al sito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>Visite: <b id="visit-count"></b></span><a class="footer-home" href="index.html">Torna alla home</a>
 </div></footer>
 <button class="wa-fixed" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide" aria-label="Contattaci su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
 
@@ -1022,6 +1051,19 @@ addEventListener('keydown',e=>{
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  }
 });
+
+// contatore visite reale: 1 per sessione, nessun dato personale
+(function(){
+ var el=document.getElementById('visit-counter'),num=document.getElementById('visit-count');
+ if(!el||!num)return;
+ var counted=false;
+ try{counted=sessionStorage.getItem('lume-visit-counted')==='1';if(!counted)sessionStorage.setItem('lume-visit-counted','1');}catch(e){}
+ var action=counted?'get':'hit';
+ fetch('https://countapi.mileshilliard.com/api/v1/'+action+'/lume_graphic_visite',{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(d){if(d&&typeof d.value==='number'){num.textContent=d.value.toLocaleString('it-IT');el.classList.add('show');}})
+  .catch(function(){try{if(!counted)sessionStorage.removeItem('lume-visit-counted');}catch(e){}});
+})();
 </script>
 </body>
 </html>

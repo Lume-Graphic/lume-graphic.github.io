@@ -517,19 +517,48 @@ h2,.team-names,.service .price{text-shadow:none}
  .wa-close{width:48px;height:48px}
 }
 @media(max-width:380px){.wa-person{grid-template-columns:88px minmax(0,1fr)}.wa-avatar{flex-basis:88px;width:88px;height:88px}}
+.visit-counter{display:none;align-items:center;gap:7px;color:var(--faint);font-size:13px}.visit-counter.show{display:inline-flex}.visit-counter b{color:var(--gold-soft);font-weight:600}
+
+/* ottimizzazione telefono finale */
+html,body{overflow-x:hidden}
+img{max-width:100%}
+@media(max-width:640px){
+ .wrap{padding-left:18px;padding-right:18px}
+ header .header-in{min-height:64px;gap:10px}
+ nav{gap:14px;margin-left:auto}
+ nav a{font-size:12px;letter-spacing:.08em;padding:14px 2px;min-height:44px;display:inline-flex;align-items:center}
+ .brand-name{font-size:19px}
+ .hero{padding-top:104px}
+ .hero h1{font-size:clamp(40px,12vw,54px)}
+ .hero-sub{font-size:16.5px}
+ .hero-links .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:13px 22px}
+ .section{padding:48px 0}
+ h2{font-size:clamp(30px,9vw,40px)}
+ .lead,p{font-size:16px}
+ .service{grid-template-columns:34px 1fr auto;gap:12px;padding:18px 4px}
+ .service p{grid-column:2/4}
+ .price{font-size:20px;white-space:nowrap}
+ .steps,.frames{grid-template-columns:1fr}
+ .faq summary{min-height:52px;display:flex;align-items:center}
+ .footer-in{gap:10px}
+ .wa-slide-wrap{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));place-items:center}
+ .wa-slide{width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;border-radius:24px}
+ .wa-write{min-height:54px}
+}
+@media(max-width:380px){nav{gap:10px}nav a{font-size:11px;letter-spacing:.05em}.brand svg{width:28px;height:28px}}
 </style>
 </head>
 <body>
 <header id="header"><div class="wrap header-in">
 <a class="brand" href="#top" aria-label="LUME Studio Creativo"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lc"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lc)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><span><span class="brand-name">LUME</span><span class="brand-sub">Studio Creativo</span></span></a>
-<nav><a href="lavori.html">Lavori</a><a href="#servizi">Servizi</a><a href="contatti.html">Contatti</a></nav>
+<nav><a href="lavori.html">Lavori</a><a href="servizi.html">Servizi</a><a href="contatti.html">Contatti</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Ciao, siamo LUME · Grafica per bar e locali a Napoli</p>
 <h1>Il tuo locale merita di essere <em>notato</em>.</h1>
 <p class="hero-sub">Locandine, menu, post e loghi: <strong>le cose che la gente guarda prima di entrare</strong>. Le disegniamo noi, perché chi passa si fermi e scelga te.</p>
-<div class="hero-links"><a class="btn solid" href="lavori.html">Guarda i lavori</a><a class="btn" href="contatti.html">Scrivici</a><span class="hero-note">Matteo, Giovanni o Giuseppe: di solito rispondiamo entro un’ora.</span></div>
+<div class="hero-links"><a class="btn solid" href="lavori.html">Guarda i lavori</a><a class="btn" href="servizi.html">Servizi e prezzi</a></div>
 <p class="for-who"><b>Per chi</b><span>Bar · Cocktail bar · Enoteche · Osterie · Club · Pizzerie</span></p>
 </div><div class="hero-visual" aria-hidden="true">
 <div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Venerdì 15 gennaio</em></div>
@@ -540,27 +569,13 @@ h2,.team-names,.service .price{text-shadow:none}
 <section class="welcome"><div class="wrap"><figure class="welcome-photo reveal"><img src="foto-aperitivo.jpg" alt="Amici che brindano e ridono insieme in un bar" width="1125" height="750" loading="lazy" decoding="async"><figcaption>Un locale accogliente si nota anche da fuori.</figcaption></figure></div></section>
 
 
-<section class="section" id="servizi"><div class="wrap">
-<div class="reveal"><h2>Il locale è buono.<br>Deve solo <em>vedersi</em>.</h2>
-<p class="lead">Locandina fatta in fretta, menu illeggibile, Instagram fermo: è lì che si perdono clienti. Parti da una sola cosa, quella che ti serve adesso.</p></div>
-<div class="services reveal">
-<div class="service"><span class="num">1</span><h3>Locandine per le serate</h3><p>A3/A4 · PDF stampa + versione social</p><span class="price"><small>a partire da</small>19,99 €</span></div>
-<div class="service"><span class="num">2</span><h3>Menu e listini</h3><p>A4 o su misura · PDF per la tipografia</p><span class="price"><small>a partire da</small>39,99 €</span></div>
-<div class="service"><span class="num">3</span><h3>Post per Instagram</h3><p>Post + storia · 10 post <b>79,99 €</b></p><span class="price"><small>a partire da</small>9,99 €</span></div>
-<div class="service"><span class="num">4</span><h3>Logo e immagine</h3><p>Vettoriale per insegna, menu e social</p><span class="price"><small>a partire da</small>79,99 €</span></div>
-<div class="service"><span class="num">5</span><h3>Volantini e flyer</h3><p>A5/A6 fronte-retro · PDF per la tipografia</p><span class="price"><small>a partire da</small>24,99 €</span></div>
-</div><p class="prices-note reveal">“A partire da” è la versione base. <b>Totale chiuso prima di cominciare</b>, nessuna sorpresa. Prima idea gratuita, due giri di modifiche inclusi. Stampa esclusa, file pronti per la tipografia.</p></div></section>
-
-<section class="section alt" id="come"><div class="wrap">
-<div class="reveal"><h2>Come si <em>comincia</em></h2></div>
-<div class="steps reveal">
-<div class="step"><span class="num">1</span><h3>Ci scrivi due righe</h3><p>Nome del locale e cosa ti serve. Basta questo.</p></div>
-<div class="step"><span class="num">2</span><h3>Vedi una prima idea</h3><p>Una bozza per il tuo locale, entro 48 ore.</p></div>
-<div class="step"><span class="num">3</span><h3>Se ti piace, la finiamo</h3><p>Due giri di modifiche inclusi, poi file definitivi.</p></div>
-</div>
-<div class="launch reveal"><h3>Pacchetto lancio per i <em>primi locali</em></h3>
-<ul class="launch-list"><li><strong>Prima idea gratuita</strong>: una bozza per il tuo locale entro 48 ore, senza impegno. I file definitivi arrivano solo se andiamo avanti.</li><li><strong>Prezzi di lancio bloccati</strong> per i primi locali: locandina a partire da 19,99 €, menu a partire da 39,99 €, post a partire da 9,99 €.</li><li><strong>Consegna entro 48 ore</strong> dal tuo ok, prezzo chiuso prima.</li><li>Due giri di modifiche inclusi e file pronti per stampa e social. La stampa è esclusa, ma i file sono pronti per la tipografia.</li></ul></div>
+<section class="section" id="anteprima"><div class="wrap">
+<div class="reveal"><h2>Quello che serve al tuo locale, <em>senza giri di parole</em>.</h2>
+<p class="lead">Locandine, menu, post, loghi e volantini. Prezzi chiari a partire da 9,99 €, prima idea gratuita entro 48 ore.</p>
+<div class="hero-links"><a class="btn solid" href="servizi.html">Servizi e prezzi</a><a class="btn" href="lavori.html">Guarda i lavori</a></div></div>
 </div></section>
+
+
 
 <section class="section" id="chi-siamo"><div class="wrap"><div class="about">
 <div class="reveal"><h2>Uno studio piccolo, <em>fatto di amici</em></h2>
@@ -583,15 +598,10 @@ h2,.team-names,.service .price{text-shadow:none}
 <details><summary>Come si comincia, e come si paga?</summary><p>Ci scrivi su WhatsApp: di solito rispondiamo entro un’ora. Se andiamo avanti, prezzo e modalità sono scritti prima di cominciare.</p></details>
 </div></div></section>
 
-<section class="contact"><div class="wrap reveal">
-<h2>Scrivici. Raccontaci <em>il tuo locale</em>.</h2>
-<p>Due righe bastano. Di solito rispondiamo entro un’ora.</p>
-<a class="btn-wa" href="contatti.html">Vai ai contatti</a>
-</div></section>
 </main>
 <footer><div class="wrap footer-in">
 <span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
-<span>Grafica per bar e locali · Napoli · © 2026</span>
+<span>Grafica per bar e locali · Napoli · © 2026</span><span class="visit-counter" id="visit-counter" title="Visite reali al sito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>Visite: <b id="visit-count"></b></span>
 </div></footer>
 <button class="wa-fixed" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide" aria-label="Contattaci su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
 
@@ -616,7 +626,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('nav a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-['servizi'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
+['__none__'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details[open]').forEach(o=>{if(o!==d)o.open=false})}));
 
 // tilt sobrio sulle scene, solo mouse/trackpad
@@ -659,6 +669,19 @@ addEventListener('keydown',e=>{
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  }
 });
+
+// contatore visite reale: 1 per sessione, nessun dato personale
+(function(){
+ var el=document.getElementById('visit-counter'),num=document.getElementById('visit-count');
+ if(!el||!num)return;
+ var counted=false;
+ try{counted=sessionStorage.getItem('lume-visit-counted')==='1';if(!counted)sessionStorage.setItem('lume-visit-counted','1');}catch(e){}
+ var action=counted?'get':'hit';
+ fetch('https://countapi.mileshilliard.com/api/v1/'+action+'/lume_graphic_visite',{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .then(function(d){if(d&&typeof d.value==='number'){num.textContent=d.value.toLocaleString('it-IT');el.classList.add('show');}})
+  .catch(function(){try{if(!counted)sessionStorage.removeItem('lume-visit-counted');}catch(e){}});
+})();
 </script>
 </body>
 </html>
