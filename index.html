@@ -588,6 +588,35 @@ body.wa-open{overflow:hidden}
 }
 @media(max-width:480px){.mini-poster{right:47%;width:42%}.mini-menu{right:0;top:48px;width:38%}.mini-phone{right:23%;bottom:18px;width:26%}}
 @media(prefers-reduced-motion:reduce){.wa-slide,.wa-backdrop{transition:none}.wa-close:hover{transform:none}}
+
+/* prezzi chiarissimi + foto popup */
+.hero-caption{z-index:6;right:0;bottom:-4px;white-space:nowrap;color:var(--cream);border-color:rgba(217,188,119,.55)}
+.service{grid-template-columns:52px minmax(190px,.9fr) minmax(260px,1.25fr) minmax(136px,auto);align-items:center;gap:22px;padding:20px 12px}
+.service p{line-height:1.55;max-width:560px}
+.service .price{min-width:136px;padding:12px 16px;border:1px solid rgba(217,188,119,.42);border-radius:16px;background:linear-gradient(145deg,rgba(217,188,119,.16),rgba(201,162,75,.045));box-shadow:0 18px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14);font-size:25px;line-height:1.05}
+.service .price small{margin-bottom:5px;color:var(--gold-soft);font-size:10.5px;letter-spacing:.09em}
+.prices-note{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:28px;align-items:start;margin-top:22px;padding:22px 24px;border:1px solid rgba(217,188,119,.46);border-radius:20px;background:linear-gradient(135deg,rgba(217,188,119,.14),rgba(255,255,255,.025) 48%,rgba(0,0,0,.18));box-shadow:0 30px 64px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.12);color:var(--muted);font-size:15px;line-height:1.6}
+.prices-note strong{display:block;font-family:var(--serif);font-size:24px;line-height:1.15;color:var(--cream);margin-bottom:7px}
+.prices-note ul{list-style:none;display:grid;gap:9px}
+.prices-note li{position:relative;padding-left:22px}
+.prices-note li::before{content:"✓";position:absolute;left:0;color:var(--gold-soft);font-weight:700}
+.prices-note b{color:var(--cream);font-weight:600}
+.service p b{color:var(--cream)}
+.faq-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;list-style:none;margin:4px 4px 14px;padding:0;max-width:78ch;color:var(--muted);font-size:15px}
+.faq-prices li{display:flex;justify-content:space-between;gap:16px;padding:9px 12px;border:1px solid rgba(217,188,119,.28);border-radius:12px;background:rgba(217,188,119,.055)}
+.faq-prices b{color:var(--gold-soft);white-space:nowrap}
+.wa-avatar{overflow:hidden;border:2px solid rgba(238,210,142,.9)}
+.wa-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:900px){.service{grid-template-columns:42px minmax(170px,.85fr) minmax(220px,1.15fr) minmax(124px,auto);gap:16px}.service .price{min-width:124px;padding:11px 13px;font-size:23px}}
+@media(max-width:720px){
+ .service{grid-template-columns:34px minmax(0,1fr) minmax(108px,auto);gap:8px 12px;padding:18px 6px}
+ .service p{grid-column:2/4;max-width:none}
+ .service .price{grid-column:3;grid-row:1;min-width:108px;padding:10px 11px;font-size:20px}
+ .service .price small{font-size:9.5px;letter-spacing:.06em}
+ .prices-note{grid-template-columns:1fr;gap:16px;padding:20px}
+ .faq-prices{grid-template-columns:1fr}
+}
+@media(max-width:480px){.hero-caption{left:0;right:auto;bottom:-8px;font-size:10.5px;padding:5px 9px}.service h3{font-size:21px}.service .price{min-width:102px}}
 </style>
 </head>
 <body>
@@ -785,12 +814,12 @@ body.wa-open{overflow:hidden}
 <div class="reveal"><h2>Il locale è buono.<br>Deve solo <em>vedersi</em>.</h2>
 <p class="lead">Locandina fatta in fretta, menu illeggibile, Instagram fermo: è lì che si perdono clienti. Parti da una sola cosa, quella che ti serve adesso.</p></div>
 <div class="services reveal">
-<div class="service"><span class="num">01</span><h3>Locandine per le serate</h3><p>Formati A3/A4: PDF stampa + versione social.</p><span class="price"><small>a partire da</small>19,99 €</span></div>
-<div class="service"><span class="num">02</span><h3>Menu e listini</h3><p>A4 o formato su misura, PDF pronto per la tipografia.</p><span class="price"><small>a partire da</small>39,99 €</span></div>
-<div class="service"><span class="num">03</span><h3>Post per Instagram</h3><p>Post e storia pronti da pubblicare. Pacchetto 10 post: 79,99 €.</p><span class="price"><small>a partire da</small>9,99 €</span></div>
-<div class="service"><span class="num">04</span><h3>Logo e immagine</h3><p>Vettoriale + versioni per insegna, menu e social.</p><span class="price"><small>a partire da</small>79,99 €</span></div>
-<div class="service"><span class="num">05</span><h3>Volantini e flyer</h3><p>A5/A6, fronte-retro: file corretti per la tipografia.</p><span class="price"><small>a partire da</small>24,99 €</span></div>
-</div><p class="prices-note reveal">Prezzi di partenza: il prezzo finale è chiuso prima di cominciare, nessuna sorpresa.</p></div></section>
+<div class="service"><span class="num">01</span><h3>Locandine per le serate</h3><p>Formati A3/A4: PDF per la stampa + versione social. Due giri di modifiche inclusi, consegna entro 48 ore dal tuo ok.</p><span class="price"><small>a partire da</small>19,99 €</span></div>
+<div class="service"><span class="num">02</span><h3>Menu e listini</h3><p>A4 o formato su misura: PDF pronto per la tipografia. Due giri di modifiche inclusi, consegna entro 48 ore dal tuo ok.</p><span class="price"><small>a partire da</small>39,99 €</span></div>
+<div class="service"><span class="num">03</span><h3>Post per Instagram</h3><p>Post + storia pronti da pubblicare, due giri di modifiche inclusi. Pacchetto 10 post: <b>79,99 €</b>.</p><span class="price"><small>a partire da</small>9,99 €</span></div>
+<div class="service"><span class="num">04</span><h3>Logo e immagine</h3><p>File vettoriali + versioni per insegna, menu e social. Due giri di modifiche inclusi.</p><span class="price"><small>a partire da</small>79,99 €</span></div>
+<div class="service"><span class="num">05</span><h3>Volantini e flyer</h3><p>A5/A6 fronte-retro: PDF pronto per la tipografia. Due giri di modifiche inclusi.</p><span class="price"><small>a partire da</small>24,99 €</span></div>
+</div><div class="prices-note reveal"><div><strong>Come funzionano i prezzi</strong><p>“A partire da” è il prezzo della versione base. Può cambiare solo in base a formato, quantità e complessità del lavoro.</p></div><ul><li><b>Prezzo finale chiuso</b> e comunicato prima di cominciare: nessuna sorpresa.</li><li><b>Prima idea gratuita</b> entro 48 ore, senza impegno.</li><li><b>Due giri di modifiche inclusi</b> in ogni servizio.</li><li><b>Stampa esclusa</b>: ti consegniamo file pronti per la tipografia.</li></ul></div></div></section>
 
 <section class="section alt" id="come"><div class="wrap">
 <div class="reveal"><h2>Come si <em>comincia</em></h2></div>
@@ -800,7 +829,7 @@ body.wa-open{overflow:hidden}
 <div class="step"><span class="num">3</span><h3>Se ti piace, la finiamo</h3><p>Due giri di modifiche inclusi, poi file definitivi.</p></div>
 </div>
 <div class="launch reveal"><h3>Pacchetto lancio per i <em>primi locali</em></h3>
-<ul class="launch-list"><li><strong>Prima idea gratuita</strong>: una bozza per il tuo locale entro 48 ore, senza impegno. I file definitivi arrivano solo se andiamo avanti.</li><li><strong>Prezzi di lancio bloccati</strong> per i primi locali che partono con noi.</li><li><strong>Consegna entro 48 ore</strong> dal tuo ok, prezzo chiuso prima.</li><li>Due giri di modifiche inclusi, file pronti per stampa e social.</li></ul></div>
+<ul class="launch-list"><li><strong>Prima idea gratuita</strong>: una bozza per il tuo locale entro 48 ore, senza impegno. I file definitivi arrivano solo se andiamo avanti.</li><li><strong>Prezzi di lancio bloccati</strong> per i primi locali: locandina a partire da 19,99 €, menu a partire da 39,99 €, post a partire da 9,99 €.</li><li><strong>Consegna entro 48 ore</strong> dal tuo ok, prezzo chiuso prima.</li><li>Due giri di modifiche inclusi e file pronti per stampa e social. La stampa è esclusa, ma i file sono pronti per la tipografia.</li></ul></div>
 </div></section>
 
 <section class="section" id="chi-siamo"><div class="wrap"><div class="about">
@@ -817,7 +846,7 @@ body.wa-open{overflow:hidden}
 <section class="section alt" id="faq"><div class="wrap">
 <div class="reveal"><h2>Le domande dei <em>titolari</em></h2></div>
 <div class="faq reveal">
-<details><summary>Quanto costa?</summary><p>Locandina a partire da 19,99 €, menu a partire da 39,99 €, post social a partire da 9,99 € (10 post 79,99 €), logo a partire da 79,99 €, volantino a partire da 24,99 €. Sono prezzi di partenza: il prezzo finale è chiuso prima di cominciare, nessuna sorpresa.</p></details>
+<details><summary>Quanto costa?</summary><ul class="faq-prices"><li><span>Locandina</span><b>a partire da 19,99 €</b></li><li><span>Menu</span><b>a partire da 39,99 €</b></li><li><span>Post social</span><b>a partire da 9,99 €</b></li><li><span>Pacchetto 10 post</span><b>79,99 €</b></li><li><span>Logo</span><b>a partire da 79,99 €</b></li><li><span>Volantino</span><b>a partire da 24,99 €</b></li></ul><p>“A partire da” indica la versione base: il prezzo può salire con più pagine, formati, quantità o lavorazioni extra. Prima di iniziare ti comunichiamo il <strong>prezzo finale chiuso</strong>, così sai subito quanto spendi e non ci sono sorprese. Prima idea gratuita, due giri di modifiche inclusi; stampa esclusa, con file pronti per la tipografia.</p></details>
 <details><summary>In quanto tempo è pronto?</summary><p>Massimo 48 ore: prima idea entro 48 ore, lavoro finito entro 48 ore dal tuo ok.</p></details>
 <details><summary>Posso chiedere modifiche?</summary><p>Sono inclusi due giri di modifiche. Se serve altro, lo concordiamo prima, senza sorprese.</p></details>
 <details><summary>Stampate anche voi?</summary><p>Ti consegniamo file pronti per la tipografia, nelle misure giuste.</p></details>
@@ -832,7 +861,7 @@ body.wa-open{overflow:hidden}
 </div><div class="contact-card"><h3>Prima di scriverci, in breve</h3><ul>
 <li><strong>Risposta entro un’ora</strong>, di solito.</li>
 <li><strong>Prima idea gratuita</strong> entro 48 ore.</li>
-<li><strong>Prezzi chiari</strong>: locandina a partire da 19,99 €, menu a partire da 39,99 €.</li>
+<li><strong>Prezzi chiari</strong>: locandina a partire da 19,99 €, menu a partire da 39,99 €, post a partire da 9,99 €, logo a partire da 79,99 €.</li><li><strong>Totale chiuso prima</strong> di cominciare, nessuna sorpresa.</li>
 <li><strong>Consegna entro 48 ore</strong> dal tuo ok.</li>
 </ul></div></div></section>
 </main>
@@ -850,8 +879,8 @@ body.wa-open{overflow:hidden}
 <p class="wa-slide-sub" id="wa-slide-sub">Scegli uno di noi: si apre WhatsApp, due righe bastano.</p>
 <div class="wa-people">
 <div class="wa-person"><span class="wa-avatar" aria-hidden="true">M</span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
-<div class="wa-person"><span class="wa-avatar" aria-hidden="true">G</span><span class="wa-person-info"><strong>Giuseppe</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393389168553?text=Ciao%20Giuseppe!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giuseppe su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
-<div class="wa-person"><span class="wa-avatar" aria-hidden="true">G</span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-giuseppe.jpg" alt="Foto di Giuseppe" width="320" height="320" loading="lazy"></span><span class="wa-person-info"><strong>Giuseppe</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393389168553?text=Ciao%20Giuseppe!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giuseppe su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg" alt="Foto di Giovanni" width="320" height="320" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
 </div>
 <p class="wa-slide-note">Nessun impegno: prima idea gratuita entro 48 ore.</p>
 </aside>
