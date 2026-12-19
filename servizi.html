@@ -546,37 +546,54 @@ img{max-width:100%}
  .wa-write{min-height:54px}
 }
 @media(max-width:380px){nav{gap:10px}nav a{font-size:11px;letter-spacing:.05em}.brand svg{width:28px;height:28px}}
+
+/* semplificazione forte: meno cose, nav 4 voci */
+nav{gap:26px}
+.home-doors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.home-door{display:block;padding:26px 24px;border:1px solid rgba(222,193,124,.22);border-radius:20px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.025)}
+.home-door strong{display:block;font-family:Georgia,serif;font-size:30px;font-weight:500;margin-bottom:6px}
+.home-door span{color:var(--muted);font-size:15px}
+.home-door:hover{border-color:rgba(222,193,124,.55)}
+.studio-brief{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.studio-brief img,.page-photo img{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block}
+.studio-brief figure{margin:0;aspect-ratio:3/2;overflow:hidden;border-radius:22px}
+.page-photo{margin:34px 0 0;aspect-ratio:16/8;overflow:hidden;border-radius:22px}
+@media(max-width:760px){
+ .header-in{gap:10px}.brand-sub{display:none}.brand-name{font-size:19px}
+ nav{gap:13px;margin-left:auto}nav a{font-size:12px;letter-spacing:.04em;padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+ .home-doors{grid-template-columns:1fr}.home-door{padding:20px}.home-door strong{font-size:26px}
+ .studio-brief{grid-template-columns:1fr;gap:20px}.page-photo{aspect-ratio:4/3}
+}
+@media(max-width:380px){nav{gap:9px}nav a{font-size:11px}.brand svg{width:26px;height:26px}}
 </style>
 </head>
 <body>
 <header id="header"><div class="wrap header-in">
 <a class="brand" href="index.html" aria-label="LUME Studio Creativo"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lc"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lc)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><span><span class="brand-name">LUME</span><span class="brand-sub">Studio Creativo</span></span></a>
-<nav><a href="lavori.html">Lavori</a><a class="active" href="servizi.html" aria-current="page">Servizi</a><a href="contatti.html">Contatti</a></nav>
+<nav><a href="index.html">Home</a><a href="lavori.html">Lavori</a><a class="active" aria-current="page" href="servizi.html">Servizi</a><a href="contatti.html">Contatti</a></nav>
 </div></header>
 <main id="top">
 <section class="section" id="servizi" style="padding-top:150px"><div class="wrap">
-<p class="reveal" style="margin-bottom:18px"><a href="index.html" style="color:var(--gold-soft);text-decoration:none">← Torna alla home</a></p><div class="reveal"><h2>Il locale è buono.<br>Deve solo <em>vedersi</em>.</h2>
-<p class="lead">Locandina fatta in fretta, menu illeggibile, Instagram fermo: è lì che si perdono clienti. Parti da una sola cosa, quella che ti serve adesso.</p></div>
+<div class="reveal"><h2>Il locale è buono.<br>Deve solo <em>vedersi</em>.</h2>
+<p class="lead">Prezzi chiari, prima idea gratuita.</p></div>
 <div class="services reveal">
 <div class="service"><span class="num">1</span><h3>Locandine per le serate</h3><p>A3/A4 · PDF stampa + versione social</p><span class="price"><small>a partire da</small>19,99 €</span></div>
 <div class="service"><span class="num">2</span><h3>Menu e listini</h3><p>A4 o su misura · PDF per la tipografia</p><span class="price"><small>a partire da</small>39,99 €</span></div>
 <div class="service"><span class="num">3</span><h3>Post per Instagram</h3><p>Post + storia · 10 post <b>79,99 €</b></p><span class="price"><small>a partire da</small>9,99 €</span></div>
 <div class="service"><span class="num">4</span><h3>Logo e immagine</h3><p>Vettoriale per insegna, menu e social</p><span class="price"><small>a partire da</small>79,99 €</span></div>
 <div class="service"><span class="num">5</span><h3>Volantini e flyer</h3><p>A5/A6 fronte-retro · PDF per la tipografia</p><span class="price"><small>a partire da</small>24,99 €</span></div>
-</div><p class="prices-note reveal">“A partire da” è la versione base. <b>Totale chiuso prima di cominciare</b>, nessuna sorpresa. Prima idea gratuita, due giri di modifiche inclusi. Stampa esclusa, file pronti per la tipografia.</p></div></section>
+</div><p class="prices-note reveal">“A partire da” è la versione base. <b>Totale chiuso prima di cominciare</b>, nessuna sorpresa.<br>Prima idea gratuita entro 48 ore, due giri di modifiche inclusi. Stampa esclusa, file pronti.</p><figure class="page-photo reveal"><img src="foto-bancone.jpg" alt="Bancone di un cocktail bar la sera" width="1200" height="675" loading="lazy" decoding="async"></figure></div></section>
 <section class="section alt" id="come"><div class="wrap">
 <div class="reveal"><h2>Come si <em>comincia</em></h2></div>
 <div class="steps reveal">
-<div class="step"><span class="num">1</span><h3>Ci scrivi due righe</h3><p>Nome del locale e cosa ti serve. Basta questo.</p></div>
-<div class="step"><span class="num">2</span><h3>Vedi una prima idea</h3><p>Una bozza per il tuo locale, entro 48 ore.</p></div>
-<div class="step"><span class="num">3</span><h3>Se ti piace, la finiamo</h3><p>Due giri di modifiche inclusi, poi file definitivi.</p></div>
+<div class="step"><span class="num">1</span><h3>Ci scrivi</h3><p>Nome del locale e cosa ti serve.</p></div>
+<div class="step"><span class="num">2</span><h3>Vedi la bozza</h3><p>Prima idea gratuita entro 48 ore.</p></div>
+<div class="step"><span class="num">3</span><h3>La finiamo</h3><p>Due giri di modifiche, file pronti.</p></div>
 </div>
-<div class="launch reveal"><h3>Pacchetto lancio per i <em>primi locali</em></h3>
-<ul class="launch-list"><li><strong>Prima idea gratuita</strong>: una bozza per il tuo locale entro 48 ore, senza impegno. I file definitivi arrivano solo se andiamo avanti.</li><li><strong>Prezzi di lancio bloccati</strong> per i primi locali: locandina a partire da 19,99 €, menu a partire da 39,99 €, post a partire da 9,99 €.</li><li><strong>Consegna entro 48 ore</strong> dal tuo ok, prezzo chiuso prima.</li><li>Due giri di modifiche inclusi e file pronti per stampa e social. La stampa è esclusa, ma i file sono pronti per la tipografia.</li></ul></div>
 </div></section>
 <section class="contact"><div class="wrap reveal">
-<h2>Scrivici. Raccontaci <em>il tuo locale</em>.</h2>
-<p>Due righe bastano. Di solito rispondiamo entro un’ora.</p>
+<h2>Parliamone <em>due righe</em>.</h2>
+<p>Di solito rispondiamo entro un’ora.</p>
 <a class="btn-wa" href="contatti.html">Vai ai contatti</a>
 </div></section>
 </main>
