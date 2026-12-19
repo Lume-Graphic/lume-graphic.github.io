@@ -700,13 +700,8 @@ body{animation:page-in .45s ease both}
 <h2>Contattaci <em>via email</em></h2>
 <p>Compila due righe: la leggiamo tutti e tre e ti rispondiamo appena possibile.</p>
 <p class="email-direct">Email diretta: <a href="mailto:lume.studio.napoli@gmail.com">lume.studio.napoli@gmail.com</a></p>
-<form class="email-form" id="email-form" action="https://formsubmit.co/lume.studio.napoli@gmail.com" method="POST">
-<input type="hidden" name="_subject" id="form-subject" value="Nuovo contatto dal sito LUME">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_autoresponse" value="Grazie per averci scritto! Abbiamo ricevuto il tuo messaggio e ti ricontatteremo appena possibile. — LUME Studio Creativo, Napoli">
-<input type="hidden" name="_next" value="https://lume-graphic.github.io/contatti.html?inviato=1#email">
-<input type="hidden" name="_replyto" id="form-replyto" value="">
-<input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<form class="email-form" id="email-form" action="https://script.google.com/macros/s/AKfycby48DNbV-HEsvIS5r8KC6VMGeedqxVSVD2q1N5-_ICJQZXhdDxhFroAeQx4-LthBEuz/exec" method="POST" novalidate>
+<input class="honeypot" type="text" name="honeypot" id="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="nome">Nome</label><input id="nome" name="Nome" type="text" autocomplete="given-name" placeholder="Il tuo nome" required></div>
 <div class="field"><label for="cognome">Cognome</label><input id="cognome" name="Cognome" type="text" autocomplete="family-name" placeholder="Il tuo cognome" required></div>
 <div class="field"><label for="email-cliente">Email</label><input id="email-cliente" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@email.it" required></div>
@@ -768,46 +763,52 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   .catch(function(){try{if(!counted)sessionStorage.removeItem('lume-visit-counted');}catch(e){}});
 })();
 
-// form email via FormSubmit: invio HTML normale (niente AJAX e captcha attivo,
-// altrimenti _autoresponse non parte). Dopo l'invio FormSubmit rimanda qui con ?inviato=1.
+// form email veloce via Google Apps Script: fetch no-cors, niente captcha.
 (function(){
  var form=document.getElementById('email-form');
  if(!form)return;
  var status=document.getElementById('form-status');
  var button=document.getElementById('form-submit');
- var email=document.getElementById('email-cliente');
- var replyto=document.getElementById('form-replyto');
+ var endpoint='https://script.google.com/macros/s/AKfycby48DNbV-HEsvIS5r8KC6VMGeedqxVSVD2q1N5-_ICJQZXhdDxhFroAeQx4-LthBEuz/exec';
  function showStatus(type,text){
   status.className='form-status show '+type;
   status.textContent=text;
  }
- // ritorno da FormSubmit dopo un invio riuscito
- try{
-  var params=new URLSearchParams(location.search);
-  if(params.get('inviato')==='1'){
-   showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un\u2019ora.');
-   var wrap=document.getElementById('email');
-   if(wrap)wrap.classList.add('in');
-   params.delete('inviato');
-   var query=params.toString();
-   history.replaceState(null,'',location.pathname+(query?'?'+query:'')+location.hash);
-  }
- }catch(e){}
+ function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
  form.addEventListener('submit',function(event){
+  event.preventDefault();
   status.className='form-status';
   status.textContent='';
-  if(!form.checkValidity()){
-   event.preventDefault();
+  var data={
+   nome:val('nome'),
+   cognome:val('cognome'),
+   email:val('email-cliente'),
+   telefono:val('telefono'),
+   messaggio:val('messaggio'),
+   honeypot:val('form-honeypot')
+  };
+  var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+  if(!data.nome||!data.cognome||!emailOk||!data.messaggio){
    form.reportValidity();
    showStatus('error','Controlla i campi obbligatori: nome, cognome, email valida e messaggio.');
    return;
   }
-  // valido: nessun preventDefault, parte il POST normale verso FormSubmit
-  email.value=email.value.trim();
-  replyto.value=email.value;
+  button.disabled=true;
   button.textContent='Invio in corso\u2026';
-  button.setAttribute('aria-disabled','true');
-  setTimeout(function(){button.disabled=true;},0);
+  fetch(endpoint,{
+   method:'POST',
+   mode:'no-cors',
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify(data)
+  }).then(function(){
+   form.reset();
+   showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un\u2019ora.');
+  }).catch(function(){
+   showStatus('error','Non siamo riusciti a inviare il messaggio. Riprova tra poco oppure scrivici su WhatsApp qui sotto.');
+  }).finally(function(){
+   button.disabled=false;
+   button.textContent='Invia email';
+  });
  });
 })();
 </script>
