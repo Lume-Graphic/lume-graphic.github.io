@@ -522,14 +522,14 @@ h2,.team-names,.service .price{text-shadow:none}
 <body>
 <header id="header"><div class="wrap header-in">
 <a class="brand" href="#top" aria-label="LUME Studio Creativo"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lc"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lc)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><span><span class="brand-name">LUME</span><span class="brand-sub">Studio Creativo</span></span></a>
-<nav><a href="lavori.html">Lavori</a><a href="#servizi">Servizi</a><a href="#contatti">Contatti</a></nav>
+<nav><a href="lavori.html">Lavori</a><a href="#servizi">Servizi</a><a href="contatti.html">Contatti</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="eyebrow">Ciao, siamo LUME · Grafica per bar e locali a Napoli</p>
 <h1>Il tuo locale merita di essere <em>notato</em>.</h1>
 <p class="hero-sub">Locandine, menu, post e loghi: <strong>le cose che la gente guarda prima di entrare</strong>. Le disegniamo noi, perché chi passa si fermi e scelga te.</p>
-<div class="hero-links"><a class="btn solid" href="lavori.html">Guarda i lavori</a><a class="btn" href="#contatti" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide">Scrivici</a><span class="hero-note">Matteo, Giovanni o Giuseppe: di solito rispondiamo entro un’ora.</span></div>
+<div class="hero-links"><a class="btn solid" href="lavori.html">Guarda i lavori</a><a class="btn" href="contatti.html">Scrivici</a><span class="hero-note">Matteo, Giovanni o Giuseppe: di solito rispondiamo entro un’ora.</span></div>
 <p class="for-who"><b>Per chi</b><span>Bar · Cocktail bar · Enoteche · Osterie · Club · Pizzerie</span></p>
 </div><div class="hero-visual" aria-hidden="true">
 <div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Venerdì 15 gennaio</em></div>
@@ -583,17 +583,11 @@ h2,.team-names,.service .price{text-shadow:none}
 <details><summary>Come si comincia, e come si paga?</summary><p>Ci scrivi su WhatsApp: di solito rispondiamo entro un’ora. Se andiamo avanti, prezzo e modalità sono scritti prima di cominciare.</p></details>
 </div></div></section>
 
-<section class="contact" id="contatti"><div class="wrap contact-grid reveal"><div>
+<section class="contact"><div class="wrap reveal">
 <h2>Scrivici. Raccontaci <em>il tuo locale</em>.</h2>
-<p>Due righe bastano: nome del locale e cosa ti serve. Ti risponde uno di noi — Matteo, Giovanni o Giuseppe — senza venditori.</p>
-<button class="btn-wa" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide">Contattaci su WhatsApp</button>
-<p class="zone">Siamo a <strong>Napoli</strong>: passiamo di persona in città e dintorni. Lontano? Lavoriamo online ovunque.</p>
-</div><div class="contact-card"><h3>Prima di scriverci, in breve</h3><ul>
-<li><strong>Risposta entro un’ora</strong>, di solito.</li>
-<li><strong>Prima idea gratuita</strong> entro 48 ore.</li>
-<li><strong>Prezzi chiari</strong>: locandina a partire da 19,99 €, menu a partire da 39,99 €, post a partire da 9,99 €, logo a partire da 79,99 €.</li><li><strong>Totale chiuso prima</strong> di cominciare, nessuna sorpresa.</li>
-<li><strong>Consegna entro 48 ore</strong> dal tuo ok.</li>
-</ul></div></div></section>
+<p>Due righe bastano. Di solito rispondiamo entro un’ora.</p>
+<a class="btn-wa" href="contatti.html">Vai ai contatti</a>
+</div></section>
 </main>
 <footer><div class="wrap footer-in">
 <span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
@@ -622,7 +616,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('nav a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-['servizi','contatti'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
+['servizi'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details[open]').forEach(o=>{if(o!==d)o.open=false})}));
 
 // tilt sobrio sulle scene, solo mouse/trackpad
