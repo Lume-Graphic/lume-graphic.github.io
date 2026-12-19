@@ -713,6 +713,35 @@ h2,.team-names,.service .price{text-shadow:none}
  .wa-person-info strong{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){.wa-slide,.wa-backdrop{transition:none}}
+
+/* accoglienza + minimalismo finale */
+.welcome{padding:6px 0 54px}
+.welcome-photo{position:relative;overflow:hidden;border-radius:26px;border:1px solid rgba(217,188,119,.28)}
+.welcome-photo img{display:block;width:100%;height:clamp(240px,38vw,420px);object-fit:cover;object-position:center 42%}
+.welcome-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(10,8,6,.72))}
+.welcome-photo figcaption{position:absolute;z-index:1;left:28px;bottom:22px;font-family:var(--serif);font-size:clamp(24px,3.4vw,38px);line-height:1.1;color:var(--cream)}
+.about-photo{overflow:hidden;border-radius:22px;border:1px solid rgba(217,188,119,.28);margin-bottom:18px}
+.about-photo img{display:block;width:100%;height:320px;object-fit:cover;object-position:center 38%}
+.wa-slide{width:min(570px,calc(100vw - 48px));padding:32px 34px}
+.wa-slide h2{font-size:38px}
+.wa-person{gap:18px;padding:16px 18px}
+.wa-avatar{flex-basis:96px;width:96px;height:96px}
+.wa-person-info strong{font-size:30px}
+.wa-write{min-height:56px;padding:14px 22px}
+@media(max-width:640px){
+ .welcome{padding-bottom:42px}
+ .welcome-photo{border-radius:20px}
+ .welcome-photo img{height:250px}
+ .welcome-photo figcaption{left:20px;right:20px;bottom:18px}
+ .about-photo img{height:260px}
+ .wa-slide-wrap{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));place-items:center}
+ .wa-slide{width:100%;max-height:calc(100dvh - 24px);padding:26px 18px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .wa-person{grid-template-columns:92px minmax(0,1fr);gap:8px 15px;padding:15px}
+ .wa-avatar{flex-basis:92px;width:92px;height:92px}
+ .wa-write{min-height:54px;width:100%;justify-content:center}
+ .wa-close{width:48px;height:48px}
+}
+@media(max-width:380px){.wa-person{grid-template-columns:88px minmax(0,1fr)}.wa-avatar{flex-basis:88px;width:88px;height:88px}}
 </style>
 </head>
 <body>
@@ -731,19 +760,19 @@ h2,.team-names,.service .price{text-shadow:none}
 <div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Venerdì 15 gennaio</em></div>
 <div class="mini mini-menu"><strong>VELA</strong><small>Menu cocktail</small><span>Spritz <b>7 €</b></span><i></i><span>Negroni <b>9 €</b></span><i></i><span>Signature <b>12 €</b></span></div>
 <div class="mini mini-phone"><div class="mini-phone-in"><small>Vela · Terrazza</small><strong>Aperitivo<br>in terrazza</strong></div></div>
-<p class="hero-caption">Bozze di stile, non lavori di clienti.</p>
 </div></div></section>
 
+<section class="welcome"><div class="wrap"><figure class="welcome-photo reveal"><img src="foto-aperitivo.jpg" alt="Amici che brindano e ridono insieme in un bar" width="1125" height="750" loading="lazy" decoding="async"><figcaption>Un locale accogliente si nota anche da fuori.</figcaption></figure></div></section>
+
 <section class="section alt" id="lavori"><div class="wrap">
-<div class="reveal"><h2>Una serata, <em>quattro momenti</em></h2>
+<div class="reveal"><h2>Come si vede <em>il tuo locale</em></h2>
 <p class="disclaimer">Nota onesta: sono <strong>soltanto bozze indicative</strong> del nostro stile. <strong>Non sono lavori reali</strong> né lavori fatti per clienti.</p></div>
 <div class="night">
 <article class="scene reveal">
           <div class="scene-copy">
-            <p class="scene-time">18:04</p>
             <h3>È così che ti scoprono</h3>
             <p>Un post chiaro dice subito: stasera succede qualcosa.</p>
-            <span class="scene-tag">Post social · Concept</span>
+            <span class="scene-tag">Post social</span>
           </div>
           <div class="stage stage-phone" role="img" aria-label="Concept: post Instagram di un aperitivo visto dentro un telefono">
             <div class="phone-arch" aria-hidden="true"></div>
@@ -754,7 +783,7 @@ h2,.team-names,.service .price{text-shadow:none}
             <div class="phone">
               <span class="phone-btn silent" aria-hidden="true"></span><span class="phone-btn vol-up" aria-hidden="true"></span><span class="phone-btn vol-down" aria-hidden="true"></span><span class="phone-btn side" aria-hidden="true"></span><div class="dynamic-island" aria-hidden="true"></div>
               <div class="phone-screen">
-                <div class="ig-status"><span>18:04</span><span class="ig-status-icons"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3.1" height="4" rx="1" fill="#000"/><rect x="4.7" y="6" width="3.1" height="6" rx="1" fill="#000"/><rect x="9.4" y="3.6" width="3.1" height="8.4" rx="1" fill="#000"/><rect x="14.1" y="1.2" width="3.1" height="10.8" rx="1" fill="#000"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1.4 4.1a10.5 10.5 0 0 1 13.2 0"/><path d="M3.9 6.8a6.7 6.7 0 0 1 8.2 0"/><circle cx="8" cy="10" r="1.25" fill="#000" stroke="none"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x=".6" y=".6" width="21.8" height="10.8" rx="3.4" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1.1"/><rect x="2.1" y="2.1" width="14.7" height="7.8" rx="2" fill="#000"/><path d="M24.7 4v4" stroke="#000" stroke-opacity=".38" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
+                <div class="ig-status"><span></span><span class="ig-status-icons"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3.1" height="4" rx="1" fill="#000"/><rect x="4.7" y="6" width="3.1" height="6" rx="1" fill="#000"/><rect x="9.4" y="3.6" width="3.1" height="8.4" rx="1" fill="#000"/><rect x="14.1" y="1.2" width="3.1" height="10.8" rx="1" fill="#000"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1.4 4.1a10.5 10.5 0 0 1 13.2 0"/><path d="M3.9 6.8a6.7 6.7 0 0 1 8.2 0"/><circle cx="8" cy="10" r="1.25" fill="#000" stroke="none"/></svg><svg viewBox="0 0 27 12" aria-hidden="true"><rect x=".6" y=".6" width="21.8" height="10.8" rx="3.4" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1.1"/><rect x="2.1" y="2.1" width="14.7" height="7.8" rx="2" fill="#000"/><path d="M24.7 4v4" stroke="#000" stroke-opacity=".38" stroke-width="1.7" stroke-linecap="round"/></svg></span></div>
                 <div class="ig-head">
                   <div class="ig-avatar"><span>V</span></div>
                   <div><p class="ig-user">vela.napoli</p><p class="ig-place">Lungomare, Napoli</p></div>
@@ -776,7 +805,7 @@ h2,.team-names,.service .price{text-shadow:none}
                   <div class="ig-post-copy">
                     <p class="small">Vela · Terrazza</p>
                     <p class="big">Aperitivo<br>in terrazza</p>
-                    <span class="pill">Ogni giorno dalle 18</span>
+                    <span class="pill">Aperitivo in terrazza</span>
                   </div>
                 </div>
                 <div class="ig-actions">
@@ -786,7 +815,7 @@ h2,.team-names,.service .price{text-shadow:none}
                   <svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
                 </div>
                 <p class="ig-likes">Post di esempio</p>
-                <p class="ig-caption"><strong>vela.napoli</strong> Aperitivo in terrazza, ogni giorno dalle 18.<span class="tags">#aperitivo #napoli</span></p>
+                <p class="ig-caption"><strong>vela.napoli</strong> Aperitivo in terrazza.<span class="tags">#aperitivo #napoli</span></p>
                 <div class="ig-nav" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
@@ -801,10 +830,9 @@ h2,.team-names,.service .price{text-shadow:none}
         </article>
 <article class="scene reveal">
           <div class="scene-copy">
-            <p class="scene-time">19:30</p>
             <h3>Sul tavolo, senza pensarci</h3>
             <p>Prezzi chiari, ordine vero. Si ordina prima, e meglio.</p>
-            <span class="scene-tag">Menu cocktail · Concept</span>
+            <span class="scene-tag">Menu</span>
           </div>
           <div class="stage stage-table" role="img" aria-label="Concept: menu cocktail appoggiato su un tavolo di legno scuro, accanto a un bicchiere">
             <div class="wood-seams" aria-hidden="true"></div>
@@ -850,10 +878,9 @@ h2,.team-names,.service .price{text-shadow:none}
         </article>
 <article class="scene reveal">
           <div class="scene-copy">
-            <p class="scene-time">21:00</p>
             <h3>In vetrina, mentre passano</h3>
             <p>Data, musica, ingresso. Tutto, in un colpo d’occhio.</p>
-            <span class="scene-tag">Locandina serata · Concept</span>
+            <span class="scene-tag">Locandina</span>
           </div>
           <div class="stage stage-window" role="img" aria-label="Concept: locandina di una serata attaccata alla vetrina del locale di notte">
             <span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span><span class="bokeh b4"></span>
@@ -862,7 +889,7 @@ h2,.team-names,.service .price{text-shadow:none}
               <div class="poster-sun"></div>
               <p class="poster-kicker">Cocktail bar &amp; pista</p>
               <p class="poster-title">NOTTE<span class="outline">FONDA</span></p>
-              <p class="poster-date">Venerdì 15 gennaio · 22:00</p>
+              <p class="poster-date">Venerdì 15 gennaio</p>
               <div class="poster-lineup">
                 <p>DJ set <span>· musica dal vivo</span></p>
                 <p>Cocktail <span>· terrazza</span></p>
@@ -881,10 +908,9 @@ h2,.team-names,.service .price{text-shadow:none}
         </article>
 <article class="scene reveal">
           <div class="scene-copy">
-            <p class="scene-time">23:00</p>
             <h3>Il nome che resta in testa</h3>
             <p>Un segno semplice e luminoso si ricorda domani.</p>
-            <span class="scene-tag">Logo e insegna · Concept</span>
+            <span class="scene-tag">Logo e insegna</span>
           </div>
           <div class="stage stage-sign" role="img" aria-label="Concept: insegna luminosa del cocktail bar Vela sulla facciata di notte">
             <div class="brickwork" aria-hidden="true"></div>
@@ -910,11 +936,11 @@ h2,.team-names,.service .price{text-shadow:none}
 <div class="reveal"><h2>Il locale è buono.<br>Deve solo <em>vedersi</em>.</h2>
 <p class="lead">Locandina fatta in fretta, menu illeggibile, Instagram fermo: è lì che si perdono clienti. Parti da una sola cosa, quella che ti serve adesso.</p></div>
 <div class="services reveal">
-<div class="service"><span class="num">01</span><h3>Locandine per le serate</h3><p>A3/A4 · PDF stampa + versione social</p><span class="price"><small>a partire da</small>19,99 €</span></div>
-<div class="service"><span class="num">02</span><h3>Menu e listini</h3><p>A4 o su misura · PDF per la tipografia</p><span class="price"><small>a partire da</small>39,99 €</span></div>
-<div class="service"><span class="num">03</span><h3>Post per Instagram</h3><p>Post + storia · 10 post <b>79,99 €</b></p><span class="price"><small>a partire da</small>9,99 €</span></div>
-<div class="service"><span class="num">04</span><h3>Logo e immagine</h3><p>Vettoriale per insegna, menu e social</p><span class="price"><small>a partire da</small>79,99 €</span></div>
-<div class="service"><span class="num">05</span><h3>Volantini e flyer</h3><p>A5/A6 fronte-retro · PDF per la tipografia</p><span class="price"><small>a partire da</small>24,99 €</span></div>
+<div class="service"><span class="num">1</span><h3>Locandine per le serate</h3><p>A3/A4 · PDF stampa + versione social</p><span class="price"><small>a partire da</small>19,99 €</span></div>
+<div class="service"><span class="num">2</span><h3>Menu e listini</h3><p>A4 o su misura · PDF per la tipografia</p><span class="price"><small>a partire da</small>39,99 €</span></div>
+<div class="service"><span class="num">3</span><h3>Post per Instagram</h3><p>Post + storia · 10 post <b>79,99 €</b></p><span class="price"><small>a partire da</small>9,99 €</span></div>
+<div class="service"><span class="num">4</span><h3>Logo e immagine</h3><p>Vettoriale per insegna, menu e social</p><span class="price"><small>a partire da</small>79,99 €</span></div>
+<div class="service"><span class="num">5</span><h3>Volantini e flyer</h3><p>A5/A6 fronte-retro · PDF per la tipografia</p><span class="price"><small>a partire da</small>24,99 €</span></div>
 </div><p class="prices-note reveal">“A partire da” è la versione base. <b>Totale chiuso prima di cominciare</b>, nessuna sorpresa. Prima idea gratuita, due giri di modifiche inclusi. Stampa esclusa, file pronti per la tipografia.</p></div></section>
 
 <section class="section alt" id="come"><div class="wrap">
@@ -931,10 +957,10 @@ h2,.team-names,.service .price{text-shadow:none}
 <section class="section" id="chi-siamo"><div class="wrap"><div class="about">
 <div class="reveal"><h2>Uno studio piccolo, <em>fatto di amici</em></h2>
 <p class="team-names">Siamo <em>Matteo, Giovanni e Giuseppe</em>.</p><p>Parli direttamente con chi disegna: niente call center, niente attese. Ci teniamo, perché questo studio è il nostro nome.</p></div>
-<div class="reveal"><div class="frames">
-<div class="frame"><span class="n">N° 01</span><p>Riservato al primo locale</p></div>
-<div class="frame"><span class="n">N° 02</span><p>Riservato al secondo locale</p></div>
-<div class="frame"><span class="n">N° 03</span><p>Riservato al terzo locale</p></div>
+<div class="reveal"><figure class="about-photo"><img src="foto-bar.jpg" alt="Persone sedute al tavolo di un cocktail bar elegante" width="900" height="1350" loading="lazy" decoding="async"></figure><div class="frames">
+<div class="frame"><span class="n">N° 1</span><p>Riservato al primo locale</p></div>
+<div class="frame"><span class="n">N° 2</span><p>Riservato al secondo locale</p></div>
+<div class="frame"><span class="n">N° 3</span><p>Riservato al terzo locale</p></div>
 <p class="frames-note">Nessun cliente inventato: il primo nome vero potrebbe essere il tuo.</p>
 </div></div>
 </div></div></section>
@@ -974,9 +1000,9 @@ h2,.team-names,.service .price{text-shadow:none}
 <h2 id="wa-slide-title">Con chi vuoi <em>parlare?</em></h2>
 <p class="wa-slide-sub" id="wa-slide-sub">Scegli uno di noi: si apre WhatsApp, due righe bastano.</p>
 <div class="wa-people">
-<div class="wa-person"><span class="wa-avatar"><img src="foto-matteo.jpg?v=5" alt="Foto di Matteo" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
-<div class="wa-person"><span class="wa-avatar"><img src="foto-giuseppe.jpg?v=5" alt="Foto di Giuseppe" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giuseppe</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393389168553?text=Ciao%20Giuseppe!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giuseppe su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
-<div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg?v=5" alt="Foto di Giovanni" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-matteo.jpg?v=6" alt="Foto di Matteo" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-giuseppe.jpg?v=6" alt="Foto di Giuseppe" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giuseppe</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393389168553?text=Ciao%20Giuseppe!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giuseppe su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg?v=6" alt="Foto di Giovanni" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
 </div>
 <p class="wa-slide-note">Nessun impegno: prima idea gratuita entro 48 ore.</p>
 </aside>
