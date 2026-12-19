@@ -662,19 +662,19 @@ body{animation:page-in .45s ease both}
 <div class="contact-info reveal"><span><b>Napoli</b> e online ovunque · Prima idea gratuita entro 48 ore · Prezzi a partire da 9,99 €</span></div>
 
 <div class="email-form-wrap reveal" id="email">
-<h2>Oppure scrivici <em>un’email</em></h2>
+<h2>Contattaci <em>via email</em></h2>
 <p>Compila due righe: la leggiamo tutti e tre e ti rispondiamo appena possibile.</p>
 <p class="email-direct">Email diretta: <a href="mailto:lume.studiocreativo@outlook.com">lume.studiocreativo@outlook.com</a></p>
 <form class="email-form" id="email-form" action="https://formsubmit.co/lume.studiocreativo@outlook.com" method="POST" novalidate>
 <input type="hidden" name="_subject" id="form-subject" value="Nuovo contatto dal sito LUME">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_autoresponse" value="Grazie per averci scritto! Abbiamo ricevuto il tuo messaggio e ti ricontatteremo appena possibile. — LUME Studio Creativo, Napoli">
 <input type="hidden" name="_captcha" value="false">
 <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="nome">Nome</label><input id="nome" name="Nome" type="text" autocomplete="given-name" placeholder="Il tuo nome" required></div>
 <div class="field"><label for="cognome">Cognome</label><input id="cognome" name="Cognome" type="text" autocomplete="family-name" placeholder="Il tuo cognome" required></div>
 <div class="field"><label for="email-cliente">Email</label><input id="email-cliente" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@email.it" required></div>
 <div class="field"><label for="telefono">Telefono <span>(facoltativo)</span></label><input id="telefono" name="Telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="Il tuo numero"></div>
-<div class="field full"><label for="destinatario">Chi vuoi contattare?</label><select id="destinatario" name="Chi vuoi contattare" required><option value="Tutti">Tutti</option><option value="Matteo">Matteo</option><option value="Giuseppe">Giuseppe</option><option value="Giovanni">Giovanni</option></select></div>
 <div class="field full"><label for="messaggio">Messaggio</label><textarea id="messaggio" name="Messaggio" placeholder="Raccontaci del tuo locale e di cosa ti serve…" required></textarea></div>
 <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
 <div class="form-actions"><button class="btn-email" id="form-submit" type="submit">Invia email</button><p class="privacy-note">Usiamo i tuoi dati solo per risponderti. Niente spam, niente newsletter.</p></div>
@@ -730,7 +730,6 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
  var status=document.getElementById('form-status');
  var button=document.getElementById('form-submit');
  var subject=document.getElementById('form-subject');
- var recipient=document.getElementById('destinatario');
  function showStatus(type,text){
   status.className='form-status show '+type;
   status.textContent=text;
@@ -744,11 +743,11 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
    showStatus('error','Controlla i campi obbligatori: nome, cognome, email valida e messaggio.');
    return;
   }
-  var who=recipient.value||'Tutti';
-  subject.value='Nuovo contatto dal sito LUME per '+who;
+  subject.value='Nuovo contatto dal sito LUME';
   var data=new FormData(form);
   data.set('_subject',subject.value);
   data.set('_replyto',document.getElementById('email-cliente').value.trim());
+  data.set('_autoresponse','Grazie per averci scritto! Abbiamo ricevuto il tuo messaggio e ti ricontatteremo appena possibile. — LUME Studio Creativo, Napoli');
   button.disabled=true;
   button.textContent='Invio in corso…';
   fetch('https://formsubmit.co/ajax/lume.studiocreativo@outlook.com',{
@@ -764,7 +763,6 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   })
   .then(function(){
    form.reset();
-   recipient.value='Tutti';
    showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un’ora.');
   })
   .catch(function(){
