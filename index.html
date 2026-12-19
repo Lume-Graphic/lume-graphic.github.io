@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>LUME — Studio Creativo · Grafica per bar e locali</title>
 <meta name="description" content="LUME è uno studio creativo piccolo e indipendente. Disegniamo locandine, menu, contenuti social e loghi per bar e locali.">
+<meta name="theme-color" content="#12100d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LUME — Studio Creativo">
+<meta property="og:title" content="LUME — Studio Creativo · Grafica per bar e locali">
+<meta property="og:description" content="Locandine, menu, social e loghi per bar e locali. Prima idea gratuita, senza impegno.">
+<meta property="og:url" content="https://lume-graphic.github.io/">
+<meta property="og:image" content="https://lume-graphic.github.io/og-lume.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LUME — Studio Creativo. Grafica per bar e locali: locandine, menu, social e loghi.">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LUME — Studio Creativo · Grafica per bar e locali">
+<meta name="twitter:description" content="Locandine, menu, social e loghi per bar e locali. Prima idea gratuita, senza impegno.">
+<meta name="twitter:image" content="https://lume-graphic.github.io/og-lume.png">
+<meta name="twitter:image:alt" content="LUME — Studio Creativo. Grafica per bar e locali: locandine, menu, social e loghi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27%2312100d%27%2F%3E%3Cdefs%3E%3CclipPath%20id%3D%27c%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%276%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%276%27%20fill%3D%27%23c9a24b%27%2F%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Cpolygon%20points%3D%2729.7%2C0%2048%2C0%2048%2C18.3%27%20fill%3D%27%23dec17c%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M10.5%2011h9.6v13.8l4.1%204.1h15.1v9.9H10.5z%27%20fill%3D%27%2312100d%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -467,6 +483,71 @@
     .pain,.step,.stage,.btn-ghost,nav a::after{transition:none}
     .pain:hover,.step:hover,.stage:hover,.btn-ghost:hover{transform:none}
   }
+
+  /* ---------- aggiunte: locali, lancio, primi clienti, FAQ, zona ---------- */
+  .venue-types{
+    margin-top:54px;padding-top:26px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;
+    color:var(--muted);font-size:15px;
+  }
+  .venue-types .vt-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .venue-types .vt-list{font-family:var(--serif);font-size:21px;color:var(--cream);letter-spacing:.02em}
+  .venue-types .vt-list span{color:var(--gold);padding:0 2px}
+  .launch{
+    margin-top:52px;border:1px solid rgba(201,162,75,.42);border-radius:20px;
+    padding:42px 44px;position:relative;overflow:hidden;
+    background:radial-gradient(520px 300px at 88% 0%,rgba(201,162,75,.16),transparent 65%),linear-gradient(150deg,#211a12,#171410 70%);
+    box-shadow:inset 0 1px 0 rgba(242,234,217,.06),0 26px 60px rgba(0,0,0,.32);
+  }
+  .launch .eyebrow{margin-bottom:18px}
+  .launch h3{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1.15;max-width:22ch}
+  .launch h3 em{font-style:italic;color:var(--gold-soft)}
+  .launch>p{margin-top:18px;color:var(--muted);font-size:16.5px;line-height:1.72;max-width:62ch}
+  .launch>p strong{color:var(--cream);font-weight:500}
+  .launch-points{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .launch-point{border-top:1px solid rgba(201,162,75,.35);padding-top:18px}
+  .launch-point h4{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.25;margin-bottom:8px}
+  .launch-point p{color:var(--muted);font-size:14.5px;line-height:1.62}
+  .launch-point p strong{color:var(--cream);font-weight:500}
+  @media (max-width:820px){
+    .launch{padding:32px 26px}
+    .launch-points{grid-template-columns:1fr;gap:8px}
+    .venue-types .vt-list{font-size:19px}
+  }
+  .first-clients{margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+  .first-clients h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.8vw,40px);line-height:1.15;max-width:24ch}
+  .first-clients h3 em{font-style:italic;color:var(--gold-soft)}
+  .first-clients>p{margin-top:16px;color:var(--muted);font-size:16.5px;line-height:1.72;max-width:62ch}
+  .first-clients>p strong{color:var(--cream);font-weight:500}
+  .client-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .client-frame{
+    min-height:168px;border:1px dashed rgba(201,162,75,.45);border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    padding:26px 20px;text-align:center;
+    background:radial-gradient(220px 150px at 50% 0%,rgba(201,162,75,.1),transparent 70%);
+  }
+  .client-frame .cf-num{font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--gold)}
+  .client-frame .cf-name{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.2;color:var(--cream)}
+  .client-frame .cf-note{font-size:13.5px;color:var(--faint);line-height:1.55;max-width:24ch}
+  @media (max-width:820px){.client-frames{grid-template-columns:1fr}.client-frame{min-height:132px}}
+  .faq{margin-top:48px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+    padding:24px 4px;font-family:var(--serif);font-size:clamp(21px,2.6vw,26px);font-weight:600;line-height:1.25;
+    transition:color .25s ease;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:hover{color:var(--gold-soft)}
+  .faq summary::after{content:"+";flex:none;font-family:var(--sans);font-size:24px;font-weight:400;color:var(--gold);transition:transform .3s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .faq-a{padding:0 4px 28px;color:var(--muted);font-size:16px;line-height:1.72;max-width:66ch}
+  .faq .faq-a strong{color:var(--cream);font-weight:500}
+  .zone{margin-top:18px;font-size:15px;color:var(--muted);position:relative}
+  .zone strong{color:var(--gold-soft);font-weight:500}
+  @media (prefers-reduced-motion:reduce){
+    .faq summary,.faq summary::after{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -501,6 +582,10 @@
         <a class="btn-ghost" href="#lavori">Guarda i lavori</a>
         <span class="hero-note">Prima idea gratuita, senza impegno.</span>
       </div>
+      <p class="venue-types">
+        <span class="vt-label">Per chi</span>
+        <span class="vt-list">Bar <span>·</span> Cocktail bar <span>·</span> Enoteche <span>·</span> Osterie <span>·</span> Club <span>·</span> Pizzerie</span>
+      </p>
     </div>
   </section>
 
@@ -765,6 +850,26 @@
           <p>Prezzo chiaro detto prima di iniziare, modifiche finché non sei convinto, file pronti per stampa e social. <strong>Niente sorprese alla fine.</strong></p>
         </article>
       </div>
+
+      <div class="launch reveal">
+        <p class="eyebrow">Pacchetto lancio · primi locali</p>
+        <h3>Stiamo cominciando. E chi comincia con noi, <em>ci guadagna</em>.</h3>
+        <p>Non abbiamo ancora un portfolio di clienti da mostrare, e non fingiamo di averlo. In cambio, per i primi locali che ci daranno fiducia, le condizioni sono quelle di uno studio che deve farsi un nome: <strong>più cura, prezzi onesti e nessuna fretta di chiudere la pratica</strong>.</p>
+        <div class="launch-points">
+          <div class="launch-point">
+            <h4>Prima idea gratuita</h4>
+            <p>Ci racconti il locale, noi disegniamo una prima proposta vera. <strong>Se non ti convince, finisce lì</strong> e non ci devi niente.</p>
+          </div>
+          <div class="launch-point">
+            <h4>Prezzo di lancio, bloccato</h4>
+            <p>I prezzi sono quelli di chi sta cominciando. Chi parte adesso <strong>se li tiene anche dopo</strong>, quando il portfolio sarà pieno.</p>
+          </div>
+          <div class="launch-point">
+            <h4>Seguito da vicino</h4>
+            <p>Parli direttamente con chi disegna, modifiche finché sei convinto e file pronti per stampa e social. <strong>Come un cliente importante, perché per noi lo sei.</strong></p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -783,6 +888,58 @@
           <p>Tra un anno, con il portfolio pieno, costeremo di più. Chi comincia adesso con noi, quel prezzo se lo tiene.</p>
         </div>
       </div>
+
+      <div class="first-clients reveal">
+        <h3>I primi locali <em>stanno arrivando</em></h3>
+        <p>Questo spazio è pronto per loro: nome, foto e lavoro vero dei primi locali che crederanno in noi. <strong>Non lo riempiamo con clienti inventati</strong> — lo riempirà chi comincia. Magari il tuo locale.</p>
+        <div class="client-frames">
+          <div class="client-frame">
+            <p class="cf-num">N° 01</p>
+            <p class="cf-name">Il primo locale</p>
+            <p class="cf-note">Qui ci sarà il nome di chi ha creduto in noi per primo.</p>
+          </div>
+          <div class="client-frame">
+            <p class="cf-num">N° 02</p>
+            <p class="cf-name">Il secondo locale</p>
+            <p class="cf-note">E qui il lavoro vero, con la foto del locale.</p>
+          </div>
+          <div class="client-frame">
+            <p class="cf-num">N° 03</p>
+            <p class="cf-name">Il terzo locale</p>
+            <p class="cf-note">Tre cornici pronte. La prossima potrebbe avere il tuo nome.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- domande frequenti -->
+  <section class="section" id="faq">
+    <div class="wrap reveal">
+      <h2>Le domande che ci fanno <em>i titolari</em></h2>
+      <p class="lead">Risposte chiare, senza giri di parole. Se la tua domanda non c'è, scrivici: rispondiamo noi.</p>
+      <div class="faq">
+        <details>
+          <summary>Quanto costa?</summary>
+          <p class="faq-a">Dipende da cosa ti serve: una locandina non è un menu completo, e un logo non è un mese di post. Per questo <strong>prima vedi la prima idea gratuita</strong>, poi ti diciamo un prezzo chiaro e chiuso, prima di iniziare. Nessun costo nascosto e nessuna sorpresa alla fine: se il prezzo non ti va, non si parte e non ci devi niente.</p>
+        </details>
+        <details>
+          <summary>In quanto tempo è pronto?</summary>
+          <p class="faq-a">La prima idea arriva <strong>in pochi giorni</strong> da quando ci scrivi. Poi i tempi dipendono dal lavoro: una locandina o un post si chiudono in fretta, un menu o un logo chiedono qualche giorno in più, anche per le tue modifiche. Se hai una serata in arrivo, diccelo subito: <strong>ci organizziamo intorno alla tua data</strong>, e se non ce la facciamo te lo diciamo prima, non dopo.</p>
+        </details>
+        <details>
+          <summary>Posso chiedere modifiche?</summary>
+          <p class="faq-a">Sì, ed è normale: colori, testi, foto, dettagli. Lavoriamo <strong>finché non sei convinto</strong>, senza contare le revisioni come un tassametro. L'unica cosa che ti chiediamo è di dirci tutto quello che non ti convince in una volta sola, così arriviamo prima al risultato giusto.</p>
+        </details>
+        <details>
+          <summary>Stampate anche voi?</summary>
+          <p class="faq-a">Noi disegniamo e ti consegniamo <strong>file pronti per la tipografia</strong>: formato giusto, margini e colori corretti, così la stampa viene come la vedi a schermo. Puoi stamparli dove vuoi tu; se non hai una tipografia di fiducia, ti aiutiamo a trovarne una in zona e a preparare tutto.</p>
+        </details>
+        <details>
+          <summary>Come si comincia, e come si paga?</summary>
+          <p class="faq-a">Si comincia con un messaggio su WhatsApp: ci racconti il locale e cosa ti serve, e noi prepariamo la prima idea gratuita. <strong>Si paga solo se decidi di andare avanti</strong>, con il prezzo già concordato prima di iniziare e modalità semplici, da concordare insieme. Niente contratti complicati e niente vincoli: se un lavoro non ti serve più, basta dirlo.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -796,6 +953,7 @@
         Scrivici su WhatsApp
       </a>
       <p class="small">Niente call center, niente preventivi automatici. Rispondiamo noi.</p>
+      <p class="zone"><strong>Lavoriamo in zona e online ovunque</strong>: se il tuo locale è vicino passiamo di persona, se è lontano facciamo tutto da remoto, senza che cambi niente.</p>
     </div>
   </section>
 </main>
@@ -808,7 +966,7 @@
       </svg>
       <span class="name">LUME</span>
     </div>
-    <p>Studio Creativo · Grafica per bar e locali · © 2026</p>
+    <p>Studio Creativo · Grafica per bar e locali · In zona e online ovunque · © 2026</p>
   </div>
 </footer>
 
