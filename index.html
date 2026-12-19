@@ -432,6 +432,40 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
   .wa-fixed{width:54px;height:54px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
   footer{padding-bottom:104px}
 }
+
+/* nomi, prezzi, 48 ore + correzioni verifica */
+.hero-visual{min-height:400px}
+.mini-poster{right:38%;top:14px;width:42%;transform:rotate(-3deg)}
+.mini-menu{right:3%;top:92px;width:38%;transform:rotate(2.5deg)}
+.mini-phone{right:29%;bottom:18px;width:27%;transform:rotate(-1.5deg)}
+.hero-caption{right:3%;bottom:0;color:var(--muted);background:rgba(18,16,13,.82);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.menu-paper{overflow:hidden;padding:2.15cqw 4.2cqw 1.75cqw}
+.menu-mark{width:3.7cqw;height:3.7cqw;margin-bottom:.55cqw}
+.menu-mark span{font-size:2.2cqw}
+.menu-name{font-size:4.55cqw}
+.menu-sub{font-size:1.32cqw;margin:.6cqw 0 .9cqw}
+.menu-sec{font-size:1.4cqw;margin:.95cqw 0 .45cqw}
+.menu-list li{padding:.3cqw 0;gap:1cqw}
+.menu-drink{font-size:2.18cqw;line-height:1.02}
+.menu-ing{font-size:1.48cqw;line-height:1.2;margin-top:.22cqw;color:#5f4c34}
+.menu-price{font-size:2.32cqw}
+.menu-foot{margin-top:auto;padding-top:.75cqw;font-size:1.72cqw;color:#6d5327}
+.service{grid-template-columns:52px 1fr 1.25fr auto}
+.service .price{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--gold-soft);white-space:nowrap;text-align:right}
+.service .price small{display:block;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.prices-note{margin-top:16px;color:var(--faint);font-size:14px}
+.team-names{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.2;color:var(--cream);margin-top:16px}
+.team-names em{font-style:italic;color:var(--gold-soft)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:56px;align-items:center;position:relative}
+.contact-card{border:1px solid rgba(201,162,75,.4);border-radius:18px;padding:26px 28px;background:linear-gradient(140deg,rgba(201,162,75,.1),rgba(201,162,75,.02))}
+.contact-card h3{font-family:var(--serif);font-size:25px;font-weight:600;margin-bottom:14px}
+.contact-card ul{list-style:none;display:grid;gap:11px;color:var(--muted);font-size:15px}
+.contact-card li{padding-left:20px;position:relative}
+.contact-card li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+.contact-card strong{color:var(--cream);font-weight:500}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:34px}}
+@media(max-width:720px){.service{grid-template-columns:38px 1fr auto}.service p{grid-column:2}.service .price{grid-column:3;grid-row:1;font-size:19px}}
+@media(max-width:480px){.hero-visual{min-height:330px}.mini-poster{right:39%;width:44%}.mini-menu{top:76px;width:40%}.mini-phone{right:28%;bottom:26px;width:29%}.hero-caption{display:block;right:0;font-size:11px}.contact-card{padding:22px}.team-names{font-size:27px}}
 </style>
 </head>
 <body>
@@ -444,10 +478,10 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 <p class="eyebrow">Ciao, siamo LUME · Grafica per bar e locali a Napoli</p>
 <h1>Il tuo locale merita di essere <em>notato</em>.</h1>
 <p class="hero-sub">Locandine, menu, post e loghi: <strong>le cose che la gente guarda prima di entrare</strong>. Le disegniamo noi, perché chi passa si fermi e scelga te.</p>
-<div class="hero-links"><a class="btn solid" href="#lavori">Guarda i lavori</a><a class="btn" href="#contatti">Scrivici</a><span class="hero-note">Ti risponde uno di noi. Nessun impegno.</span></div>
+<div class="hero-links"><a class="btn solid" href="#lavori">Guarda i lavori</a><a class="btn" href="#contatti">Scrivici</a><span class="hero-note">Matteo, Giovanni o Giuseppe: di solito rispondiamo entro un’ora.</span></div>
 <p class="for-who"><b>Per chi</b><span>Bar · Cocktail bar · Enoteche · Osterie · Club · Pizzerie</span></p>
 </div><div class="hero-visual" aria-hidden="true">
-<div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Sabato 19 dicembre</em></div>
+<div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Venerdì 15 gennaio</em></div>
 <div class="mini mini-menu"><strong>VELA</strong><small>Menu cocktail</small><span>Spritz <b>7 €</b></span><i></i><span>Negroni <b>9 €</b></span><i></i><span>Signature <b>12 €</b></span></div>
 <div class="mini mini-phone"><div class="mini-phone-in"><small>Vela · Terrazza</small><strong>Aperitivo<br>in terrazza</strong></div></div>
 <p class="hero-caption">Bozze di stile, non lavori di clienti.</p>
@@ -539,8 +573,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
               </ul>
               <p class="menu-sec">Signature</p>
               <ul class="menu-list">
-                <li><span class="menu-drink">Vela al tramonto<span class="menu-ing">Mezcal, passion fruit, lime, sale affumicato</span></span><span class="menu-dots"></span><span class="menu-price">12&nbsp;€</span></li>
-                <li><span class="menu-drink">Gin tonic botanico<span class="menu-ing">Gin alle erbe, tonica, rosmarino</span></span><span class="menu-dots"></span><span class="menu-price">10&nbsp;€</span></li>
+                <li><span class="menu-drink">Vela al tramonto<span class="menu-ing">Mezcal, passion fruit, lime</span></span><span class="menu-dots"></span><span class="menu-price">12&nbsp;€</span></li>
+                <li><span class="menu-drink">Gin tonic botanico<span class="menu-ing">Gin botanico, tonica, rosmarino</span></span><span class="menu-dots"></span><span class="menu-price">10&nbsp;€</span></li>
                 <li><span class="menu-drink">Analcolico Vela<span class="menu-ing">Agrumi, zenzero, tonica, basilico</span></span><span class="menu-dots"></span><span class="menu-price">6&nbsp;€</span></li>
               </ul>
               <p class="menu-foot">Prezzi IVA inclusa · Allergeni in cassa</p>
@@ -581,7 +615,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
               <div class="poster-sun"></div>
               <p class="poster-kicker">Cocktail bar &amp; pista</p>
               <p class="poster-title">NOTTE<span class="outline">FONDA</span></p>
-              <p class="poster-date">Sabato 19 dicembre · 22:00</p>
+              <p class="poster-date">Venerdì 15 gennaio · 22:00</p>
               <div class="poster-lineup">
                 <p>DJ set <span>· musica dal vivo</span></p>
                 <p>Cocktail <span>· terrazza</span></p>
@@ -629,27 +663,27 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 <div class="reveal"><h2>Il locale è buono.<br>Deve solo <em>vedersi</em>.</h2>
 <p class="lead">Locandina fatta in fretta, menu illeggibile, Instagram fermo: è lì che si perdono clienti. Parti da una sola cosa, quella che ti serve adesso.</p></div>
 <div class="services reveal">
-<div class="service"><span class="num">01</span><h3>Locandine per le serate</h3><p>PDF stampa + versione social, formati a scelta.</p></div>
-<div class="service"><span class="num">02</span><h3>Menu e listini</h3><p>Pagine e listini impaginati, PDF pronto per la tipografia.</p></div>
-<div class="service"><span class="num">03</span><h3>Post per Instagram</h3><p>Grafiche pronte da pubblicare, in formato post e storia.</p></div>
-<div class="service"><span class="num">04</span><h3>Logo e immagine</h3><p>Logo vettoriale + versioni per insegna, menu e social.</p></div>
-<div class="service"><span class="num">05</span><h3>Volantini e stampa</h3><p>File con margini e abbondanze corretti per la tipografia.</p></div>
-</div></div></section>
+<div class="service"><span class="num">01</span><h3>Locandine per le serate</h3><p>Formati A3/A4: PDF stampa + versione social.</p><span class="price"><small>da</small>19 €</span></div>
+<div class="service"><span class="num">02</span><h3>Menu e listini</h3><p>A4 o formato su misura, PDF pronto per la tipografia.</p><span class="price"><small>da</small>39 €</span></div>
+<div class="service"><span class="num">03</span><h3>Post per Instagram</h3><p>Post e storia pronti da pubblicare. Pacchetto 10 post: 79 €.</p><span class="price"><small>da</small>9 €</span></div>
+<div class="service"><span class="num">04</span><h3>Logo e immagine</h3><p>Vettoriale + versioni per insegna, menu e social.</p><span class="price"><small>da</small>79 €</span></div>
+<div class="service"><span class="num">05</span><h3>Volantini e flyer</h3><p>A5/A6, fronte-retro: file corretti per la tipografia.</p><span class="price"><small>da</small>24 €</span></div>
+</div><p class="prices-note reveal">Prezzi di partenza: il prezzo finale è chiuso prima di cominciare, nessuna sorpresa.</p></div></section>
 
 <section class="section alt" id="come"><div class="wrap">
 <div class="reveal"><h2>Come si <em>comincia</em></h2></div>
 <div class="steps reveal">
 <div class="step"><span class="num">1</span><h3>Ci scrivi due righe</h3><p>Nome del locale e cosa ti serve. Basta questo.</p></div>
-<div class="step"><span class="num">2</span><h3>Vedi una prima idea</h3><p>Una bozza per il tuo locale, di norma entro 3 giorni lavorativi.</p></div>
+<div class="step"><span class="num">2</span><h3>Vedi una prima idea</h3><p>Una bozza per il tuo locale, entro 48 ore.</p></div>
 <div class="step"><span class="num">3</span><h3>Se ti piace, la finiamo</h3><p>Due giri di modifiche inclusi, poi file definitivi.</p></div>
 </div>
 <div class="launch reveal"><h3>Pacchetto lancio per i <em>primi locali</em></h3>
-<ul class="launch-list"><li><strong>Prima idea gratuita</strong>: una bozza pensata per il tuo locale, di norma entro 3 giorni lavorativi. Nessun impegno; i file definitivi arrivano solo se andiamo avanti.</li><li><strong>Primo lavoro a prezzo di lancio</strong>, bloccato per chi parte adesso.</li><li><strong>Prezzo chiuso prima di cominciare</strong>: nessuna sorpresa.</li><li>Due giri di modifiche inclusi e file pronti per stampa e social.</li></ul></div>
+<ul class="launch-list"><li><strong>Prima idea gratuita</strong>: una bozza per il tuo locale entro 48 ore, senza impegno. I file definitivi arrivano solo se andiamo avanti.</li><li><strong>Prezzi di lancio bloccati</strong> per i primi locali che partono con noi.</li><li><strong>Consegna entro 48 ore</strong> dal tuo ok, prezzo chiuso prima.</li><li>Due giri di modifiche inclusi, file pronti per stampa e social.</li></ul></div>
 </div></section>
 
 <section class="section" id="chi-siamo"><div class="wrap"><div class="about">
 <div class="reveal"><h2>Uno studio piccolo, <em>fatto di amici</em></h2>
-<p>Parli direttamente con chi disegna. Niente call center, niente attese: <strong>persone vere, che ci tengono</strong> perché questo studio è il nostro nome.</p></div>
+<p class="team-names">Siamo <em>Matteo, Giovanni e Giuseppe</em>.</p><p>Parli direttamente con chi disegna: niente call center, niente attese. Ci teniamo, perché questo studio è il nostro nome.</p></div>
 <div class="reveal"><div class="frames">
 <div class="frame"><span class="n">N° 01</span><p>Riservato al primo locale</p></div>
 <div class="frame"><span class="n">N° 02</span><p>Riservato al secondo locale</p></div>
@@ -661,19 +695,24 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 <section class="section alt" id="faq"><div class="wrap">
 <div class="reveal"><h2>Le domande dei <em>titolari</em></h2></div>
 <div class="faq reveal">
-<details><summary>Quanto costa?</summary><p>Dipende dal lavoro: prezzo chiuso prima di cominciare, nessuna sorpresa.</p></details>
-<details><summary>In quanto tempo è pronto?</summary><p>Di norma: prima idea entro 3 giorni lavorativi, locandina finita in 2–3 giorni dall’ok, menu in 4–5. Logo e immagine completa: tempi concordati prima.</p></details>
+<details><summary>Quanto costa?</summary><p>Locandina da 19 €, menu da 39 €, post social da 9 € (10 post 79 €), logo da 79 €, volantino da 24 €. Sono prezzi di partenza: il prezzo finale è chiuso prima di cominciare, nessuna sorpresa.</p></details>
+<details><summary>In quanto tempo è pronto?</summary><p>Massimo 48 ore: prima idea entro 48 ore, lavoro finito entro 48 ore dal tuo ok.</p></details>
 <details><summary>Posso chiedere modifiche?</summary><p>Sono inclusi due giri di modifiche. Se serve altro, lo concordiamo prima, senza sorprese.</p></details>
 <details><summary>Stampate anche voi?</summary><p>Ti consegniamo file pronti per la tipografia, nelle misure giuste.</p></details>
-<details><summary>Come si comincia, e come si paga?</summary><p>Ci scrivi su WhatsApp e vedi la prima idea gratis. Se andiamo avanti, prezzo e modalità sono scritti prima di cominciare.</p></details>
+<details><summary>Come si comincia, e come si paga?</summary><p>Ci scrivi su WhatsApp: di solito rispondiamo entro un’ora. Se andiamo avanti, prezzo e modalità sono scritti prima di cominciare.</p></details>
 </div></div></section>
 
-<section class="contact" id="contatti"><div class="wrap reveal">
+<section class="contact" id="contatti"><div class="wrap contact-grid reveal"><div>
 <h2>Scrivici. Raccontaci <em>il tuo locale</em>.</h2>
-<p>Due righe bastano: nome del locale e cosa ti serve. Ti risponde uno di noi, senza impegno e senza venditori.</p>
+<p>Due righe bastano: nome del locale e cosa ti serve. Ti risponde uno di noi — Matteo, Giovanni o Giuseppe — senza venditori.</p>
 <a class="btn-wa" href="https://wa.me/393715402893?text=Ciao!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener">Scrivici su WhatsApp</a>
 <p class="zone">Siamo a <strong>Napoli</strong>: passiamo di persona in città e dintorni. Lontano? Lavoriamo online ovunque.</p>
-</div></section>
+</div><div class="contact-card"><h3>Prima di scriverci, in breve</h3><ul>
+<li><strong>Risposta entro un’ora</strong>, di solito.</li>
+<li><strong>Prima idea gratuita</strong> entro 48 ore.</li>
+<li><strong>Prezzi chiari</strong>: locandina da 19 €, menu da 39 €.</li>
+<li><strong>Consegna entro 48 ore</strong> dal tuo ok.</li>
+</ul></div></div></section>
 </main>
 <footer><div class="wrap footer-in">
 <span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
