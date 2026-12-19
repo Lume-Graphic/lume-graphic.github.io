@@ -603,6 +603,43 @@ body{animation:page-in .45s ease both}
 }
 @media(max-width:360px){nav{gap:6px;margin-left:12px}nav a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){body{animation:none}.home-door,.person-card,.service,.wa-person{transition:none}}
+
+/* form email */
+.email-form-wrap{margin-top:54px;position:relative;max-width:760px}
+.email-form-wrap h2{font-size:clamp(30px,4.4vw,44px)}
+.email-form-wrap>p{color:var(--muted);margin-top:12px;font-size:16px}
+.email-direct{margin-top:14px;color:var(--faint);font-size:14.5px}
+.email-direct a{color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(217,188,119,.45)}
+.email-direct a:hover{color:var(--cream)}
+.email-form{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.field label span{color:var(--faint);letter-spacing:.04em;text-transform:none;font-weight:400}
+.field input,.field select,.field textarea{width:100%;min-height:54px;border:1px solid rgba(217,188,119,.32);border-radius:14px;background:rgba(255,255,255,.035);color:var(--cream);font:inherit;font-size:16px;padding:13px 16px;outline:none;transition:border-color .25s,background .25s}
+.field textarea{min-height:132px;resize:vertical;line-height:1.55}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold-soft) 50%),linear-gradient(135deg,var(--gold-soft) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:42px}
+.field select option{background:#1d1913;color:var(--cream)}
+.field input::placeholder,.field textarea::placeholder{color:#8f8271}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(217,188,119,.75);background:rgba(217,188,119,.055)}
+.field input:invalid:not(:placeholder-shown){border-color:rgba(224,122,95,.65)}
+.honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px}
+.btn-email{border:0;cursor:pointer;background:linear-gradient(135deg,#eed28e,#c9a24b 58%,#a97f31);color:#171410;font:inherit;font-weight:700;font-size:16px;min-height:56px;padding:14px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .28s,box-shadow .28s,opacity .25s}
+.btn-email:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.34)}
+.btn-email:disabled{cursor:wait;opacity:.68}
+.privacy-note{color:var(--faint);font-size:13px;line-height:1.5;max-width:44ch}
+.form-status{grid-column:1/-1;display:none;border-radius:14px;padding:15px 18px;font-size:15px;line-height:1.55}
+.form-status.show{display:block}
+.form-status.success{border:1px solid rgba(62,224,124,.5);background:rgba(37,211,102,.09);color:#d8f5e3}
+.form-status.error{border:1px solid rgba(224,122,95,.55);background:rgba(176,58,32,.12);color:#f3d5cb}
+@media(max-width:640px){
+ .email-form-wrap{margin-top:44px}
+ .email-form{grid-template-columns:1fr;gap:14px;margin-top:24px}
+ .field.full,.form-actions,.form-status{grid-column:auto}
+ .btn-email{width:100%;justify-content:center}
+ .privacy-note{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -623,6 +660,27 @@ body{animation:page-in .45s ease both}
 <article class="person-card"><img class="person-photo" src="foto-giovanni.jpg?v=7" alt="Foto di Giovanni" width="480" height="480"><h2>Giovanni</h2><p>Di solito risponde entro un’ora</p><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></article>
 </div>
 <div class="contact-info reveal"><span><b>Napoli</b> e online ovunque · Prima idea gratuita entro 48 ore · Prezzi a partire da 9,99 €</span></div>
+
+<div class="email-form-wrap reveal" id="email">
+<h2>Oppure scrivici <em>un’email</em></h2>
+<p>Compila due righe: la leggiamo tutti e tre e ti rispondiamo appena possibile.</p>
+<p class="email-direct">Email diretta: <a href="mailto:lume.studiocreativo@outlook.com">lume.studiocreativo@outlook.com</a></p>
+<form class="email-form" id="email-form" action="https://formsubmit.co/lume.studiocreativo@outlook.com" method="POST" novalidate>
+<input type="hidden" name="_subject" id="form-subject" value="Nuovo contatto dal sito LUME">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="field"><label for="nome">Nome</label><input id="nome" name="Nome" type="text" autocomplete="given-name" placeholder="Il tuo nome" required></div>
+<div class="field"><label for="cognome">Cognome</label><input id="cognome" name="Cognome" type="text" autocomplete="family-name" placeholder="Il tuo cognome" required></div>
+<div class="field"><label for="email-cliente">Email</label><input id="email-cliente" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@email.it" required></div>
+<div class="field"><label for="telefono">Telefono <span>(facoltativo)</span></label><input id="telefono" name="Telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="Il tuo numero"></div>
+<div class="field full"><label for="destinatario">Chi vuoi contattare?</label><select id="destinatario" name="Chi vuoi contattare" required><option value="Tutti">Tutti</option><option value="Matteo">Matteo</option><option value="Giuseppe">Giuseppe</option><option value="Giovanni">Giovanni</option></select></div>
+<div class="field full"><label for="messaggio">Messaggio</label><textarea id="messaggio" name="Messaggio" placeholder="Raccontaci del tuo locale e di cosa ti serve…" required></textarea></div>
+<div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+<div class="form-actions"><button class="btn-email" id="form-submit" type="submit">Invia email</button><p class="privacy-note">Usiamo i tuoi dati solo per risponderti. Niente spam, niente newsletter.</p></div>
+</form>
+</div>
+
 
 
 </div></section>
@@ -663,6 +721,60 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
   .then(function(d){if(d&&typeof d.value==='number'){num.textContent=d.value.toLocaleString('it-IT');el.classList.add('show');}})
   .catch(function(){try{if(!counted)sessionStorage.removeItem('lume-visit-counted');}catch(e){}});
+})();
+
+// form email gratuito via FormSubmit AJAX, senza ricaricare la pagina
+(function(){
+ var form=document.getElementById('email-form');
+ if(!form)return;
+ var status=document.getElementById('form-status');
+ var button=document.getElementById('form-submit');
+ var subject=document.getElementById('form-subject');
+ var recipient=document.getElementById('destinatario');
+ function showStatus(type,text){
+  status.className='form-status show '+type;
+  status.textContent=text;
+ }
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  status.className='form-status';
+  status.textContent='';
+  if(!form.checkValidity()){
+   form.reportValidity();
+   showStatus('error','Controlla i campi obbligatori: nome, cognome, email valida e messaggio.');
+   return;
+  }
+  var who=recipient.value||'Tutti';
+  subject.value='Nuovo contatto dal sito LUME per '+who;
+  var data=new FormData(form);
+  data.set('_subject',subject.value);
+  data.set('_replyto',document.getElementById('email-cliente').value.trim());
+  button.disabled=true;
+  button.textContent='Invio in corso…';
+  fetch('https://formsubmit.co/ajax/lume.studiocreativo@outlook.com',{
+   method:'POST',
+   headers:{'Accept':'application/json'},
+   body:data
+  })
+  .then(function(response){
+   return response.json().catch(function(){return {};}).then(function(result){
+    if(!response.ok||result.success===false||result.success==='false')throw new Error('FormSubmit');
+    return result;
+   });
+  })
+  .then(function(){
+   form.reset();
+   recipient.value='Tutti';
+   showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un’ora.');
+  })
+  .catch(function(){
+   showStatus('error','Non siamo riusciti a inviare il messaggio. Riprova tra poco oppure scrivici su WhatsApp.');
+  })
+  .finally(function(){
+   button.disabled=false;
+   button.textContent='Invia email';
+  });
+ });
 })();
 </script>
 </body>
