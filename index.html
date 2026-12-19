@@ -538,6 +538,56 @@ h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.01em;text-shadow:0 18px 44px 
  .mini{box-shadow:0 30px 60px rgba(0,0,0,.56)}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}.mini,.hero::before,.hero-visual::before,.wa-fixed::after{animation:none!important}.hero .eyebrow,.hero h1,.hero-sub,.hero-links,.for-who,.hero-visual{animation:none!important}}
+
+/* slide contatti WhatsApp per persona + correzioni verifica */
+.hero{padding:132px 0 36px}
+#lavori{padding-top:44px}
+.hero .eyebrow{white-space:nowrap;letter-spacing:.18em;font-size:11px}
+.for-who{margin-top:30px}
+.reveal{transform:translateY(28px) scale(.988);filter:blur(3px);transition-duration:.75s}
+.mini-poster{right:46%;top:6px;width:40%;z-index:1}
+.mini-menu{right:1%;top:34px;width:36%;z-index:1}
+.mini-phone{right:24%;bottom:2px;width:24%;z-index:2}
+.step,.launch,.contact-card,.frame{border-color:rgba(217,188,119,.44);box-shadow:0 34px 72px rgba(0,0,0,.52),0 0 0 1px rgba(217,188,119,.08),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 42px rgba(217,188,119,.045)}
+button{font:inherit}
+.btn-wa,.wa-fixed{border:0;cursor:pointer;font-family:var(--sans)}
+.wa-fixed{padding:0}
+.wa-slide-wrap{position:fixed;inset:0;z-index:90;visibility:hidden;pointer-events:none}
+.wa-slide-wrap.open{visibility:visible;pointer-events:auto}
+.wa-backdrop{position:absolute;inset:0;background:rgba(8,7,5,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .38s ease}
+.wa-slide-wrap.open .wa-backdrop{opacity:1}
+.wa-slide{position:absolute;right:22px;bottom:22px;width:min(430px,calc(100vw - 44px));border:1px solid rgba(217,188,119,.5);border-radius:26px;padding:28px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 42%,rgba(0,0,0,.24)),#1d1913;box-shadow:0 54px 120px rgba(0,0,0,.72),0 0 70px rgba(37,211,102,.14),inset 0 1px 0 rgba(255,255,255,.16);transform:translateY(34px) scale(.97);opacity:0;transition:transform .46s cubic-bezier(.16,.8,.24,1),opacity .34s ease}
+.wa-slide-wrap.open .wa-slide{transform:none;opacity:1}
+.wa-slide h2{font-size:34px;padding-right:48px}
+.wa-slide-sub{color:var(--muted);font-size:14.5px;margin:8px 0 20px}
+.wa-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(217,188,119,.42);background:rgba(255,255,255,.05);color:var(--cream);font-size:24px;line-height:1;cursor:pointer;transition:.25s}
+.wa-close:hover{background:rgba(217,188,119,.14);transform:rotate(90deg)}
+.wa-people{display:grid;gap:12px}
+.wa-person{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid rgba(217,188,119,.3);border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .3s,border-color .3s,background .3s}
+.wa-person:hover{transform:translateY(-2px);border-color:rgba(37,211,102,.55);background:rgba(37,211,102,.055)}
+.wa-avatar{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;font-weight:700;color:#171410;background:linear-gradient(135deg,#eed28e,#c9a24b);box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.wa-person-info{flex:1;min-width:0}
+.wa-person-info strong{display:block;font-family:var(--serif);font-size:24px;line-height:1.05}
+.wa-person-info span{display:block;color:var(--faint);font-size:12.5px;margin-top:3px}
+.wa-write{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:linear-gradient(135deg,#3ee07c,#25d366 55%,#18b854);color:#0b2e1a;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;box-shadow:0 16px 34px rgba(37,211,102,.28),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .28s,box-shadow .28s}
+.wa-write:hover{transform:translateY(-2px);box-shadow:0 22px 42px rgba(37,211,102,.38)}
+.wa-write svg{flex:0 0 auto}
+.wa-slide-note{color:var(--faint);font-size:12.5px;text-align:center;margin-top:16px}
+body.wa-open{overflow:hidden}
+.wa-close:focus-visible,.wa-write:focus-visible,.btn-wa:focus-visible,.wa-fixed:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+@media(max-width:1150px){.hero .eyebrow{white-space:normal}}
+@media(max-width:640px){
+ .hero{padding:112px 0 30px}
+ .hero .eyebrow{letter-spacing:.16em;line-height:1.65}
+ .reveal{transform:translateY(22px) scale(.99);filter:blur(2px);transition-duration:.65s}
+ .wa-slide{left:0;right:0;bottom:0;width:100%;border-radius:28px 28px 0 0;border-bottom:0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%)}
+ .wa-slide-wrap.open .wa-slide{transform:none}
+ .wa-slide::before{content:"";display:block;width:46px;height:4px;border-radius:99px;background:rgba(217,188,119,.55);margin:-8px auto 18px}
+ .wa-person{padding:13px}
+ .wa-write{min-height:50px;padding:12px 17px}
+}
+@media(max-width:480px){.mini-poster{right:47%;width:42%}.mini-menu{right:0;top:48px;width:38%}.mini-phone{right:23%;bottom:18px;width:26%}}
+@media(prefers-reduced-motion:reduce){.wa-slide,.wa-backdrop{transition:none}.wa-close:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -550,7 +600,7 @@ h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.01em;text-shadow:0 18px 44px 
 <p class="eyebrow">Ciao, siamo LUME · Grafica per bar e locali a Napoli</p>
 <h1>Il tuo locale merita di essere <em>notato</em>.</h1>
 <p class="hero-sub">Locandine, menu, post e loghi: <strong>le cose che la gente guarda prima di entrare</strong>. Le disegniamo noi, perché chi passa si fermi e scelga te.</p>
-<div class="hero-links"><a class="btn solid" href="#lavori">Guarda i lavori</a><a class="btn" href="#contatti">Scrivici</a><span class="hero-note">Matteo, Giovanni o Giuseppe: di solito rispondiamo entro un’ora.</span></div>
+<div class="hero-links"><a class="btn solid" href="#lavori">Guarda i lavori</a><a class="btn" href="#contatti" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide">Scrivici</a><span class="hero-note">Matteo, Giovanni o Giuseppe: di solito rispondiamo entro un’ora.</span></div>
 <p class="for-who"><b>Per chi</b><span>Bar · Cocktail bar · Enoteche · Osterie · Club · Pizzerie</span></p>
 </div><div class="hero-visual" aria-hidden="true">
 <div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Venerdì 15 gennaio</em></div>
@@ -777,7 +827,7 @@ h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.01em;text-shadow:0 18px 44px 
 <section class="contact" id="contatti"><div class="wrap contact-grid reveal"><div>
 <h2>Scrivici. Raccontaci <em>il tuo locale</em>.</h2>
 <p>Due righe bastano: nome del locale e cosa ti serve. Ti risponde uno di noi — Matteo, Giovanni o Giuseppe — senza venditori.</p>
-<a class="btn-wa" href="https://wa.me/393715402893?text=Ciao!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+<button class="btn-wa" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide">Contattaci su WhatsApp</button>
 <p class="zone">Siamo a <strong>Napoli</strong>: passiamo di persona in città e dintorni. Lontano? Lavoriamo online ovunque.</p>
 </div><div class="contact-card"><h3>Prima di scriverci, in breve</h3><ul>
 <li><strong>Risposta entro un’ora</strong>, di solito.</li>
@@ -790,7 +840,22 @@ h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.01em;text-shadow:0 18px 44px 
 <span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
 <span>Grafica per bar e locali · Napoli · © 2026</span>
 </div></footer>
-<a class="wa-fixed" href="https://wa.me/393715402893?text=Ciao!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
+<button class="wa-fixed" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide" aria-label="Contattaci su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
+
+<div class="wa-slide-wrap" id="wa-slide-wrap" aria-hidden="true" inert>
+<div class="wa-backdrop" data-wa-close></div>
+<aside class="wa-slide" id="wa-slide" role="dialog" aria-modal="true" aria-labelledby="wa-slide-title" aria-describedby="wa-slide-sub">
+<button class="wa-close" type="button" data-wa-close aria-label="Chiudi">×</button>
+<h2 id="wa-slide-title">Con chi vuoi <em>parlare?</em></h2>
+<p class="wa-slide-sub" id="wa-slide-sub">Scegli uno di noi: si apre WhatsApp, due righe bastano.</p>
+<div class="wa-people">
+<div class="wa-person"><span class="wa-avatar" aria-hidden="true">M</span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar" aria-hidden="true">G</span><span class="wa-person-info"><strong>Giuseppe</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393389168553?text=Ciao%20Giuseppe!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giuseppe su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar" aria-hidden="true">G</span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+</div>
+<p class="wa-slide-note">Nessun impegno: prima idea gratuita entro 48 ore.</p>
+</aside>
+</div>
 <script>
 const header=document.getElementById('header');
 addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>10),{passive:true});
@@ -808,6 +873,39 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   st.addEventListener('pointerleave',()=>{st.style.transform=''});
  });
 }
+
+// slide contatti WhatsApp per persona
+const waWrap=document.getElementById('wa-slide-wrap');
+const waSlide=document.getElementById('wa-slide');
+let waLastFocus=null;
+function openWa(trigger){
+ waLastFocus=trigger||document.activeElement;
+ waWrap.classList.add('open');
+ waWrap.setAttribute('aria-hidden','false');
+ waWrap.removeAttribute('inert');
+ document.body.classList.add('wa-open');
+ setTimeout(()=>waSlide.querySelector('.wa-close').focus(),60);
+}
+function closeWa(){
+ if(!waWrap.classList.contains('open'))return;
+ waWrap.classList.remove('open');
+ waWrap.setAttribute('aria-hidden','true');
+ waWrap.setAttribute('inert','');
+ document.body.classList.remove('wa-open');
+ if(waLastFocus&&waLastFocus.focus)waLastFocus.focus();
+}
+document.querySelectorAll('[data-wa-open]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openWa(el)}));
+document.querySelectorAll('[data-wa-close]').forEach(el=>el.addEventListener('click',closeWa));
+addEventListener('keydown',e=>{
+ if(!waWrap.classList.contains('open'))return;
+ if(e.key==='Escape')closeWa();
+ if(e.key==='Tab'){
+  const focusables=[...waSlide.querySelectorAll('a[href],button:not([disabled])')];
+  const first=focusables[0],last=focusables[focusables.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ }
+});
 </script>
 </body>
 </html>
