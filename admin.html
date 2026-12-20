@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — LUME Studio Creativo</title>
+<link rel="icon" href="logo-definitivo-mark.png">
+<style>
+:root{--bg:#12100d;--panel:#1c1813;--cream:#f2ead9;--muted:#c9bda4;--gold:#c9a24b;--gold2:#d9bc77;--red:#c1272d;--line:rgba(201,162,75,.25);--serif:"Cormorant Garamond",Georgia,serif;--sans:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(800px 460px at 85% -5%,rgba(201,162,75,.18),transparent 60%),var(--bg);color:var(--cream);font-family:var(--sans);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+.card{width:min(680px,100%);background:linear-gradient(160deg,rgba(217,188,119,.09),rgba(255,255,255,.02) 45%,rgba(0,0,0,.25));border:1px solid var(--line);border-radius:26px;padding:42px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.brand img{width:42px;height:42px;border-radius:9px}
+.brand b{font-family:var(--serif);font-size:30px;letter-spacing:.22em}
+.brand span{display:block;font-size:11px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:42px;font-weight:600;margin:18px 0 6px}
+p{color:var(--muted)}
+label{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin:26px 0 8px}
+input[type=password]{width:100%;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--cream);font:inherit;font-size:17px;outline:none}
+input[type=password]:focus{border-color:var(--gold)}
+.btn{margin-top:18px;border:0;cursor:pointer;background:linear-gradient(135deg,#eed28e,#c9a24b 58%,#a97f31);color:#171410;font:inherit;font-weight:700;font-size:16px;padding:15px 32px;border-radius:999px;transition:transform .25s,opacity .25s}
+.btn:hover{transform:translateY(-2px)} .btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.msg{margin-top:16px;min-height:24px;font-size:15px}
+.msg.err{color:#ff9d9d}.msg.ok{color:#9fe6b8}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.theme{border:1px solid var(--line);border-radius:20px;padding:22px;cursor:pointer;background:rgba(0,0,0,.25);transition:border-color .25s,transform .25s;text-align:left;color:var(--cream);font:inherit}
+.theme:hover{transform:translateY(-3px)}
+.theme.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 40px rgba(0,0,0,.4)}
+.theme .prev{height:110px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
+.prev.normale{background:radial-gradient(300px 140px at 85% 0%,rgba(201,162,75,.4),transparent 60%),#171410}
+.prev.natale{background:radial-gradient(300px 140px at 85% 0%,rgba(193,39,45,.65),transparent 62%),radial-gradient(220px 120px at 10% 0%,rgba(201,162,75,.35),transparent 60%),#1d0f10}
+.prev b{position:absolute;left:16px;bottom:12px;font-family:var(--serif);font-size:24px;letter-spacing:.18em}
+.prev i{position:absolute;top:10px;width:8px;height:8px;border-radius:50%}
+.theme h3{font-size:19px;margin-bottom:4px}.theme p{font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.state{margin-top:20px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3);color:var(--muted)}
+.state b{color:var(--gold2)}
+a{color:var(--gold2)}
+.hidden{display:none!important}
+#blocked{text-align:center}
+#blocked .big{font-size:54px}
+.hint{margin-top:22px;font-size:13.5px;color:#9c8f74}
+kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><img src="logo-definitivo-mark.png" alt="LUME"><div><b>LUME</b><span>Studio Creativo · Admin</span></div></div>
+
+  <section id="blocked" class="hidden">
+    <div class="big">🖥️</div>
+    <h1>Accesso admin solo da computer</h1>
+    <p>Apri questa pagina da PC e usa la scorciatoia <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>.</p>
+    <p style="margin-top:16px"><a href="index.html">← Torna al sito</a></p>
+  </section>
+
+  <section id="setup" class="hidden">
+    <h1>Crea password admin</h1>
+    <p>Prima configurazione: scegli la password per gestire il tema del sito. Verrà salvata solo in forma protetta (hash), mai in chiaro.</p>
+    <form id="setup-form">
+      <label for="setup-pw">Nuova password (minimo 8 caratteri)</label>
+      <input type="password" id="setup-pw" autocomplete="new-password" minlength="8" placeholder="••••••••••" required>
+      <label for="setup-pw2">Ripeti password</label>
+      <input type="password" id="setup-pw2" autocomplete="new-password" minlength="8" placeholder="••••••••••" required>
+      <button class="btn" id="setup-btn" type="submit">Crea password ed entra</button>
+      <div class="msg" id="setup-msg" role="status"></div>
+    </form>
+    <p class="hint">Scorciatoia da PC: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>)</p>
+  </section>
+
+  <section id="login" class="hidden">
+    <h1>Area admin</h1>
+    <p>Gestisci il tema del sito per tutti i visitatori.</p>
+    <form id="login-form">
+      <label for="pw">Password admin</label>
+      <input type="password" id="pw" autocomplete="current-password" placeholder="••••••••••" required>
+      <button class="btn" id="login-btn" type="submit">Entra</button>
+      <div class="msg" id="login-msg" role="status"></div>
+    </form>
+    <p class="hint">Scorciatoia da PC: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>)</p>
+  </section>
+
+  <section id="panel" class="hidden">
+    <h1>Tema del sito</h1>
+    <p>Scegli il tema: verrà applicato a tutte le pagine, per tutti.</p>
+    <div class="state">Tema attuale sul sito: <b id="current">…</b></div>
+    <div class="themes">
+      <button type="button" class="theme" data-theme="normale">
+        <div class="prev normale"><b>LUME</b></div>
+        <h3>Normale LUME</h3><p>Nero e oro, lo stile classico dello studio.</p>
+      </button>
+      <button type="button" class="theme" data-theme="natale">
+        <div class="prev natale"><b>LUME 🎅</b></div>
+        <h3>Natale 🎄</h3><p>Rosso, oro e nero: neve, luci e cappello sul logo.</p>
+      </button>
+    </div>
+    <div class="row">
+      <button class="btn" id="save-btn" type="button">Salva tema per tutti</button>
+      <a class="btn ghost" id="preview-link" href="index.html?tema=natale" target="_blank" rel="noopener" style="text-decoration:none">Anteprima</a>
+      <button class="btn ghost" id="logout-btn" type="button">Esci</button>
+    </div>
+    <div class="msg" id="panel-msg" role="status"></div>
+    <p class="hint"><a href="index.html">← Torna al sito</a></p>
+  </section>
+</main>
+<script>
+(function(){
+var ENDPOINT='https://script.google.com/macros/s/AKfycby48DNbV-HEsvIS5r8KC6VMGeedqxVSVD2q1N5-_ICJQZXhdDxhFroAeQx4-LthBEuz/exec';
+var $=function(id){return document.getElementById(id)};
+// solo PC
+if(innerWidth<900||matchMedia('(pointer:coarse)').matches){
+  $('login').classList.add('hidden');$('setup').classList.add('hidden');$('blocked').classList.remove('hidden');return;
+}
+// luci anteprima natale
+var prev=document.querySelector('.prev.natale'),cols=['#e63946','#f3d27a','#2a9d5c','#fff3d6'];
+for(var i=0;i<14;i++){var d=document.createElement('i');d.style.left=(4+i*7)+'%';d.style.top=(8+(i*29)%16)+'px';d.style.background=cols[i%4];d.style.boxShadow='0 0 10px 2px '+cols[i%4];prev.appendChild(d);}
+
+var selected='normale',password=sessionStorage.getItem('lume-admin-pw')||'';
+
+function postJSON(data){ // no-cors: la risposta è opaca, verifichiamo via JSONP
+  return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
+}
+function readTheme(cb){
+  var name='lumeAdminCb'+Date.now();
+  window[name]=function(d){delete window[name];cb(d&&d.theme?d.theme:null);};
+  var s=document.createElement('script');
+  s.src=ENDPOINT+'?action=theme&callback='+name;
+  s.onerror=function(){delete window[name];cb(null);};
+  document.head.appendChild(s);
+  setTimeout(function(){if(window[name]){delete window[name];cb(null);}},6000);
+}
+function jsonp(params,cb){
+  var name='lumeCb'+Date.now()+Math.floor(Math.random()*1e6),done=false;
+  window[name]=function(d){if(done)return;done=true;delete window[name];cb(d||null);};
+  var s=document.createElement('script');
+  s.src=ENDPOINT+'?'+params+'&callback='+name;
+  s.onerror=function(){if(!done){done=true;delete window[name];cb(null);}};
+  document.head.appendChild(s);
+  setTimeout(function(){if(!done){done=true;delete window[name];cb(null);}},7000);
+}
+function select(t){
+  selected=t;
+  document.querySelectorAll('.theme').forEach(function(el){el.classList.toggle('sel',el.dataset.theme===t);});
+  $('preview-link').href='index.html?tema='+t;
+}
+document.querySelectorAll('.theme').forEach(function(el){el.addEventListener('click',function(){select(el.dataset.theme);});});
+function showPanel(){
+  $('login').classList.add('hidden');$('setup').classList.add('hidden');$('panel').classList.remove('hidden');
+  readTheme(function(t){
+    $('current').textContent=t==='natale'?'Natale 🎄':(t==='normale'?'Normale LUME':'non raggiungibile (controlla lo script)');
+    if(t)select(t);
+  });
+}
+$('setup-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var pw=$('setup-pw').value,pw2=$('setup-pw2').value,btn=$('setup-btn'),msg=$('setup-msg');
+  if(pw.length<8){msg.className='msg err';msg.textContent='Password troppo corta: minimo 8 caratteri.';return;}
+  if(pw!==pw2){msg.className='msg err';msg.textContent='Le due password non coincidono.';return;}
+  btn.disabled=true;msg.className='msg';msg.textContent='Creazione password…';
+  var nonce='s'+Date.now()+Math.floor(Math.random()*1e6);
+  postJSON({action:'setupPassword',password:pw,nonce:nonce}).then(function(){
+    setTimeout(function(){
+      jsonp('action=setupResult&nonce='+nonce,function(d){
+        btn.disabled=false;
+        if(d&&d.ok){password=pw;sessionStorage.setItem('lume-admin-pw',pw);msg.textContent='';showPanel();}
+        else if(d&&d.setupDone){msg.className='msg err';msg.textContent='Password già impostata: usa il login.';$('setup').classList.add('hidden');$('login').classList.remove('hidden');}
+        else{msg.className='msg err';msg.textContent='Non confermato dal server: script aggiornato? Riprova.';}
+      });
+    },700);
+  }).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Errore di rete, riprova.';});
+});
+$('login-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var pw=$('pw').value,btn=$('login-btn'),msg=$('login-msg');
+  btn.disabled=true;msg.className='msg';msg.textContent='Verifica in corso…';
+  var nonce='n'+Date.now()+Math.floor(Math.random()*1e6);
+  postJSON({action:'login',password:pw,nonce:nonce}).then(function(){
+    setTimeout(function(){
+      var name='lumeLoginCb'+Date.now(),done=false;
+      window[name]=function(d){
+        if(done)return;done=true;delete window[name];btn.disabled=false;
+        if(d&&d.ok){password=pw;sessionStorage.setItem('lume-admin-pw',pw);msg.textContent='';showPanel();}
+        else{msg.className='msg err';msg.textContent='Password errata.';}
+      };
+      var s=document.createElement('script');
+      s.src=ENDPOINT+'?action=loginResult&nonce='+nonce+'&callback='+name;
+      s.onerror=function(){if(!done){done=true;btn.disabled=false;msg.className='msg err';msg.textContent='Server non raggiungibile: lo script temi è stato aggiornato?';}};
+      document.head.appendChild(s);
+      setTimeout(function(){if(!done){done=true;btn.disabled=false;msg.className='msg err';msg.textContent='Nessuna risposta dal server: aggiorna lo script Apps Script con apps-script-temi.gs.';}},7000);
+    },700);
+  }).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Errore di rete, riprova.';});
+});
+$('save-btn').addEventListener('click',function(){
+  var btn=$('save-btn'),msg=$('panel-msg');
+  btn.disabled=true;msg.className='msg';msg.textContent='Salvataggio…';
+  postJSON({action:'setTheme',password:password,theme:selected}).then(function(){
+    setTimeout(function(){
+      readTheme(function(t){
+        btn.disabled=false;
+        if(t===selected){
+          try{localStorage.setItem('lume-theme',t)}catch(e){}
+          $('current').textContent=t==='natale'?'Natale 🎄':'Normale LUME';
+          msg.className='msg ok';msg.textContent='Fatto: tema "'+(t==='natale'?'Natale':'Normale LUME')+'" attivo per tutti i visitatori.';
+        }else{
+          msg.className='msg err';msg.textContent='Non confermato dal server: password cambiata o script non aggiornato.';
+        }
+      });
+    },900);
+  }).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Errore di rete, riprova.';});
+});
+$('logout-btn').addEventListener('click',function(){
+  password='';sessionStorage.removeItem('lume-admin-pw');
+  $('panel').classList.add('hidden');$('login').classList.remove('hidden');$('pw').value='';
+});
+jsonp('action=adminStatus',function(d){
+  if(d&&d.setupDone===false){
+    password='';sessionStorage.removeItem('lume-admin-pw');
+    $('setup').classList.remove('hidden');
+  }else if(password){showPanel();}
+  else{$('login').classList.remove('hidden');
+    if(!d){var m=$('login-msg');m.className='msg err';m.textContent='Server non raggiungibile: aggiorna lo script Apps Script.';}}
+});
+select('normale');
+})();
+</script>
+</body>
+</html>
