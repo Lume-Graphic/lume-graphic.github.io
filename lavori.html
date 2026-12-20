@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Post social, menu, locandine, logo e insegna: bozze di stile per bar e locali a Napoli e online ovunque.">
 <meta name="twitter:image" content="https://lume-graphic.github.io/og-lume.png">
 <meta name="twitter:image:alt" content="LUME — Studio Creativo. Grafica per bar e locali: locandine, menu, social e loghi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27%2312100d%27%2F%3E%3Cdefs%3E%3CclipPath%20id%3D%27c%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%276%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%276%27%20fill%3D%27%23c9a24b%27%2F%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Cpolygon%20points%3D%2729.7%2C0%2048%2C0%2048%2C18.3%27%20fill%3D%27%23dec17c%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M10.5%2011h9.6v13.8l4.1%204.1h15.1v9.9H10.5z%27%20fill%3D%27%2312100d%27%2F%3E%3C%2Fsvg%3E">
+<link id="lume-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20fill%3D%27%2312100d%27%2F%3E%3Cdefs%3E%3CclipPath%20id%3D%27c%27%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%276%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2744%27%20height%3D%2744%27%20rx%3D%276%27%20fill%3D%27%23c9a24b%27%2F%3E%3Cg%20clip-path%3D%27url%28%23c%29%27%3E%3Cpolygon%20points%3D%2729.7%2C0%2048%2C0%2048%2C18.3%27%20fill%3D%27%23dec17c%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M10.5%2011h9.6v13.8l4.1%204.1h15.1v9.9H10.5z%27%20fill%3D%27%2312100d%27%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -863,15 +863,27 @@ html[data-lume-theme="natale"] .lume-lights{display:block}
 .lume-lights i:nth-child(even)::before{height:20px}
 @media(max-width:640px){html[data-lume-theme="natale"] header{padding-top:32px}.lume-lights{height:32px}.lume-lights::before{height:18px;background-size:44px 18px,100% 8px}.lume-lights i{top:13px;width:9px;height:9px}.lume-lights i:nth-child(even){top:18px}.lume-lights i:not(:nth-child(3n+1)){display:none}}
 @keyframes lumeTwinkle{from{opacity:.5;filter:brightness(.85)}to{opacity:1;filter:brightness(1.55)}}
-/* neve leggera dietro i contenuti */
-.lume-snow{position:fixed;inset:0;z-index:1;pointer-events:none;display:none}
+/* neve realistica dietro i contenuti */
+.lume-snow{position:fixed;inset:0;z-index:1;pointer-events:none;display:none;width:100%;height:100%}
 html[data-lume-theme="natale"] .lume-snow{display:block}
+/* striscia di neve che scorre sotto STUDIO CREATIVO */
+.lume-snow-strip{display:none;position:absolute;left:1px;top:calc(100% + 3px);width:132px;height:5px;pointer-events:none;overflow:hidden;border-radius:999px;opacity:.95;
+background:
+ radial-gradient(circle at 3px 3px,rgba(255,255,255,.9) 0 1.2px,rgba(255,255,255,.18) 2px,transparent 3.4px),
+ radial-gradient(circle at 15px 2px,rgba(255,250,238,.9) 0 1.2px,transparent 2.4px),
+ radial-gradient(circle at 26px 4px,rgba(255,255,255,.85) 0 1.5px,transparent 3px),
+ linear-gradient(90deg,transparent,rgba(255,255,255,.38) 18%,rgba(255,255,255,.72) 50%,rgba(255,255,255,.38) 82%,transparent);
+background-size:34px 6px,34px 6px,34px 6px,100% 2px;background-position:0 0,0 0,0 0,0 4px;background-repeat:repeat-x,repeat-x,repeat-x,no-repeat;
+animation:lumeSnowStrip 3.8s linear infinite;filter:drop-shadow(0 1px 2px rgba(255,255,255,.35))}
+html[data-lume-theme="natale"] .lume-snow-strip{display:block}
+@keyframes lumeSnowStrip{from{background-position:0 0,0 0,0 0,0 4px}to{background-position:34px 0,34px 0,34px 0,0 4px}}
+@media(max-width:640px){.lume-snow-strip{display:none!important}}
 .brand{position:relative}
 /* logo natalizio composito unico: cappello seduto sul logo, niente galleggiamento */
 .lume-logo-natale{display:none}
 html[data-lume-theme="natale"] header .brand svg{display:none}
-html[data-lume-theme="natale"] .lume-logo-natale{display:block;height:74px;width:auto;margin:-19px -8px -18px -10px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.45))}
-@media(max-width:640px){html[data-lume-theme="natale"] .lume-logo-natale{height:64px;margin:-16px -7px -16px -9px}}
+html[data-lume-theme="natale"] .lume-logo-natale{display:block;height:92px;width:auto;margin:-28px -6px -27px -8px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.45))}
+@media(max-width:640px){html[data-lume-theme="natale"] .lume-logo-natale{height:68px;margin:-20px -4px -19px -6px}}
 /* decorazioni solo angoli/bordi */
 .lume-deco{position:fixed;z-index:54;pointer-events:none;display:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
 html[data-lume-theme="natale"] .lume-deco{display:block}
@@ -904,18 +916,65 @@ html[data-lume-theme="natale"] .works-intro .eyebrow{margin-bottom:22px}
 .lume-old-price{color:#ffb3ba;opacity:1}
 .contact-info .lume-old-price{font-size:.92em;color:#ffc2c8;margin-right:.55em}
 .contact-info .lume-new-price{font-size:1.08em}
+/* popup WhatsApp natalizio */
+html[data-lume-theme="natale"] .wa-slide{border-color:rgba(243,210,122,.85);padding-top:52px;background:
+ radial-gradient(circle at 12% 18%,rgba(255,255,255,.75) 0 1.4px,transparent 2.6px),
+ radial-gradient(circle at 82% 12%,rgba(255,255,255,.65) 0 1.2px,transparent 2.4px),
+ radial-gradient(circle at 64% 88%,rgba(255,255,255,.55) 0 1.5px,transparent 2.8px),
+ radial-gradient(circle at 28% 76%,rgba(255,255,255,.5) 0 1.1px,transparent 2.2px),
+ radial-gradient(520px 300px at 85% -10%,rgba(193,39,45,.55),transparent 62%),
+ linear-gradient(160deg,#3d0d12,#26070b 58%,#1d0508);
+ background-size:150px 170px,190px 210px,170px 190px,130px 150px,auto,auto;
+ box-shadow:0 28px 80px rgba(0,0,0,.62),0 0 0 1px rgba(243,210,122,.25),0 0 54px rgba(193,39,45,.4);
+ animation:lumeWaSnow 14s linear infinite}
+@keyframes lumeWaSnow{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:36px 170px,-28px 210px,24px 190px,-18px 150px,0 0,0 0}}
+html[data-lume-theme="natale"] .wa-slide::before{content:"";display:block;position:absolute;top:0;left:0;right:0;width:auto;height:30px;margin:0;border-radius:28px 28px 0 0;pointer-events:none;z-index:2;
+background:
+ radial-gradient(circle at 24px 21px,#e63946 0 4px,rgba(230,57,70,.35) 6px,transparent 8px),
+ radial-gradient(circle at 62px 25px,#f3d27a 0 4px,rgba(243,210,122,.35) 6px,transparent 8px),
+ radial-gradient(circle at 100px 21px,#2a9d5c 0 4px,rgba(42,157,92,.35) 6px,transparent 8px),
+ radial-gradient(circle at 138px 25px,#fff3d6 0 4px,rgba(255,243,214,.35) 6px,transparent 8px),
+ radial-gradient(circle at 28px -14px,transparent 24px,rgba(20,83,45,.98) 25px,rgba(13,58,32,.98) 32px,transparent 33px);
+background-size:152px 30px,152px 30px,152px 30px,152px 30px,56px 20px;background-repeat:repeat-x;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+html[data-lume-theme="natale"] .wa-close{top:38px;z-index:3;border-color:rgba(243,210,122,.7);background:rgba(46,8,11,.85)}
+html[data-lume-theme="natale"] .wa-slide h2 em{color:#f3d27a;text-shadow:0 0 20px rgba(230,57,70,.6)}
+html[data-lume-theme="natale"] .wa-person{position:relative;border-color:rgba(243,210,122,.42);background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(193,39,45,.1))}
+html[data-lume-theme="natale"] .wa-person::after{content:"";position:absolute;left:66px;top:-6px;width:60px;height:55px;background:url("cappello-natale.png") center/contain no-repeat;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));z-index:2}
+html[data-lume-theme="natale"] .wa-avatar{border-color:rgba(243,210,122,.95)}
+html[data-lume-theme="natale"] .wa-write{background:linear-gradient(135deg,#3ee07c,#25d366 55%,#18b854);color:#0b2e1a}
+@media(max-width:640px){
+ html[data-lume-theme="natale"] .wa-slide{padding-top:46px}
+ html[data-lume-theme="natale"] .wa-close{top:34px}
+ html[data-lume-theme="natale"] .wa-person::after{left:44px;top:-3px;width:42px;height:39px}
+}
+@media(prefers-reduced-motion:reduce){html[data-lume-theme="natale"] .wa-slide{animation:none}}
 /* pulsante musica Natale: angolo opposto a WhatsApp, sopra albero/badge */
 .lume-music{position:fixed;left:14px;bottom:200px;z-index:56;width:42px;height:42px;border-radius:50%;border:1px solid rgba(243,210,122,.8);background:rgba(46,8,11,.88);color:#fff7e6;font-size:18px;line-height:1;display:none;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5)}
 html[data-lume-theme="natale"] .lume-music{display:grid}
 @media(max-width:640px){.lume-music{left:10px;bottom:118px;width:38px;height:38px;font-size:16px}}
-@media(prefers-reduced-motion:reduce){.lume-lights i,.lume-stockings{animation:none}html[data-lume-theme="natale"] .lume-snow{display:none}}
+@media(prefers-reduced-motion:reduce){.lume-lights i,.lume-stockings,.lume-snow-strip{animation:none}html[data-lume-theme="natale"] .lume-snow{display:none}}
 </style>
 <script id="lume-theme-script">
 (function(){
 var ENDPOINT='https://script.google.com/macros/s/AKfycby48DNbV-HEsvIS5r8KC6VMGeedqxVSVD2q1N5-_ICJQZXhdDxhFroAeQx4-LthBEuz/exec';
 var KEY='lume-theme';
 var currentTheme='normale',domApplyQueued=false;
-function apply(t){t=(t==='natale')?'natale':'normale';currentTheme=t;document.documentElement.setAttribute('data-lume-theme',t);if(t!=='natale'&&window.__lumeMusicStop)window.__lumeMusicStop();try{localStorage.setItem(KEY,t)}catch(e){}
+var FAVICON_NATALE='favicon-natale.png?v=20261220-1';
+var faviconOriginal=null;
+function updateFavicon(t){
+ var old=document.querySelector('link#lume-favicon,link[rel="icon"]');
+ if(!old||!old.parentNode)return;
+ if(faviconOriginal===null)faviconOriginal=old.getAttribute('href');
+ var href=(t==='natale')?FAVICON_NATALE:faviconOriginal;
+ if(old.getAttribute('href')===href)return;
+ var link=document.createElement('link');
+ link.id='lume-favicon';link.rel='icon';
+ link.type=(t==='natale')?'image/png':'image/svg+xml';
+ if(t==='natale')link.sizes='256x256';
+ link.href=href;
+ old.parentNode.replaceChild(link,old);
+}
+function apply(t){t=(t==='natale')?'natale':'normale';currentTheme=t;document.documentElement.setAttribute('data-lume-theme',t);updateFavicon(t);if(t!=='natale'&&window.__lumeMusicStop)window.__lumeMusicStop();try{localStorage.setItem(KEY,t)}catch(e){}
  if(document.readyState==='loading'){
   if(!domApplyQueued){domApplyQueued=true;document.addEventListener('DOMContentLoaded',function(){domApplyQueued=false;applyPrices(currentTheme);if(currentTheme==='natale')decorate();});}
  }else{applyPrices(t);if(t==='natale')decorate();}
@@ -950,6 +1009,7 @@ function applyPrices(t,root){
 function decorate(){
  ensureDiscountBadge();
  if(!document.querySelector('.lume-logo-natale')){var brand0=document.querySelector('header .brand');if(brand0){var lg0=document.createElement('img');lg0.className='lume-logo-natale';lg0.src='logo-natale.png';lg0.alt='';lg0.setAttribute('aria-hidden','true');brand0.insertBefore(lg0,brand0.firstChild);}}
+ if(!document.querySelector('.lume-snow-strip')){var bt=document.querySelector('header .brand > span');if(bt){bt.style.position='relative';var st=document.createElement('i');st.className='lume-snow-strip';st.setAttribute('aria-hidden','true');bt.appendChild(st);}}
  if(document.querySelector('.lume-lights')){musicInit();return;}
  var lights=document.createElement('div');lights.className='lume-lights';lights.setAttribute('aria-hidden','true');
  var colors=['#e63946','#f3d27a','#2a9d5c','#fff3d6','#e63946','#f3d27a'];
@@ -1195,19 +1255,70 @@ function pjaxInit(){
  });
 }
 function snow(){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('.lume-snow'))return;
  var c=document.createElement('canvas');c.className='lume-snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
- var x=c.getContext('2d'),W,H,flakes=[];
- function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
- size();addEventListener('resize',size);
- var N=Math.min(82,Math.floor(innerWidth/15));
- for(var i=0;i<N;i++)flakes.push({x:Math.random()*2000,y:Math.random()*1200,r:.8+Math.random()*1.9,s:.28+Math.random()*.7,d:Math.random()*6.28});
- (function tick(t){
-   if(document.documentElement.getAttribute('data-lume-theme')!=='natale'){x.clearRect(0,0,W,H);requestAnimationFrame(tick);return;}
-   x.clearRect(0,0,W,H);x.fillStyle='rgba(255,250,238,.62)';
-   flakes.forEach(function(f){f.y+=f.s;f.x+=Math.sin(t/1400+f.d)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}x.beginPath();x.arc(f.x%W,f.y,f.r,0,6.29);x.fill();});
-   requestAnimationFrame(tick);
- })(0);
+ var x=c.getContext('2d'),W=0,H=0,flakes=[],last=0,DPR=1;
+ function sprite(soft){var s=document.createElement('canvas');s.width=s.height=64;var g=s.getContext('2d');
+  var gr=g.createRadialGradient(32,32,0,32,32,30);
+  if(soft){gr.addColorStop(0,'rgba(255,252,244,.95)');gr.addColorStop(.35,'rgba(255,250,238,.55)');gr.addColorStop(1,'rgba(255,250,238,0)');}
+  else{gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.55,'rgba(255,252,244,.92)');gr.addColorStop(.82,'rgba(255,250,238,.28)');gr.addColorStop(1,'rgba(255,250,238,0)');}
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return s;}
+ var sprSoft=sprite(true),sprSharp=sprite(false);
+ function build(){
+  DPR=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;
+  c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);x.setTransform(DPR,0,0,DPR,0,0);
+  var area=W*H,mobile=W<640;
+  var N=Math.max(38,Math.min(mobile?74:132,Math.round(area/(mobile?6500:12500))));
+  flakes=[];
+  for(var i=0;i<N;i++){
+   var depth=Math.pow(Math.random(),1.35); /* 0 lontano, 1 vicino */
+   flakes.push({
+    x:Math.random()*(W+80)-40,y:Math.random()*H,
+    r:.55+depth*2.9+(Math.random()<.06?1.1:0),
+    depth:depth,
+    vy:14+depth*46+Math.random()*12,
+    sway:6+depth*26,phase:Math.random()*6.283,swaySpeed:.35+Math.random()*.75,
+    rot:Math.random()*6.283,vr:(Math.random()-.5)*(.25+depth*.9),
+    alpha:.28+depth*.62,
+    crystal:depth>.62&&Math.random()<.34
+   });
+  }
+  flakes.sort(function(a,b){return a.depth-b.depth;});
+ }
+ build();
+ var rsT;addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(build,160);});
+ function crystal(f){
+  x.save();x.translate(f.x,f.y);x.rotate(f.rot);
+  x.strokeStyle='rgba(255,252,244,'+(f.alpha*.9)+')';x.lineWidth=Math.max(.6,f.r*.22);x.lineCap='round';
+  var R=f.r*2.15;
+  for(var k=0;k<6;k++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-R);
+   x.moveTo(0,-R*.58);x.lineTo(-R*.3,-R*.84);x.moveTo(0,-R*.58);x.lineTo(R*.3,-R*.84);x.stroke();}
+  x.restore();
+ }
+ function tick(t){
+  requestAnimationFrame(tick);
+  if(document.hidden)return;
+  var dt=Math.min(.05,last?(t-last)/1000:.016);last=t;
+  x.clearRect(0,0,W,H);
+  if(document.documentElement.getAttribute('data-lume-theme')!=='natale')return;
+  var gust=Math.sin(t/5200)*10+Math.sin(t/1730+1.7)*5; /* vento lento a raffiche */
+  for(var i=0;i<flakes.length;i++){var f=flakes[i];
+   f.y+=f.vy*dt;
+   f.x+=(gust*(.25+f.depth)+Math.cos(t/1000*f.swaySpeed+f.phase)*f.sway*.32)*dt;
+   f.rot+=f.vr*dt;
+   if(f.y>H+12){f.y=-12;f.x=Math.random()*(W+80)-40;}
+   if(f.x>W+46)f.x=-46;else if(f.x<-46)f.x=W+46;
+   var tw=.86+.14*Math.sin(t/900+f.phase*3);
+   if(f.crystal){crystal(f);}
+   else{
+    var size=f.r*(f.depth>.55?5.2:4.2);
+    x.globalAlpha=f.alpha*tw;
+    x.drawImage(f.depth>.55?sprSoft:sprSharp,f.x-size/2,f.y-size/2,size,size);
+   }
+  }
+  x.globalAlpha=1;
+ }
+ requestAnimationFrame(tick);
 }
 // tema immediato da cache o anteprima ?tema=natale|normale
 var qs=new URLSearchParams(location.search).get('tema');
