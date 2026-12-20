@@ -598,6 +598,24 @@ html.show-welcome,html.show-welcome body{overflow:hidden}
 .welcome-btn{border:0;cursor:pointer;background:var(--gold);color:#171410;font:600 16px var(--sans);padding:16px 28px;border-radius:999px;min-height:56px;transition:transform .25s ease,background .25s ease}.welcome-btn:hover{background:var(--gold-soft);transform:translateY(-2px)}
 @media(max-width:480px){.welcome-card{padding:34px 22px 30px;border-radius:24px}.welcome-logo b{font-size:29px}.welcome-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.welcome-card{animation:none}.welcome-overlay.closing,.welcome-overlay.closing .welcome-card,.welcome-btn{transition:none}}
+
+/* hero LUME nero/oro (sostituisce VELA) */
+.mini-poster{background:linear-gradient(165deg,#221c13,#12100d 62%);color:var(--cream);border-color:rgba(217,188,119,.55);padding:24px 20px}
+.mini-poster small{color:var(--gold-soft)}
+.mini-moon{width:58px;height:58px;margin:20px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dfae,#c9a24b 58%,#8a6d2f);box-shadow:0 0 34px rgba(217,188,119,.45)}
+.mini-poster strong{font-size:23px;letter-spacing:.02em;color:var(--cream);white-space:nowrap}
+.mini-poster strong span{display:block;font-style:italic;font-weight:500;letter-spacing:0;color:var(--gold-soft);font-size:23px;margin-top:2px}
+.mini-poster em{color:var(--muted)}
+.mini-poster .mini-price{display:inline-block;margin-top:16px;padding:6px 12px;border:1px solid rgba(217,188,119,.5);border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--gold-soft)}
+.mini-menu{background:linear-gradient(160deg,#f9f1de,#ecdcba)}
+.mini-menu strong{letter-spacing:.34em;text-indent:.34em}
+.mini-phone-in{background:linear-gradient(170deg,#2a2115,#12100d 70%);color:var(--cream)}
+.mini-phone-in small{color:var(--gold-soft)}
+.mini-phone-in .mini-dot{width:34px;height:34px;margin-bottom:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dfae,#c9a24b 65%);box-shadow:0 0 22px rgba(217,188,119,.5)}
+.mini-phone-in strong{font-size:21px}.mini-phone-in em{margin-top:10px;font-style:normal;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-badge{position:absolute;z-index:5;left:2%;bottom:26px;padding:9px 15px;border-radius:999px;background:rgba(18,16,13,.88);border:1px solid rgba(217,188,119,.55);color:var(--cream);font-size:12.5px;font-weight:600;letter-spacing:.02em;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.hero-badge b{color:var(--gold-soft)}
+@media(max-width:480px){.hero-badge{left:0;bottom:8px;font-size:11.5px;padding:8px 12px}.mini-poster strong{font-size:19px}.mini-poster strong span{font-size:19px}.mini-menu span{font-size:13px}.mini-phone-in strong{font-size:18px}.mini-moon{width:44px;height:44px;margin:14px auto 10px}}
 </style>
 <script>try{if(sessionStorage.getItem('lume-welcome-seen')!=='1')document.documentElement.classList.add('show-welcome')}catch(e){document.documentElement.classList.add('show-welcome')}</script>
 </head>
@@ -620,12 +638,12 @@ html.show-welcome,html.show-welcome body{overflow:hidden}
 <p class="hero-sub">Locandine, menu, post e loghi per bar e locali a Napoli.</p>
 
 </div><div class="hero-visual" aria-hidden="true">
-<div class="mini mini-poster"><small>Vela · Napoli</small><div class="mini-sun"></div><strong>NOTTE<br><span>FONDA</span></strong><em>Venerdì 15 gennaio</em></div>
-<div class="mini mini-menu"><strong>VELA</strong><small>Menu cocktail</small><span>Spritz <b>7 €</b></span><i></i><span>Negroni <b>9 €</b></span><i></i><span>Signature <b>12 €</b></span></div>
-<div class="mini mini-phone"><div class="mini-phone-in"><small>Vela · Terrazza</small><strong>Aperitivo<br>in terrazza</strong></div></div>
+<div class="mini mini-poster"><small>LUME · Napoli</small><div class="mini-moon"></div><strong>CAPODANNO<span>in terrazza</span></strong><em>31 dicembre · dalle 20</em><span class="mini-price">Locandina da 19,99 €</span></div>
+<div class="mini mini-menu"><strong>MENU</strong><small>Aperitivo</small><span>Calice <b>6 €</b></span><i></i><span>Spritz <b>7 €</b></span><i></i><span>Tagliere <b>12 €</b></span></div>
+<div class="mini mini-phone"><div class="mini-phone-in"><div class="mini-dot"></div><small>Post social</small><strong>Brindisi<br>di Capodanno</strong><em>da 9,99 €</em></div></div><div class="hero-badge">Prima idea <b>gratuita</b> · consegna 48 ore</div>
 </div></div></section>
 
-<section class="welcome"><div class="wrap"><figure class="welcome-photo reveal"><img src="foto-aperitivo.jpg" alt="Amici che brindano e ridono insieme in un bar" width="1125" height="750" loading="lazy" decoding="async"></figure></div></section>
+<section class="welcome"><div class="wrap"><figure class="welcome-photo reveal"><img src="foto-vino.jpg" alt="Bottiglie e calici di vino su una botte in cantina, luce calda dorata" width="1600" height="1000" loading="lazy" decoding="async"></figure></div></section>
 
 
 <section class="section"><div class="wrap"><div class="home-doors reveal">
