@@ -11,8 +11,12 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(800px 460px at 85% -5%,rgba(201,162,75,.18),transparent 60%),var(--bg);color:var(--cream);font-family:var(--sans);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
 .card{width:min(680px,100%);background:linear-gradient(160deg,rgba(217,188,119,.09),rgba(255,255,255,.02) 45%,rgba(0,0,0,.25));border:1px solid var(--line);border-radius:26px;padding:42px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.brand img{width:42px;height:42px;border-radius:9px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-logo{width:60px;height:60px;flex:0 0 60px;overflow:hidden;border-radius:14px;border:1px solid rgba(217,188,119,.55);background:#12100d;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.brand-logo img{width:152px;height:152px;max-width:none;display:block;transform:translate(-46px,-24px)}
+.back-site{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid rgba(217,188,119,.65);background:rgba(217,188,119,.12);color:var(--cream);font-weight:700;text-decoration:none;white-space:nowrap;transition:background .25s,transform .25s}
+.back-site:hover{background:rgba(217,188,119,.24);transform:translateY(-2px)}
 .brand b{font-family:var(--serif);font-size:30px;letter-spacing:.22em}
 .brand span{display:block;font-size:11px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
 h1{font-family:var(--serif);font-size:42px;font-weight:600;margin:18px 0 6px}
@@ -48,13 +52,15 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
 </head>
 <body>
 <main class="card">
-  <div class="brand"><img src="logo-definitivo-mark.png" alt="LUME"><div><b>LUME</b><span>Studio Creativo · Admin</span></div></div>
+  <div class="topbar">
+    <div class="brand"><div class="brand-logo"><img src="logo-definitivo.png" alt="Logo LUME"></div><div><b>LUME</b><span>Studio Creativo · Admin</span></div></div>
+    <a class="back-site" href="index.html">← Torna al sito</a>
+  </div>
 
   <section id="blocked" class="hidden">
     <div class="big">🖥️</div>
     <h1>Accesso admin solo da computer</h1>
     <p>Apri questa pagina da PC e usa la scorciatoia <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>.</p>
-    <p style="margin-top:16px"><a href="index.html">← Torna al sito</a></p>
   </section>
 
   <section id="setup" class="hidden">
@@ -103,13 +109,15 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
       <button class="btn ghost" id="logout-btn" type="button">Esci</button>
     </div>
     <div class="msg" id="panel-msg" role="status"></div>
-    <p class="hint"><a href="index.html">← Torna al sito</a></p>
   </section>
 </main>
 <script>
 (function(){
 var ENDPOINT='https://script.google.com/macros/s/AKfycby48DNbV-HEsvIS5r8KC6VMGeedqxVSVD2q1N5-_ICJQZXhdDxhFroAeQx4-LthBEuz/exec';
 var $=function(id){return document.getElementById(id)};
+document.querySelector('.back-site').addEventListener('click',function(){
+  sessionStorage.removeItem('lume-admin-pw');
+});
 // solo PC
 if(innerWidth<900||matchMedia('(pointer:coarse)').matches){
   $('login').classList.add('hidden');$('setup').classList.add('hidden');$('blocked').classList.remove('hidden');return;
