@@ -616,6 +616,35 @@ html.show-welcome,html.show-welcome body{overflow:hidden}
 .hero-badge{position:absolute;z-index:5;left:2%;bottom:26px;padding:9px 15px;border-radius:999px;background:rgba(18,16,13,.88);border:1px solid rgba(217,188,119,.55);color:var(--cream);font-size:12.5px;font-weight:600;letter-spacing:.02em;box-shadow:0 12px 28px rgba(0,0,0,.4)}
 .hero-badge b{color:var(--gold-soft)}
 @media(max-width:480px){.hero-badge{left:0;bottom:8px;font-size:11.5px;padding:8px 12px}.mini-poster strong{font-size:19px}.mini-poster strong span{font-size:19px}.mini-menu span{font-size:13px}.mini-phone-in strong{font-size:18px}.mini-moon{width:44px;height:44px;margin:14px auto 10px}}
+
+/* slider prima/dopo LUME */
+.hero-visual{min-height:0}
+.ba{--pos:30%;position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(217,188,119,.45);box-shadow:0 34px 80px rgba(0,0,0,.55);aspect-ratio:4/4.6;max-height:540px;width:100%;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none;background:#171310}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;pointer-events:none}
+.ba .ba-after{filter:saturate(1.12) contrast(1.05) brightness(1.02)}
+.ba .ba-before-wrap{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba .ba-before{filter:grayscale(.92) brightness(.52) contrast(.92)}
+.ba .ba-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.42),transparent 34%,transparent 62%,rgba(10,8,6,.78));pointer-events:none}
+.ba-sign{position:absolute;top:64px;left:22px;font-family:var(--serif);letter-spacing:.3em;font-size:19px;color:rgba(210,205,195,.55);white-space:nowrap}
+.ba-after-sign{left:auto;right:22px;font-size:24px;color:var(--gold-soft);text-shadow:0 0 18px rgba(217,188,119,.95),0 0 44px rgba(201,162,75,.65)}
+.ba-poster{position:absolute;right:20px;bottom:74px;width:118px;padding:14px 12px;border-radius:6px;transform:rotate(3deg);text-align:center;background:#cfc9bd;color:#55504a;font-size:10px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.ba-poster b{display:block;font-family:var(--serif);font-size:17px;letter-spacing:.02em;text-transform:none}
+.ba-after-poster{background:linear-gradient(165deg,#2a2115,#12100d);color:var(--cream);border:1px solid rgba(217,188,119,.65);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.ba-after-poster small{color:var(--gold-soft);letter-spacing:.22em}
+.ba-tag{position:absolute;top:18px;z-index:4;padding:6px 12px;border-radius:999px;background:rgba(10,8,6,.72);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.ba-tag.before{left:16px}.ba-tag.after{right:16px;color:var(--gold-soft);border-color:rgba(217,188,119,.6)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,var(--gold-soft) 18%,var(--gold-soft) 82%,transparent);box-shadow:0 0 18px rgba(217,188,119,.8);z-index:5}
+.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#eed28e,#c9a24b);color:#171410;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 0 5px rgba(18,16,13,.45)}
+.ba-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;padding:8px 16px;border-radius:999px;background:rgba(10,8,6,.78);border:1px solid rgba(217,188,119,.55);color:var(--cream);font-size:12.5px;font-weight:600;white-space:nowrap;backdrop-filter:blur(6px)}
+.ba-hint b{color:var(--gold-soft)}
+/* collage scuro */
+.collage{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.collage figure{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(217,188,119,.3);margin:0}
+.collage img{display:block;width:100%;height:clamp(230px,30vw,360px);object-fit:cover;filter:brightness(.82) saturate(1.05) contrast(1.05)}
+.collage .c-drink img{object-position:center 72%}.collage .c-vino img{filter:brightness(.58) saturate(1.1) contrast(1.08) sepia(.22)}
+.collage figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,8,6,.78))}
+.collage figcaption{position:absolute;z-index:1;left:18px;bottom:15px;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.2vw,26px);color:var(--cream);text-shadow:0 4px 18px rgba(0,0,0,.8)}
+@media(max-width:700px){.ba{aspect-ratio:4/4.2}.collage{grid-template-columns:1fr 1fr}.collage .c-pizza{grid-column:1/-1}.collage img{height:210px}.collage .c-pizza img{height:240px}.ba-poster{display:none}}
 </style>
 <script>try{if(sessionStorage.getItem('lume-welcome-seen')!=='1')document.documentElement.classList.add('show-welcome')}catch(e){document.documentElement.classList.add('show-welcome')}</script>
 </head>
@@ -637,13 +666,22 @@ html.show-welcome,html.show-welcome body{overflow:hidden}
 <h1>Il tuo locale merita di essere <em>notato</em>.</h1>
 <p class="hero-sub">Locandine, menu, post e loghi per bar e locali a Napoli.</p>
 
-</div><div class="hero-visual" aria-hidden="true">
-<div class="mini mini-poster"><small>LUME · Napoli</small><div class="mini-moon"></div><strong>CAPODANNO<span>in terrazza</span></strong><em>31 dicembre · dalle 20</em><span class="mini-price">Locandina da 19,99 €</span></div>
-<div class="mini mini-menu"><strong>MENU</strong><small>Aperitivo</small><span>Calice <b>6 €</b></span><i></i><span>Spritz <b>7 €</b></span><i></i><span>Tagliere <b>12 €</b></span></div>
-<div class="mini mini-phone"><div class="mini-phone-in"><div class="mini-dot"></div><small>Post social</small><strong>Brindisi<br>di Capodanno</strong><em>da 9,99 €</em></div></div><div class="hero-badge">Prima idea <b>gratuita</b> · consegna 48 ore</div>
-</div></div></section>
+</div><div class="hero-visual">
+<div class="ba" id="ba-slider" role="slider" aria-label="Confronto prima e dopo LUME, trascina per vedere la differenza" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" tabindex="0">
+<img class="ba-after" src="foto-bar.jpg" alt="Locale elegante la sera, luce calda dorata">
+<div class="ba-shade"></div><div class="ba-sign ba-after-sign">LUME</div>
+<div class="ba-poster ba-after-poster"><small>Locandina</small><b>Aperitivo<br>del venerdì</b>da 19,99 €</div>
+<div class="ba-before-wrap"><img class="ba-before" src="foto-bar.jpg" alt="" aria-hidden="true"><div class="ba-shade"></div><div class="ba-sign">LOCALE</div><div class="ba-poster"><b>Aperitivo</b>venerdì sera</div></div>
+<span class="ba-tag before">Prima</span><span class="ba-tag after">Dopo LUME</span>
+<div class="ba-handle"><span class="ba-knob">‹›</span></div>
+<div class="ba-hint"><b>Trascina</b> · prima / dopo</div>
+</div></div></div></section>
 
-<section class="welcome"><div class="wrap"><figure class="welcome-photo reveal"><img src="foto-vino.jpg" alt="Bottiglie e calici di vino su una botte in cantina, luce calda dorata" width="1600" height="1000" loading="lazy" decoding="async"></figure></div></section>
+<section class="welcome"><div class="wrap"><div class="collage reveal">
+<figure class="c-pizza"><img src="foto-pizza.jpg" alt="Pizza napoletana appena sfornata davanti al forno a legna" loading="lazy" decoding="async"><figcaption>Pizzerie</figcaption></figure>
+<figure class="c-drink"><img src="foto-drink.jpg" alt="Cocktail ambrato sul bancone scuro di un bar" loading="lazy" decoding="async"><figcaption>Bar &amp; drink</figcaption></figure>
+<figure class="c-vino"><img src="foto-vino.jpg" alt="Bottiglie e calici di vino in cantina, luce calda" loading="lazy" decoding="async"><figcaption>Enoteche</figcaption></figure>
+</div></div></section>
 
 
 <section class="section"><div class="wrap"><div class="home-doors reveal">
@@ -744,6 +782,23 @@ addEventListener('keydown',e=>{
   overlay.classList.add('closing');
   setTimeout(function(){document.documentElement.classList.remove('show-welcome');overlay.remove();var first=document.querySelector('nav a');if(first)first.focus({preventScroll:true});},matchMedia('(prefers-reduced-motion: reduce)').matches?0:390);
  });
+})();
+
+
+// slider prima/dopo hero
+(function(){
+ var ba=document.getElementById('ba-slider');if(!ba)return;
+ var pos=30,drag=false,interacted=false;
+ function set(v){pos=Math.max(4,Math.min(96,v));ba.style.setProperty('--pos',pos+'%');ba.setAttribute('aria-valuenow',Math.round(pos));}
+ function fromEvent(e){var r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
+ ba.addEventListener('pointerdown',function(e){drag=true;interacted=true;ba.setPointerCapture(e.pointerId);fromEvent(e);});
+ ba.addEventListener('pointermove',function(e){if(drag)fromEvent(e);});
+ ['pointerup','pointercancel'].forEach(function(ev){ba.addEventListener(ev,function(){drag=false;});});
+ ba.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){interacted=true;set(pos-4);}if(e.key==='ArrowRight'){interacted=true;set(pos+4);}});
+ set(30);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setTimeout(function(){if(interacted)return;var start=null;function step(ts){if(interacted)return;if(!start)start=ts;var k=Math.min(1,(ts-start)/1400);set(30+35*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);},650);
+ }
 })();
 
 // contatore visite reale: 1 per sessione, nessun dato personale
