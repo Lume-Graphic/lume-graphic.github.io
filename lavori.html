@@ -991,16 +991,16 @@ function applyPrices(t,root){
   root.querySelectorAll('.lume-discount').forEach(function(el){el.replaceWith(document.createTextNode(el.getAttribute('data-original')));});
   return;
  }
- var map={'19,99':'13,99','39,99':'27,99','9,99':'6,99','79,99':'54,99','24,99':'16,99'};
+ var map={'19,99':'13,99','39,99':'27,99','9,99':'6,99','79,99':'54,99','24,99':'16,99','149,99':'104,99'};
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-  if(!/(19,99|39,99|9,99|79,99|24,99)\s*€/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+  if(!/(149,99|19,99|39,99|9,99|79,99|24,99)\s*€/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
   var p=n.parentElement;
   if(!p||p.closest('script,style,.lume-discount,.lume-deco,.lume-discount-badge'))return NodeFilter.FILTER_REJECT;
   return NodeFilter.FILTER_ACCEPT;
  }});
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(node){
-  var frag=document.createDocumentFragment(),last=0,m,re=/(19,99|39,99|9,99|79,99|24,99)(\s*€)/g;
+  var frag=document.createDocumentFragment(),last=0,m,re=/(149,99|19,99|39,99|9,99|79,99|24,99)(\s*€)/g;
   while((m=re.exec(node.nodeValue))){
    frag.appendChild(document.createTextNode(node.nodeValue.slice(last,m.index)));
    var wrap=document.createElement('span');wrap.className='lume-discount';wrap.setAttribute('data-original',m[0]);
@@ -1650,6 +1650,19 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
             <span class="planter left" aria-hidden="true"></span><span class="planter right" aria-hidden="true"></span>
           </div>
         </article>
+<article class="scene reveal">
+          <div class="scene-copy">
+            <h3>Il locale, anche online</h3>
+            <p>Un sito vetrina chiaro da telefono: menu, contatti e WhatsApp a un tocco.</p>
+            <span class="scene-tag">Sito web</span>
+          </div>
+          <div class="stage" role="img" aria-label="Concept: sito web vetrina di un locale visto da telefono e computer" style="aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(160deg,#241b10,#100d09);border:1px solid rgba(217,188,119,.35);border-radius:18px;overflow:hidden">
+            <div style="width:min(78%,560px);border:1px solid rgba(217,188,119,.55);border-radius:14px;overflow:hidden;background:#17130e;box-shadow:0 30px 70px rgba(0,0,0,.55)">
+              <div style="display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(217,188,119,.3)"><i style="width:9px;height:9px;border-radius:50%;background:#c9a24b"></i><i style="width:9px;height:9px;border-radius:50%;background:#dec17c"></i><i style="width:9px;height:9px;border-radius:50%;background:#8a6d3b"></i></div>
+              <div style="padding:28px 30px 30px;text-align:center"><p style="font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.05;color:var(--cream)">Il tuo locale</p><p style="color:var(--muted);margin-top:10px">Menu · Contatti · WhatsApp</p><span style="display:inline-block;margin-top:18px;padding:9px 18px;border-radius:999px;background:#25d366;color:#0b2e1a;font-weight:700">Scrivici su WhatsApp</span></div>
+            </div>
+          </div>
+        </article>
 </div>
 </div></section>
 
@@ -1792,7 +1805,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
 
    <h3>Termini e servizi</h3>
    <ul class="terms-list">
-    <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi e volantini per bar e locali. Napoli e online.</li>
+    <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi, volantini e siti web per bar e locali. Napoli e online.</li>
     <li><strong>Prima idea gratis</strong>, senza impegno. Se non piace, non paghi.</li>
     <li><strong>Prezzi “a partire da”:</strong> totale fissato prima di iniziare. Nessuna sorpresa.</li>
     <li><strong>Sconti Natale:</strong> solo con tema Natale attivo, come indicato sul sito.</li>
@@ -1826,6 +1839,10 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
     <details>
      <summary>I lavori nel portfolio sono veri?</summary>
      <p>Sono bozze indicative di stile, non lavori reali per clienti.</p>
+    </details>
+    <details>
+     <summary>Fate anche siti web?</summary>
+     <p>Sì: sito vetrina per il locale, perfetto da telefono, con menu, contatti e WhatsApp. Prezzo a partire da 149,99 €, totale fissato prima.</p>
     </details>
     <details>
      <summary>Contatti e pagamento?</summary>

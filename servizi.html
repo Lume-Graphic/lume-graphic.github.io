@@ -742,16 +742,16 @@ function applyPrices(t,root){
   root.querySelectorAll('.lume-discount').forEach(function(el){el.replaceWith(document.createTextNode(el.getAttribute('data-original')));});
   return;
  }
- var map={'19,99':'13,99','39,99':'27,99','9,99':'6,99','79,99':'54,99','24,99':'16,99'};
+ var map={'19,99':'13,99','39,99':'27,99','9,99':'6,99','79,99':'54,99','24,99':'16,99','149,99':'104,99'};
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-  if(!/(19,99|39,99|9,99|79,99|24,99)\s*€/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+  if(!/(149,99|19,99|39,99|9,99|79,99|24,99)\s*€/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
   var p=n.parentElement;
   if(!p||p.closest('script,style,.lume-discount,.lume-deco,.lume-discount-badge'))return NodeFilter.FILTER_REJECT;
   return NodeFilter.FILTER_ACCEPT;
  }});
  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(function(node){
-  var frag=document.createDocumentFragment(),last=0,m,re=/(19,99|39,99|9,99|79,99|24,99)(\s*€)/g;
+  var frag=document.createDocumentFragment(),last=0,m,re=/(149,99|19,99|39,99|9,99|79,99|24,99)(\s*€)/g;
   while((m=re.exec(node.nodeValue))){
    frag.appendChild(document.createTextNode(node.nodeValue.slice(last,m.index)));
    var wrap=document.createElement('span');wrap.className='lume-discount';wrap.setAttribute('data-original',m[0]);
@@ -1246,6 +1246,7 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
 <div class="service"><span class="num">3</span><h3>Post per Instagram</h3><p>Post + storia · 10 post <b>79,99 €</b></p><span class="price"><small>a partire da</small>9,99 €</span></div>
 <div class="service"><span class="num">4</span><h3>Logo e immagine</h3><p>Vettoriale per insegna, menu e social</p><span class="price"><small>a partire da</small>79,99 €</span></div>
 <div class="service"><span class="num">5</span><h3>Volantini e flyer</h3><p>A5/A6 fronte-retro · PDF per la tipografia</p><span class="price"><small>a partire da</small>24,99 €</span></div>
+<div class="service"><span class="num">6</span><h3>Siti web per locali</h3><p>Sito vetrina perfetto da telefono · menu, contatti e WhatsApp</p><span class="price"><small>a partire da</small>149,99 €</span></div>
 </div><figure class="page-photo reveal"><img src="foto-bancone.jpg" alt="Bancone di un cocktail bar la sera" width="1200" height="675" loading="lazy" decoding="async"></figure></div></section>
 <section class="section alt" id="come"><div class="wrap">
 <div class="reveal"><h2>Come si <em>comincia</em></h2></div>
@@ -1392,7 +1393,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
 
    <h3>Termini e servizi</h3>
    <ul class="terms-list">
-    <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi e volantini per bar e locali. Napoli e online.</li>
+    <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi, volantini e siti web per bar e locali. Napoli e online.</li>
     <li><strong>Prima idea gratis</strong>, senza impegno. Se non piace, non paghi.</li>
     <li><strong>Prezzi “a partire da”:</strong> totale fissato prima di iniziare. Nessuna sorpresa.</li>
     <li><strong>Sconti Natale:</strong> solo con tema Natale attivo, come indicato sul sito.</li>
@@ -1426,6 +1427,10 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
     <details>
      <summary>I lavori nel portfolio sono veri?</summary>
      <p>Sono bozze indicative di stile, non lavori reali per clienti.</p>
+    </details>
+    <details>
+     <summary>Fate anche siti web?</summary>
+     <p>Sì: sito vetrina per il locale, perfetto da telefono, con menu, contatti e WhatsApp. Prezzo a partire da 149,99 €, totale fissato prima.</p>
     </details>
     <details>
      <summary>Contatti e pagamento?</summary>
