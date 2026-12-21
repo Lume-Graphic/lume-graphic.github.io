@@ -1182,6 +1182,59 @@ if(document.body)pjaxInit();else document.addEventListener('DOMContentLoaded',pj
 window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 })();
 </script>
+
+<style id="lume-mobile-opt">
+/* Ottimizzazione telefono 2026-12-21 */
+@media (max-width:640px){
+ html,body{overflow-x:clip!important;max-width:100%}
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;-webkit-text-size-adjust:100%}
+ img,video,canvas,svg{max-width:100%}
+ /* header/nav: tutto visibile a 360px */
+ header .wrap,#header .wrap{padding-left:10px!important;padding-right:10px!important;gap:6px!important}
+ nav{gap:2px!important}
+ nav a{font-size:11.5px!important;letter-spacing:.04em!important;padding:12px 5px!important;min-height:44px;display:inline-flex;align-items:center}
+ .brand{min-height:44px;min-width:44px}
+ /* decorazioni fisse piccole, ai bordi, mai sopra i testi */
+ .lume-tree{width:34px!important;left:2px!important;bottom:calc(2px + env(safe-area-inset-bottom,0px))!important;opacity:.92}
+ .lume-badge{display:none!important}
+ .lume-music{width:44px!important;height:44px!important;left:8px!important;bottom:calc(48px + env(safe-area-inset-bottom,0px))!important;font-size:18px!important}
+ .lume-gift{width:34px!important;right:8px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+ .wa-fixed{width:54px!important;height:54px!important;right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+ .wa-fixed svg{width:27px;height:27px}
+ .lume-stockings{transform:scale(.72);transform-origin:top right;right:0!important}
+ /* hero/vetrina/collage */
+ .arch{aspect-ratio:4/4.1!important}
+ .collage{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .collage img{height:170px!important}
+ .collage figcaption{left:8px!important;bottom:8px!important;font-size:16px!important;max-width:calc(100% - 16px);white-space:nowrap}
+ .home-doors{gap:10px!important}
+ .home-door{padding:16px 18px!important}
+ .home-door strong{font-size:23px!important;margin-bottom:2px!important}
+ /* eyebrow allineato */
+ .eyebrow{letter-spacing:.18em!important}
+ /* form: niente zoom iOS, touch comodi */
+ input,textarea,select{font-size:16px!important;min-height:50px}
+ textarea{min-height:110px}
+ .btn,.btn-email,.wa-write,button[type=submit]{min-height:50px}
+ /* popup a tutto schermo utile, scroll interno */
+ .wa-slide{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+ .wa-close{width:44px!important;height:44px!important}
+ /* footer sopra le decorazioni */
+ footer{padding-bottom:18px}
+ .footer-in{gap:8px!important}
+ /* neve piu leggera su telefono */
+ #lume-snow{opacity:.75}
+ main{padding-top:8px}
+ #lavori.works-page{padding-top:118px!important}
+ .vet-tabs{padding:0 56px!important;gap:6px!important}
+ .vet-tabs button{min-height:44px;padding:10px 14px!important;font-size:14px!important}
+}
+@media (max-width:380px){
+ nav a{font-size:10.5px!important;padding:12px 3px!important}
+ .collage img{height:150px!important}
+}
+@media (prefers-reduced-motion:reduce){#lume-snow{display:none!important}}
+</style>
 </head>
 <body>
 <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
@@ -1261,7 +1314,6 @@ window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 <p class="wa-slide-sub" id="wa-slide-sub">Scegli uno di noi: si apre WhatsApp, due righe bastano.</p>
 <div class="wa-people">
 <div class="wa-person"><span class="wa-avatar"><img src="foto-matteo.jpg?v=7" alt="Foto di Matteo" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
-<div class="wa-person"><span class="wa-avatar"><img src="foto-giuseppe-originale.jpg?v=1" alt="Foto di Giuseppe" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giuseppe</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393389168553?text=Ciao%20Giuseppe!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giuseppe su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
 <div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg?v=7" alt="Foto di Giovanni" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
 </div>
 <p class="wa-slide-note">Nessun impegno: prima idea gratuita entro 48 ore.</p>
