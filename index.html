@@ -800,7 +800,7 @@ html[data-lume-theme="natale"] .lume-music{display:grid}
 var ENDPOINT='https://script.google.com/macros/s/AKfycby48DNbV-HEsvIS5r8KC6VMGeedqxVSVD2q1N5-_ICJQZXhdDxhFroAeQx4-LthBEuz/exec';
 var KEY='lume-theme';
 var currentTheme='normale',domApplyQueued=false;
-var FAVICON_NATALE='favicon-natale.png?v=20261221-2';
+var FAVICON_NATALE='favicon-natale.png?v=20261221-3';
 var faviconOriginal=null;
 function updateFavicon(t){
  var old=document.querySelector('link#lume-favicon,link[rel="icon"]');
@@ -849,14 +849,14 @@ function applyPrices(t,root){
 }
 function decorate(){
  ensureDiscountBadge();
- if(!document.querySelector('.lume-logo-natale')){var brand0=document.querySelector('header .brand');if(brand0){var lg0=document.createElement('img');lg0.className='lume-logo-natale';lg0.src='logo-natale.png?v=20261221-2';lg0.alt='';lg0.setAttribute('aria-hidden','true');brand0.insertBefore(lg0,brand0.firstChild);}}
+ if(!document.querySelector('.lume-logo-natale')){var brand0=document.querySelector('header .brand');if(brand0){var lg0=document.createElement('img');lg0.className='lume-logo-natale';lg0.src='logo-natale.png?v=20261221-3';lg0.alt='';lg0.setAttribute('aria-hidden','true');brand0.insertBefore(lg0,brand0.firstChild);}}
  if(!document.querySelector('.lume-snow-strip')){var bt=document.querySelector('header .brand > span');if(bt){bt.style.position='relative';var st=document.createElement('i');st.className='lume-snow-strip';st.setAttribute('aria-hidden','true');bt.appendChild(st);}}
  if(document.querySelector('.lume-lights')){musicInit();return;}
  var lights=document.createElement('div');lights.className='lume-lights';lights.setAttribute('aria-hidden','true');
  var colors=['#e63946','#f3d27a','#2a9d5c','#fff3d6','#e63946','#f3d27a'];
  for(var i=0;i<46;i++){var b=document.createElement('i');b.style.left=((i+0.5)*100/46)+'%';b.style.background=colors[i%colors.length];b.style.boxShadow='0 0 12px 4px '+colors[i%colors.length];b.style.animationDelay=(i%7*0.22)+'s';lights.appendChild(b);}
  document.body.appendChild(lights);
- if(!document.querySelector('.lume-logo-natale')){var brand=document.querySelector('header .brand');if(brand){var lg=document.createElement('img');lg.className='lume-logo-natale';lg.src='logo-natale.png?v=20261221-2';lg.alt='';lg.setAttribute('aria-hidden','true');brand.insertBefore(lg,brand.firstChild);}}
+ if(!document.querySelector('.lume-logo-natale')){var brand=document.querySelector('header .brand');if(brand){var lg=document.createElement('img');lg.className='lume-logo-natale';lg.src='logo-natale.png?v=20261221-3';lg.alt='';lg.setAttribute('aria-hidden','true');brand.insertBefore(lg,brand.firstChild);}}
  var deco=document.createElement('div');deco.setAttribute('aria-hidden','true');
  deco.innerHTML=
  '<img class="lume-deco lume-tree" src="albero-natale.png" alt="" aria-hidden="true">'
