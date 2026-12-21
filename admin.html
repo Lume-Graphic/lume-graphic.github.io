@@ -44,12 +44,31 @@ input[type=password]:focus{border-color:var(--gold)}
 .state b{color:var(--gold2)}
 a{color:var(--gold2)}
 .hidden{display:none!important}
-#blocked{text-align:center}
-#blocked .big{font-size:54px}
 .hint{margin-top:22px;font-size:13.5px;color:#9c8f74}
 kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit}
 </style>
-<style id="lume-admin-polish">*{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}img{max-width:100%}@media(max-width:640px){body{padding:14px!important}.card,.admin-card,.panel{width:100%!important;max-width:100%!important}.back,.back-btn,a[href="index.html"]{max-width:100%;white-space:normal;text-align:center}h1{font-size:34px!important;line-height:1.12!important}}</style></head>
+<style id="lume-admin-mobile">
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}img{max-width:100%}
+@media(max-width:640px){
+ body{padding:14px;align-items:flex-start}
+ .card{width:100%;padding:24px 20px;border-radius:22px}
+ .topbar{flex-wrap:wrap}
+ .brand-logo{width:52px;height:52px;flex-basis:52px}
+ .brand b{font-size:24px}
+ .brand span{font-size:9.5px;letter-spacing:.22em}
+ .back-site{padding:13px 18px;font-size:15px;min-height:48px}
+ h1{font-size:34px;line-height:1.12}
+ label{margin-top:22px}
+ input[type=password]{padding:17px;font-size:17px;min-height:56px}
+ .btn{width:100%;padding:17px 20px;font-size:17px;min-height:56px;text-align:center}
+ .themes{grid-template-columns:1fr}
+ .theme{padding:18px;min-height:56px}
+ .theme .prev{height:96px}
+ .row{flex-direction:column;align-items:stretch}
+ .row .btn{margin-top:0}
+ .hint{line-height:1.6}
+}
+</style></head>
 <body>
 <main class="card">
   <div class="topbar">
@@ -57,11 +76,6 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
     <a class="back-site" href="index.html">← Torna al sito</a>
   </div>
 
-  <section id="blocked" class="hidden">
-    <div class="big">🖥️</div>
-    <h1>Accesso admin solo da computer</h1>
-    <p>Apri questa pagina da PC e usa la scorciatoia <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>.</p>
-  </section>
 
   <section id="setup" class="hidden">
     <h1>Crea password admin</h1>
@@ -118,10 +132,6 @@ var $=function(id){return document.getElementById(id)};
 document.querySelector('.back-site').addEventListener('click',function(){
   sessionStorage.removeItem('lume-admin-pw');
 });
-// solo PC
-if(innerWidth<900||matchMedia('(pointer:coarse)').matches){
-  $('login').classList.add('hidden');$('setup').classList.add('hidden');$('blocked').classList.remove('hidden');return;
-}
 // luci anteprima natale
 var prev=document.querySelector('.prev.natale'),cols=['#e63946','#f3d27a','#2a9d5c','#fff3d6'];
 for(var i=0;i<14;i++){var d=document.createElement('i');d.style.left=(4+i*7)+'%';d.style.top=(8+(i*29)%16)+'px';d.style.background=cols[i%4];d.style.boxShadow='0 0 10px 2px '+cols[i%4];prev.appendChild(d);}
