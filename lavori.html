@@ -939,13 +939,11 @@ background-size:152px 30px,152px 30px,152px 30px,152px 30px,56px 20px;background
 html[data-lume-theme="natale"] .wa-close{top:38px;z-index:3;border-color:rgba(243,210,122,.7);background:rgba(46,8,11,.85)}
 html[data-lume-theme="natale"] .wa-slide h2 em{color:#f3d27a;text-shadow:0 0 20px rgba(230,57,70,.6)}
 html[data-lume-theme="natale"] .wa-person{position:relative;border-color:rgba(243,210,122,.42);background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(193,39,45,.1))}
-html[data-lume-theme="natale"] .wa-person::after{content:"";position:absolute;left:66px;top:-6px;width:60px;height:55px;background:url("cappello-natale.png") center/contain no-repeat;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45));z-index:2}
 html[data-lume-theme="natale"] .wa-avatar{border-color:rgba(243,210,122,.95)}
 html[data-lume-theme="natale"] .wa-write{background:linear-gradient(135deg,#3ee07c,#25d366 55%,#18b854);color:#0b2e1a}
 @media(max-width:640px){
  html[data-lume-theme="natale"] .wa-slide{padding-top:46px}
  html[data-lume-theme="natale"] .wa-close{top:34px}
- html[data-lume-theme="natale"] .wa-person::after{left:44px;top:-3px;width:42px;height:39px}
 }
 @media(prefers-reduced-motion:reduce){html[data-lume-theme="natale"] .wa-slide{animation:none}}
 /* pulsante musica Natale: angolo opposto a WhatsApp, sopra albero/badge */
@@ -976,9 +974,16 @@ function updateFavicon(t){
 }
 function apply(t){t=(t==='natale')?'natale':'normale';currentTheme=t;document.documentElement.setAttribute('data-lume-theme',t);updateFavicon(t);if(t!=='natale'&&window.__lumeMusicStop)window.__lumeMusicStop();try{localStorage.setItem(KEY,t)}catch(e){}
  if(document.readyState==='loading'){
-  if(!domApplyQueued){domApplyQueued=true;document.addEventListener('DOMContentLoaded',function(){domApplyQueued=false;applyPrices(currentTheme);if(currentTheme==='natale')decorate();});}
- }else{applyPrices(t);if(t==='natale')decorate();}
+  if(!domApplyQueued){domApplyQueued=true;document.addEventListener('DOMContentLoaded',function(){domApplyQueued=false;applyPhotos(currentTheme);applyPrices(currentTheme);if(currentTheme==='natale')decorate();});}
+ }else{applyPhotos(t);applyPrices(t);if(t==='natale')decorate();}
  return t;}
+function applyPhotos(t,root){
+ root=root||document;
+ root.querySelectorAll('img[data-foto-natale]').forEach(function(img){
+  var src=(t==='natale')?img.getAttribute('data-foto-natale'):img.getAttribute('data-foto-normale');
+  if(src&&img.getAttribute('src')!==src)img.setAttribute('src',src);
+ });
+}
 function applyPrices(t,root){
  root=root||document.body;
  if(!root)return;
@@ -1080,6 +1085,7 @@ function musicInit(){
 }
 /* Navigazione interna PJAX: audio e tema restano vivi, cambia solo il contenuto */
 function initPageContent(){
+ applyPhotos(currentTheme);
  if(currentTheme==='natale'){ensureDiscountBadge();applyPrices('natale');}
  document.querySelectorAll('main .reveal:not(.in)').forEach(function(el){
   if(!window.__lumeRevealIO){
@@ -1195,7 +1201,7 @@ function pjaxNavigate(url,push){
   var doc=new DOMParser().parseFromString(html,'text/html');
   var newMain=doc.querySelector('main'),oldMain=document.querySelector('main');
   if(!newMain||!oldMain)throw new Error('main');
-  if(currentTheme==='natale'){ensureDiscountBadge(newMain);applyPrices('natale',newMain);}
+  applyPhotos(currentTheme,newMain);if(currentTheme==='natale'){ensureDiscountBadge(newMain);applyPrices('natale',newMain);}
   closeWa();
   /* CSS specifico della pagina destinazione: swap nello stesso task del main,
      prima del paint, cosi form/scene non restano mai senza i loro stili.
@@ -1589,8 +1595,8 @@ window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 <button class="wa-close" type="button" data-wa-close aria-label="Chiudi">×</button>
 <h2 id="wa-slide-title">Con chi vuoi <em>parlare?</em></h2>
 <div class="wa-people">
-<div class="wa-person"><span class="wa-avatar"><img src="foto-matteo.jpg?v=7" alt="Foto di Matteo" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
-<div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg?v=7" alt="Foto di Giovanni" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-matteo.jpg?v=7" data-foto-normale="foto-matteo.jpg?v=7" data-foto-natale="foto-matteo-natale.jpg?v=1" alt="Foto di Matteo" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg?v=7" data-foto-normale="foto-giovanni.jpg?v=7" data-foto-natale="foto-giovanni-natale.jpg?v=1" alt="Foto di Giovanni" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
 </div>
 </aside>
 </div>
