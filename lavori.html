@@ -1185,7 +1185,7 @@ function bindForm(){
   if(status){status.className='form-status';status.textContent='';}
   var data={nome:val('nome'),cognome:val('cognome'),email:val('email-cliente'),telefono:val('telefono'),messaggio:val('messaggio'),honeypot:val('form-honeypot')};
   var emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
-  if(!data.nome||!data.cognome||!emailOk||!data.messaggio){form.reportValidity();showStatus('error','Controlla i campi obbligatori: nome, cognome, email valida e messaggio.');return;}
+  if(!data.nome||!data.cognome||!emailOk||!data.messaggio){showStatus('error','Controlla i campi obbligatori: nome, cognome, email valida e messaggio.');return;}
   button.disabled=true;button.textContent='Invio in corso…';
   fetch(endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
    .then(function(){form.reset();showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un’ora.');})
@@ -1399,6 +1399,83 @@ window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 }
 @media (prefers-reduced-motion:reduce){#lume-snow{display:none!important}}
 </style>
+<style id="lume-polish-audit">
+/* audit presentabilita: spazi, gerarchia, decorazioni */
+html{scroll-behavior:smooth}body{text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.015em;text-wrap:balance}p{text-wrap:pretty}
+.section{padding-top:52px!important;padding-bottom:52px!important}
+footer{padding-bottom:72px!important}
+.wrap{max-width:1180px}
+img{max-width:100%}
+.lume-deco,.lume-tree,.lume-gift,.lume-stockings,.lume-lights{pointer-events:none!important}
+.terms-card{width:min(680px,100%)!important;border-radius:22px!important}
+.terms-scroll{padding:22px 26px 4px!important}
+.terms-card h2{font-size:clamp(27px,4vw,34px)!important;margin-bottom:4px!important}
+.terms-card h3{font-size:19px!important;margin:16px 0 9px!important}
+.terms-list{gap:7px 20px!important}.terms-list li{font-size:13.5px!important;line-height:1.42!important;padding-left:20px!important}
+.terms-faq{gap:7px!important}.terms-faq details{border-radius:12px!important}
+.terms-faq summary{font-size:14px!important;padding:10px 38px 10px 14px!important}
+.terms-faq details p{font-size:13.5px!important;line-height:1.45!important;padding:0 14px 12px!important}
+.terms-actions{padding:12px 26px calc(14px + env(safe-area-inset-bottom))!important}
+.terms-check{font-size:14px!important;margin-bottom:10px!important}.terms-check input{width:20px!important;height:20px!important}
+.terms-accept{min-height:48px!important;padding:12px 20px!important;font-size:15px!important}
+.terms-contact{font-size:12.5px!important;margin-top:9px!important}
+@media(max-width:640px){
+ .section{padding-top:42px!important;padding-bottom:42px!important}
+ footer{padding-bottom:88px!important}
+ .terms-scroll{padding:18px 18px 2px!important}.terms-card h2{font-size:26px!important}
+ .terms-list li{font-size:13px!important}.terms-actions{padding:11px 18px calc(12px + env(safe-area-inset-bottom))!important}
+ .lume-stockings{transform:scale(.82);transform-origin:top right;opacity:.92}
+}
+</style>
+<style id="lume-polish-live">
+header{background:rgba(18,14,10,.97)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
+html[data-lume-theme="natale"] header{background:rgba(42,7,10,.98)!important}
+html[data-lume-theme="natale"] .lume-logo-natale{height:76px!important;margin:-20px -4px -18px -6px!important}
+.lume-snow-strip{width:100%!important;overflow:visible!important}
+.lume-deco{z-index:3!important;opacity:.9}
+.lume-tree{width:78px!important;left:4px!important}.lume-gift{width:48px!important;right:10px!important;bottom:88px!important}
+.lume-stockings{transform:scale(.78)!important;top:112px!important;right:2px!important}
+.lume-music{bottom:150px!important;left:12px!important;width:40px!important;height:40px!important;z-index:55!important}
+main{position:relative;z-index:2}
+footer .wrap{padding-left:96px!important;padding-right:96px!important}
+.footer-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 18px!important}
+.visit-counter{margin-left:auto!important;font-size:11px!important;opacity:.58!important;letter-spacing:.02em}
+.visit-counter svg{width:13px!important;height:13px!important}
+.reveal{opacity:.18!important;transform:translateY(10px)!important;filter:none!important;transition:opacity .45s ease,transform .45s ease!important}
+.reveal.in{opacity:1!important;transform:none!important}
+.hero{padding-bottom:34px!important}.hero-grid{gap:42px!important}
+.collage img{height:clamp(210px,26vw,320px)!important}
+.step{min-height:0!important;padding:24px!important}.steps{margin-top:26px!important}
+.scene{margin-bottom:42px!important}.stage img{object-fit:cover!important}
+.service p .lume-discount{white-space:nowrap;font-weight:700}
+.service p .lume-old-price{font-size:.82em!important}
+.service .price .lume-old-price{font-size:.68em!important}
+input,textarea,select{scroll-margin-top:150px;background-color:rgba(20,16,12,.92)!important}
+html[data-lume-theme="natale"] input,html[data-lume-theme="natale"] textarea{background-color:rgba(38,8,11,.96)!important}
+.form-status{scroll-margin-top:150px}
+.welcome-card{padding:32px 30px 28px!important}.welcome-card p{margin-bottom:20px!important}
+html[data-lume-theme="natale"] .wa-slide{padding-top:44px!important;animation-duration:22s!important}
+html[data-lume-theme="natale"] .wa-slide::before{height:24px!important;background-size:152px 24px,152px 24px,152px 24px,152px 24px,56px 17px!important}
+html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important}
+.person-card img,.wa-avatar img{object-position:center 24%!important}
+@media(max-width:900px){footer .wrap{padding-left:64px!important;padding-right:64px!important}}
+@media(max-width:640px){
+ html[data-lume-theme="natale"] .lume-logo-natale{height:60px!important;margin:-15px -2px -14px -4px!important}
+ .lume-tree{width:30px!important}.lume-gift{width:30px!important;bottom:82px!important;right:7px!important}
+ .lume-stockings{transform:scale(.52)!important;top:132px!important}
+ .lume-music{bottom:76px!important;left:8px!important;width:42px!important;height:42px!important}
+ footer .wrap{padding-left:48px!important;padding-right:48px!important}
+ .visit-counter{margin-left:0!important}
+ nav{gap:11px!important}nav a{font-size:11px!important;letter-spacing:.03em!important;padding-left:2px!important;padding-right:2px!important}
+ .hero-grid{gap:26px!important}.collage img{height:158px!important}.collage .c-pizza img{height:190px!important}
+ .step{padding:20px!important}.scene{margin-bottom:34px!important}
+ .welcome-card{padding:26px 20px 22px!important}
+ html[data-lume-theme="natale"] .wa-slide{padding-top:40px!important}
+ html[data-lume-theme="natale"] .wa-close{top:30px!important;right:12px!important}
+}
+.hero{padding-top:154px!important}@media(max-width:640px){.hero{padding-top:136px!important}}
+</style>
 </head>
 <body>
 <header id="header"><div class="wrap header-in">
@@ -1415,7 +1492,7 @@ window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 <article class="scene reveal">
           <div class="scene-copy">
             <h3>È così che ti scoprono</h3>
-            <p>Un post chiaro dice subito: stasera succede qualcosa.</p>
+            <p>Un post chiaro si capisce subito.</p>
             <span class="scene-tag">Post social</span>
           </div>
           <div class="stage stage-phone" role="img" aria-label="Concept: post Instagram di un aperitivo visto dentro un telefono">
@@ -1475,7 +1552,7 @@ window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 <article class="scene reveal">
           <div class="scene-copy">
             <h3>Sul tavolo, senza pensarci</h3>
-            <p>Prezzi chiari, ordine vero. Si ordina prima, e meglio.</p>
+            <p>Prezzi chiari, scelta facile.</p>
             <span class="scene-tag">Menu</span>
           </div>
           <div class="stage stage-table" role="img" aria-label="Concept: menu cocktail appoggiato su un tavolo di legno scuro, accanto a un bicchiere">
@@ -1523,7 +1600,7 @@ window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 <article class="scene reveal">
           <div class="scene-copy">
             <h3>In vetrina, mentre passano</h3>
-            <p>Data, musica, ingresso. Tutto, in un colpo d’occhio.</p>
+            <p>Data, musica, ingresso: tutto subito.</p>
             <span class="scene-tag">Locandina</span>
           </div>
           <div class="stage stage-window" role="img" aria-label="Concept: locandina di una serata attaccata alla vetrina del locale di notte">
@@ -1553,7 +1630,7 @@ window.LumeTheme={apply:apply,endpoint:ENDPOINT};
 <article class="scene reveal">
           <div class="scene-copy">
             <h3>Il nome che resta in testa</h3>
-            <p>Un segno semplice e luminoso si ricorda domani.</p>
+            <p>Un segno semplice si ricorda.</p>
             <span class="scene-tag">Logo e insegna</span>
           </div>
           <div class="stage stage-sign" role="img" aria-label="Concept: insegna luminosa del cocktail bar Vela sulla facciata di notte">
@@ -1715,44 +1792,44 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
 
    <h3>Termini e servizi</h3>
    <ul class="terms-list">
-    <li><strong>Cosa facciamo:</strong> locandine, menu, post social, loghi e volantini per bar e locali, a Napoli e online.</li>
-    <li><strong>Prima idea gratuita</strong> e senza impegno: se non ti convince, non ci devi niente.</li>
-    <li><strong>Prezzi “a partire da”:</strong> il totale viene chiuso e comunicato prima di iniziare, nessuna sorpresa dopo.</li>
-    <li><strong>Sconti Natale:</strong> valgono solo quando è attivo il tema Natale e sono indicati sul sito.</li>
-    <li><strong>Consegna entro massimo 48 ore</strong>, salvo accordi diversi concordati prima.</li>
-    <li><strong>Due giri di modifiche inclusi</strong> in ogni lavoro; eventuali modifiche extra si concordano prima.</li>
-    <li><strong>Stampa esclusa:</strong> ricevi i file pronti per la stampa, inclusi nel prezzo.</li>
-    <li><strong>Pagamenti e modalità</strong> vengono concordati prima di iniziare il lavoro.</li>
-    <li><strong>Portfolio onesto:</strong> i lavori mostrati sono bozze indicative, non lavori reali di clienti.</li>
-    <li><strong>Contatti:</strong> email e WhatsApp; su WhatsApp rispondiamo entro 1 ora.</li>
-    <li><strong>Privacy:</strong> i dati inviati con il modulo contatti servono solo per risponderti.</li>
+    <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi e volantini per bar e locali. Napoli e online.</li>
+    <li><strong>Prima idea gratis</strong>, senza impegno. Se non piace, non paghi.</li>
+    <li><strong>Prezzi “a partire da”:</strong> totale fissato prima di iniziare. Nessuna sorpresa.</li>
+    <li><strong>Sconti Natale:</strong> solo con tema Natale attivo, come indicato sul sito.</li>
+    <li><strong>Consegna max 48 ore</strong>, salvo diverso accordo preso prima.</li>
+    <li><strong>2 giri di modifiche inclusi</strong>. Extra concordati prima.</li>
+    <li><strong>Stampa esclusa:</strong> file pronti per la stampa inclusi.</li>
+    <li><strong>Pagamento e modalità</strong> concordati prima di iniziare.</li>
+    <li><strong>Portfolio:</strong> bozze indicative, non lavori reali di clienti.</li>
+    <li><strong>Contatti:</strong> email e WhatsApp. Su WhatsApp rispondiamo entro 1 ora.</li>
+    <li><strong>Privacy:</strong> dati del modulo usati solo per risponderti.</li>
    </ul>
 
    <h3>Domande frequenti</h3>
    <div class="terms-faq">
     <details>
      <summary>Come si inizia?</summary>
-     <p>Scrivici su WhatsApp o via email e raccontaci il tuo locale e cosa ti serve. Ti prepariamo la prima idea gratuitamente e senza impegno: se ti piace, concordiamo tutto e partiamo.</p>
+     <p>Scrivici su WhatsApp o via email: locale e cosa serve. Prima idea gratis e senza impegno; se piace, concordiamo tutto e partiamo.</p>
     </details>
     <details>
      <summary>Quanto costa davvero?</summary>
-     <p>I prezzi sul sito sono “a partire da”, cioè la versione base. Prima di iniziare ti diciamo il totale chiuso: quello è il prezzo, senza sorprese. Gli eventuali sconti Natale valgono solo con il tema Natale attivo.</p>
+     <p>“A partire da” = versione base. Prima di iniziare fissiamo il totale: nessun costo a sorpresa. Sconti Natale solo con tema Natale attivo.</p>
     </details>
     <details>
-     <summary>In quanto tempo è pronto? E se voglio modifiche?</summary>
-     <p>Consegniamo entro massimo 48 ore, salvo accordi diversi presi prima. Sono inclusi due giri di modifiche; se ne servono altri, li concordiamo insieme prima.</p>
+     <summary>Tempi e modifiche?</summary>
+     <p>Max 48 ore, salvo diverso accordo prima. Inclusi 2 giri di modifiche; altri concordati prima.</p>
     </details>
     <details>
      <summary>La stampa è inclusa?</summary>
-     <p>No, la stampa è esclusa. Nel prezzo sono però inclusi i file pronti per la stampa, così puoi stamparli dove vuoi.</p>
+     <p>No. Sono inclusi i file pronti per la stampa, da stampare dove vuoi.</p>
     </details>
     <details>
      <summary>I lavori nel portfolio sono veri?</summary>
-     <p>Sono bozze indicative create per farti vedere lo stile e le possibilità, non lavori reali fatti per clienti. Preferiamo dirtelo chiaramente.</p>
+     <p>Sono bozze indicative di stile, non lavori reali per clienti.</p>
     </details>
     <details>
-     <summary>Come vi contatto e come si paga?</summary>
-     <p>Puoi scriverci a <a href="mailto:lume.studio.napoli@gmail.com">lume.studio.napoli@gmail.com</a> oppure su WhatsApp, dove rispondiamo entro 1 ora. Pagamenti e modalità si concordano prima di iniziare. I dati del modulo contatti li usiamo solo per risponderti.</p>
+     <summary>Contatti e pagamento?</summary>
+     <p>Puoi scriverci a <a href="mailto:lume.studio.napoli@gmail.com">lume.studio.napoli@gmail.com</a> o su WhatsApp (risposta entro 1 ora). Pagamento e modalità concordati prima. Dati del modulo solo per risponderti.</p>
     </details>
    </div>
   </div>
@@ -1762,7 +1839,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
     <span>Ho letto e accetto termini e servizi</span>
    </label>
    <button class="terms-accept" id="terms-accept" type="button" disabled>Accetta e entra</button>
-   <p class="terms-contact">Non vuoi accettare ora? Puoi comunque scriverci:
+   <p class="terms-contact">Non vuoi accettare? Scrivici comunque:
     <a href="mailto:lume.studio.napoli@gmail.com">via email</a> oppure
     <a href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener">su WhatsApp</a>.
    </p>
