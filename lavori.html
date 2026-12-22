@@ -1675,6 +1675,7 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
 </main>
 <footer><div class="wrap footer-in">
 <span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
+<button class="terms-open" id="terms-open" type="button">Termini e FAQ</button>
 <span class="visit-counter" id="visit-counter" title="Visite reali al sito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>Visite: <b id="visit-count"></b></span>
 </div></footer>
 <button class="wa-fixed" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide" aria-label="Contattaci su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
@@ -1756,6 +1757,7 @@ addEventListener('keydown',e=>{
 </script>
 <!-- LUME FAQ + termini da accettare (una volta, salvato in localStorage) -->
 <style id="lume-terms-style">
+.terms-open{background:none;border:0;cursor:pointer;color:var(--faint);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:6px 4px}.terms-open:hover{color:var(--gold-soft)}
 .terms-overlay{display:none;position:fixed;inset:0;z-index:150;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(8,6,4,.72);backdrop-filter:blur(8px)}
 html.show-terms .terms-overlay{display:grid}
 html.show-terms,html.show-terms body{overflow:hidden}
@@ -1801,7 +1803,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
 <div class="terms-overlay" id="terms-overlay" role="dialog" aria-modal="true" aria-labelledby="terms-title" hidden>
  <div class="terms-card">
   <div class="terms-scroll" id="terms-scroll">
-   <h2 id="terms-title" tabindex="-1">Prima di entrare, <em>due cose chiare</em></h2>
+   <h2 id="terms-title" tabindex="-1"><em>Due cose chiare</em></h2>
 
    <h3>Termini e servizi</h3>
    <ul class="terms-list">
@@ -1851,12 +1853,8 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
    </div>
   </div>
   <div class="terms-actions">
-   <label class="terms-check" for="terms-checkbox">
-    <input type="checkbox" id="terms-checkbox">
-    <span>Ho letto e accetto termini e servizi</span>
-   </label>
-   <button class="terms-accept" id="terms-accept" type="button" disabled>Accetta e entra</button>
-   <p class="terms-contact">Non vuoi accettare? Scrivici comunque:
+   <button class="terms-accept" id="terms-accept" type="button">Ho capito, chiudi</button>
+   <p class="terms-contact">Vuoi parlarne? Scrivici:
     <a href="mailto:lume.studio.napoli@gmail.com">via email</a> oppure
     <a href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener">su WhatsApp</a>.
    </p>
@@ -1873,7 +1871,6 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
  }
  var overlay=document.getElementById('terms-overlay');
  if(!overlay)return;
- if(accepted()){overlay.remove();return;}
  var checkbox=document.getElementById('terms-checkbox');
  var acceptBtn=document.getElementById('terms-accept');
  var title=document.getElementById('terms-title');
@@ -1897,25 +1894,22 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
   setBackgroundInert(true);
   setTimeout(function(){if(title)title.focus({preventScroll:true});},60);
  }
- checkbox.addEventListener('change',function(){
-  acceptBtn.disabled=!checkbox.checked;
- });
- acceptBtn.addEventListener('click',function(){
-  if(!checkbox.checked)return;
-  try{localStorage.setItem(KEY,'1');}catch(e){
-   try{sessionStorage.setItem(KEY,'1');}catch(err){}
-  }
+ function closeTerms(){
   overlay.classList.add('closing');
   setTimeout(function(){
    document.documentElement.classList.remove('show-terms');
+   overlay.classList.remove('closing');
+   overlay.hidden=true;
+   overlay.dataset.shown='';
    setBackgroundInert(false);
-   overlay.remove();
-   var first=document.querySelector('nav a.active')||document.querySelector('nav a');
-   if(first)first.focus({preventScroll:true});
+   var open=document.getElementById('terms-open');
+   if(open)open.focus({preventScroll:true});
   },matchMedia('(prefers-reduced-motion: reduce)').matches?0:330);
- });
+ }
+ acceptBtn.addEventListener('click',closeTerms);
+ overlay.addEventListener('click',function(e){if(e.target===overlay)closeTerms();});
  overlay.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){e.preventDefault();return;}
+  if(e.key==='Escape'){e.preventDefault();closeTerms();return;}
   if(e.key!=='Tab')return;
   var f=[].slice.call(overlay.querySelectorAll('a[href],button:not([disabled]),input,summary,[tabindex="-1"]')).filter(function(el){return el.offsetParent!==null||el===title;});
   if(!f.length)return;
@@ -1923,19 +1917,8 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
  });
- // Su Home: prima il benvenuto (una volta per sessione), poi i termini.
- // Se il benvenuto è già stato visto in questa sessione, o sulle altre pagine, i termini appaiono subito.
- var welcome=document.getElementById('welcome-overlay');
- var welcomeBtn=document.getElementById('welcome-close');
- var welcomeSeen=false;
- try{welcomeSeen=sessionStorage.getItem('lume-welcome-seen')==='1';}catch(e){}
- if(welcome&&welcomeBtn&&!welcomeSeen&&document.documentElement.classList.contains('show-welcome')){
-  welcomeBtn.addEventListener('click',function(){
-   setTimeout(showTerms,matchMedia('(prefers-reduced-motion: reduce)').matches?0:400);
-  });
- }else{
-  showTerms();
- }
+ var openBtn=document.getElementById('terms-open');
+ if(openBtn)openBtn.addEventListener('click',showTerms);
 })();
 </script>
 </body>
