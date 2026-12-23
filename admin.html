@@ -82,9 +82,9 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
     <p>Prima configurazione: scegli la password per gestire il tema del sito. Verrà salvata solo in forma protetta (hash), mai in chiaro.</p>
     <form id="setup-form">
       <label for="setup-pw">Nuova password (minimo 8 caratteri)</label>
-      <input type="password" id="setup-pw" autocomplete="new-password" minlength="8" placeholder="••••••••••" required>
+      <input type="password" id="setup-pw" autocomplete="new-password" minlength="8" placeholder="La tua password" required>
       <label for="setup-pw2">Ripeti password</label>
-      <input type="password" id="setup-pw2" autocomplete="new-password" minlength="8" placeholder="••••••••••" required>
+      <input type="password" id="setup-pw2" autocomplete="new-password" minlength="8" placeholder="La tua password" required>
       <button class="btn" id="setup-btn" type="submit">Crea password ed entra</button>
       <div class="msg" id="setup-msg" role="status"></div>
     </form>
@@ -96,7 +96,7 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
     <p>Gestisci il tema del sito per tutti i visitatori.</p>
     <form id="login-form">
       <label for="pw">Password admin</label>
-      <input type="password" id="pw" autocomplete="current-password" placeholder="••••••••••" required>
+      <input type="password" id="pw" autocomplete="current-password" placeholder="La tua password" required>
       <button class="btn" id="login-btn" type="submit">Entra</button>
       <div class="msg" id="login-msg" role="status"></div>
     </form>
@@ -205,7 +205,7 @@ $('login-form').addEventListener('submit',function(e){
       };
       var s=document.createElement('script');
       s.src=ENDPOINT+'?action=loginResult&nonce='+nonce+'&callback='+name;
-      s.onerror=function(){if(!done){done=true;btn.disabled=false;msg.className='msg err';msg.textContent='Server non raggiungibile: lo script temi è stato aggiornato?';}};
+      s.onerror=function(){if(!done){done=true;btn.disabled=false;msg.className='msg err';msg.textContent='Server non raggiungibile: riprova tra poco.';}};
       document.head.appendChild(s);
       setTimeout(function(){if(!done){done=true;btn.disabled=false;msg.className='msg err';msg.textContent='Nessuna risposta dal server: aggiorna lo script Apps Script con apps-script-temi.gs.';}},7000);
     },700);
@@ -239,7 +239,7 @@ jsonp('action=adminStatus',function(d){
     $('setup').classList.remove('hidden');
   }else if(password){showPanel();}
   else{$('login').classList.remove('hidden');
-    if(!d){var m=$('login-msg');m.className='msg err';m.textContent='Server non raggiungibile: aggiorna lo script Apps Script.';}}
+    if(!d){var m=$('login-msg');m.className='msg err';m.textContent='Server non raggiungibile: riprova tra poco.';}}
 });
 select('normale');
 })();

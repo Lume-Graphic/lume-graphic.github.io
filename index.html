@@ -208,7 +208,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
   footer{padding-bottom:104px}
 }
 
-/* nomi, preventivo chiaro.hero-visual{min-height:400px}
+/* nomi, preventivo chiaro */
+.hero-visual{min-height:400px}
 .mini-poster{right:38%;top:14px;width:42%;transform:rotate(-3deg)}
 .mini-menu{right:3%;top:92px;width:38%;transform:rotate(2.5deg)}
 .mini-phone{right:29%;bottom:18px;width:27%;transform:rotate(-1.5deg)}
@@ -363,7 +364,8 @@ body.wa-open{overflow:hidden}
 @media(max-width:480px){.mini-poster{right:47%;width:42%}.mini-menu{right:0;top:48px;width:38%}.mini-phone{right:23%;bottom:18px;width:26%}}
 @media(prefers-reduced-motion:reduce){.wa-slide,.wa-backdrop{transition:none}.wa-close:hover{transform:none}}
 
-/* preventivo chiaro.hero-caption{z-index:6;right:0;bottom:-4px;white-space:nowrap;color:var(--cream);border-color:rgba(217,188,119,.55)}
+/* preventivo chiaro */
+.hero-caption{z-index:6;right:0;bottom:-4px;white-space:nowrap;color:var(--cream);border-color:rgba(217,188,119,.55)}
 .service{grid-template-columns:52px minmax(190px,.9fr) minmax(260px,1.25fr) minmax(136px,auto);align-items:center;gap:22px;padding:20px 12px}
 .service p{line-height:1.55;max-width:560px}
 .service .price{min-width:136px;padding:12px 16px;border:1px solid rgba(217,188,119,.42);border-radius:16px;background:linear-gradient(145deg,rgba(217,188,119,.16),rgba(201,162,75,.045));box-shadow:0 18px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14);font-size:25px;line-height:1.05}
@@ -391,7 +393,8 @@ body.wa-open{overflow:hidden}
 }
 @media(max-width:480px){.hero-caption{left:0;right:auto;bottom:-8px;font-size:10.5px;padding:5px 9px}.service h3{font-size:21px}.service .price{min-width:102px}}
 
-/* popup più grande, preventivo chiarolur(8px);-webkit-backdrop-filter:blur(8px)}
+/* popup più grande, preventivo chiaro */
+header{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hero-visual::before{filter:none}
 @keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .reveal{filter:none;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
@@ -1393,12 +1396,46 @@ html[data-lume-theme="natale"] .wa-close{top:30px!important;right:16px!important
  .wa-person-info strong{font-size:25px!important}
  .wa-write{grid-column:2!important;justify-self:start!important;min-height:44px!important;padding:10px 16px!important}
 }
+
+/* AUDIT FIX 2026-12-23: decorazioni mai sul testo, allineamenti, mobile */
+.lume-logo-natale-welcome{display:none}
+html[data-lume-theme="natale"] .lume-logo-natale-welcome{display:block;height:56px;width:auto}
+html[data-lume-theme="natale"] .welcome-logo svg,html[data-lume-theme="natale"] .footer-brand svg{display:none}
+html[data-lume-theme="natale"] .footer-brand .lume-logo-natale-welcome{height:42px}
+
+.lume-tree,.lume-gift,.lume-stockings,.lume-snow,.lume-lights{pointer-events:none!important}
+html[data-lume-theme="natale"] .lume-tree{width:52px!important;opacity:.7!important;left:6px!important;bottom:6px!important}
+html[data-lume-theme="natale"] .lume-gift{width:34px!important;opacity:.7!important}
+html[data-lume-theme="natale"] .lume-stockings{transform:scale(.55)!important;opacity:.7!important}
+.lume-music{width:42px!important;height:42px!important;left:auto!important;right:16px!important;bottom:150px!important;font-size:17px!important}
+html[data-lume-theme="natale"] .lume-gift{bottom:86px!important;right:20px!important}
+.brand-sub{overflow:visible!important}
+html[data-lume-theme="natale"] .brand-sub::after{display:none!important}
+.vet-tabs{flex-wrap:wrap!important;justify-content:center!important;padding:0 12px!important;box-sizing:border-box!important}
+.hero{padding-bottom:96px!important}
+footer{padding-bottom:110px!important}
+.welcome-photo img{height:clamp(220px,32vw,360px)!important}
+.lume-snow-strip{display:none!important}
+@media(max-width:760px){
+ html[data-lume-theme="natale"] .lume-tree{width:34px!important;opacity:.55!important}
+ html[data-lume-theme="natale"] .lume-stockings{display:none!important}
+ .lume-music{width:40px!important;height:40px!important;left:auto!important;right:14px!important;bottom:78px!important}
+ .wa-fixed{width:52px!important;height:52px!important;right:14px!important;bottom:14px!important}
+ .vet-tabs{padding:0 54px!important;gap:8px!important}
+ .service .num{padding-top:4px!important;grid-row:1/4!important}
+ .service h3{grid-row:1!important}.service p{grid-row:2!important}.service .price{grid-row:3!important}
+ .people .person-card{grid-template-columns:58px minmax(0,1fr) auto!important}
+ .people .person-photo{grid-column:1!important;grid-row:1/3!important}
+ .people .person-card h2,.people .person-card p{grid-column:2!important;text-align:left!important}
+ .people .person-card .wa-write{grid-column:3!important;grid-row:1/3!important;justify-self:end!important}
+ footer{padding-bottom:96px!important}
+}
 </style>
 </head>
 <body>
 <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
 <div class="welcome-card">
-<div class="welcome-logo"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lw"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lw)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><b>LUME</b></div>
+<div class="welcome-logo"><img class="lume-logo-natale-welcome" src="logo-natale.png?v=20261221-3" alt="" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lw"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lw)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><b>LUME</b></div>
 <h2 id="welcome-title">Benvenuto in <em>LUME</em></h2>
 <button class="welcome-btn" id="welcome-close" type="button">Scopri cosa offriamo</button>
 </div></div>
@@ -1459,7 +1496,7 @@ html[data-lume-theme="natale"] .wa-close{top:30px!important;right:16px!important
 
 </main>
 <footer><div class="wrap footer-in">
-<span class="footer-brand"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
+<span class="footer-brand"><img class="lume-logo-natale-welcome" src="logo-natale.png?v=20261221-3" alt="" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lf"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lf)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg> LUME — Studio Creativo</span>
 <button class="terms-open" id="terms-open" type="button">Termini e FAQ</button>
 <span class="visit-counter" id="visit-counter" title="Visite reali al sito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>Visite: <b id="visit-count"></b></span>
 </div></footer>
