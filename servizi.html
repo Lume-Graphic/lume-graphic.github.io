@@ -723,10 +723,10 @@ function updateFavicon(t){
  link.href=href;
  old.parentNode.replaceChild(link,old);
 }
-function apply(t){t=(t==='natale')?'natale':'normale';currentTheme=t;document.documentElement.setAttribute('data-lume-theme',t);updateFavicon(t);if(t!=='natale'&&window.__lumeMusicStop)window.__lumeMusicStop();try{localStorage.setItem(KEY,t)}catch(e){}
+function apply(t){t=(t==='natale'||t==='capodanno')?t:'normale';currentTheme=t;document.documentElement.setAttribute('data-lume-theme',t);updateFavicon(t);if(t!=='natale'&&window.__lumeMusicStop)window.__lumeMusicStop();try{localStorage.setItem(KEY,t)}catch(e){}
  if(document.readyState==='loading'){
-  if(!domApplyQueued){domApplyQueued=true;document.addEventListener('DOMContentLoaded',function(){domApplyQueued=false;applyPhotos(currentTheme);applyPrices(currentTheme);if(currentTheme==='natale')decorate();});}
- }else{applyPhotos(t);applyPrices(t);if(t==='natale')decorate();}
+  if(!domApplyQueued){domApplyQueued=true;document.addEventListener('DOMContentLoaded',function(){domApplyQueued=false;applyPhotos(currentTheme);applyPrices(currentTheme);if(currentTheme==='natale')decorate();else if(currentTheme==='capodanno')decorateCapodanno();});}
+ }else{applyPhotos(t);applyPrices(t);if(t==='natale')decorate();else if(t==='capodanno')decorateCapodanno();}
  return t;}
 function applyPhotos(t,root){
  root=root||document;
@@ -755,10 +755,27 @@ function decorate(){
  snow();
  musicInit();
 }
-function ensureDiscountBadge(root){
+function decorateCapodanno(){
+ ensureDiscountBadge(document,'capodanno');
+ if(document.querySelector('.lume-sparkles'))return;
+ var box=document.createElement('div');box.className='lume-sparkles';box.setAttribute('aria-hidden','true');
+ for(var i=0;i<42;i++){
+  var dot=document.createElement('i');
+  dot.style.left=((i*37+11)%100)+'%';
+  dot.style.top=((i*53+7)%100)+'%';
+  dot.style.animationDelay=((i%9)*0.38)+'s';
+  dot.style.animationDuration=(2.7+(i%5)*0.45)+'s';
+  box.appendChild(dot);
+ }
+ document.body.appendChild(box);
+}
+function ensureDiscountBadge(root,theme){
  root=root||document;
- if(root.querySelector('.lume-discount-badge'))return;
- var db=document.createElement('div');db.className='lume-discount-badge';db.textContent='Sconto di Natale −30% sul preventivo';
+ theme=theme||document.documentElement.getAttribute('data-lume-theme');
+ var text=(theme==='capodanno')?'Prima idea gratuita per Capodanno':'Sconto di Natale −30% sul preventivo';
+ var db=root.querySelector('.lume-discount-badge');
+ if(db){db.textContent=text;return;}
+ db=document.createElement('div');db.className='lume-discount-badge';db.textContent=text;
  var anchor=root.querySelector('#servizi .lead');
  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(db,anchor.nextSibling);
 }
@@ -811,7 +828,7 @@ function musicInit(){
 /* Navigazione interna PJAX: audio e tema restano vivi, cambia solo il contenuto */
 function initPageContent(){
  applyPhotos(currentTheme);
- if(currentTheme==='natale'){ensureDiscountBadge();applyPrices('natale');}
+ if(currentTheme==='natale'||currentTheme==='capodanno'){ensureDiscountBadge(document,currentTheme);applyPrices(currentTheme);}
  document.querySelectorAll('main .reveal:not(.in)').forEach(function(el){
   if(!window.__lumeRevealIO){
    window.__lumeRevealIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');window.__lumeRevealIO.unobserve(e.target);}});},{threshold:.01,rootMargin:'0px 0px -4% 0px'});
@@ -833,7 +850,7 @@ function initPageContent(){
  bindWelcome();
  bindVetrina();
  bindForm();
- if(document.documentElement.getAttribute('data-lume-theme')==='natale'){ensureDiscountBadge();applyPrices('natale');}
+ if(document.documentElement.getAttribute('data-lume-theme')==='natale'||document.documentElement.getAttribute('data-lume-theme')==='capodanno'){ensureDiscountBadge(document,document.documentElement.getAttribute('data-lume-theme'));applyPrices(document.documentElement.getAttribute('data-lume-theme'));}
 }
 
 function bindWa(){
@@ -927,7 +944,7 @@ function pjaxNavigate(url,push){
   var doc=new DOMParser().parseFromString(html,'text/html');
   var newMain=doc.querySelector('main'),oldMain=document.querySelector('main');
   if(!newMain||!oldMain)throw new Error('main');
-  applyPhotos(currentTheme,newMain);if(currentTheme==='natale'){ensureDiscountBadge(newMain);applyPrices('natale',newMain);}
+  applyPhotos(currentTheme,newMain);if(currentTheme==='natale'||currentTheme==='capodanno'){ensureDiscountBadge(newMain,currentTheme);applyPrices(currentTheme,newMain);}
   closeWa();
   /* CSS specifico della pagina destinazione: swap nello stesso task del main,
      prima del paint, cosi form/scene non restano mai senza i loro stili.
@@ -1051,11 +1068,11 @@ function snow(){
  }
  requestAnimationFrame(tick);
 }
-// tema immediato da cache o anteprima ?tema=natale|normale
+// tema immediato da cache o anteprima ?tema=natale|capodanno|normale
 var qs=new URLSearchParams(location.search).get('tema');
 var cached=null;try{cached=localStorage.getItem(KEY)}catch(e){}
 apply(qs||cached||'normale');
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){if(document.documentElement.getAttribute('data-lume-theme')==='natale')decorate();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){var t=document.documentElement.getAttribute('data-lume-theme');if(t==='natale')decorate();else if(t==='capodanno')decorateCapodanno();});
 // aggiorna dal server (JSONP, cross-origin) se non è anteprima
 if(!qs){
  var cb='lumeThemeCb'+Date.now();
@@ -1336,6 +1353,54 @@ footer{padding-bottom:110px!important}
  footer{padding-bottom:96px!important}
 }
 </style>
+
+<style id="lume-capodanno-cta-style">
+/* Capodanno LUME: nero/oro elegante, scintille sobrie, nessun elemento natalizio */
+html[data-lume-theme="capodanno"]{--bg:#0d0b08;--bg2:#14100b;--panel:#1a150f;--line:rgba(217,188,119,.34)}
+html[data-lume-theme="capodanno"] body{background:radial-gradient(900px 520px at 86% -10%,rgba(201,162,75,.28),transparent 60%),radial-gradient(760px 480px at 4% 0%,rgba(217,188,119,.13),transparent 58%),radial-gradient(rgba(243,210,122,.10) 1px,transparent 1.5px),linear-gradient(180deg,#100d09,#0d0b08 55%,#090806);background-size:auto,auto,96px 96px,auto}
+html[data-lume-theme="capodanno"] main,html[data-lume-theme="capodanno"] footer{position:relative;z-index:2}
+html[data-lume-theme="capodanno"] header{background:rgba(13,11,8,.97)!important;border-bottom:1px solid rgba(217,188,119,.42);box-shadow:0 12px 34px rgba(0,0,0,.42)}
+html[data-lume-theme="capodanno"] .btn,html[data-lume-theme="capodanno"] .btn-wa,html[data-lume-theme="capodanno"] .btn-email,html[data-lume-theme="capodanno"] .welcome-btn,html[data-lume-theme="capodanno"] .terms-accept:not(:disabled){background:linear-gradient(135deg,#eed28e,#c9a24b 58%,#a97f31)!important;border:1px solid rgba(243,210,122,.72)!important;color:#171410!important}
+html[data-lume-theme="capodanno"] nav a.active,html[data-lume-theme="capodanno"] nav a:hover{color:#f3d27a}
+html[data-lume-theme="capodanno"] h1 em,html[data-lume-theme="capodanno"] h2 em{color:#f3d27a}
+html[data-lume-theme="capodanno"] .eyebrow{color:#d9bc77}
+html[data-lume-theme="capodanno"] footer{background:rgba(10,8,6,.78)}
+html[data-lume-theme="capodanno"] [class*="card"],html[data-lume-theme="capodanno"] .wa-person{border-color:rgba(217,188,119,.40)}
+html[data-lume-theme="capodanno"] .arch{border-color:rgba(243,210,122,.58);box-shadow:0 0 0 1px rgba(201,162,75,.22),0 28px 70px rgba(0,0,0,.58)}
+html[data-lume-theme="capodanno"] .collage figure{border-color:rgba(217,188,119,.34)}
+html[data-lume-theme="capodanno"] .collage figcaption{background:rgba(13,11,8,.84);border:1px solid rgba(217,188,119,.38);padding:4px 12px;border-radius:999px}
+html[data-lume-theme="capodanno"] .lume-discount-badge{display:inline-flex;background:rgba(201,162,75,.10)!important;border-color:rgba(243,210,122,.72)!important;color:#f3d27a!important}
+html[data-lume-theme="capodanno"] .wa-slide{border-color:rgba(243,210,122,.72);background:radial-gradient(520px 300px at 85% -10%,rgba(201,162,75,.30),transparent 62%),linear-gradient(160deg,#1d1710,#100d09 58%,#0b0907);box-shadow:0 28px 80px rgba(0,0,0,.68),0 0 0 1px rgba(243,210,122,.20)}
+html[data-lume-theme="capodanno"] .wa-slide h2 em{color:#f3d27a}
+html[data-lume-theme="capodanno"] .wa-person{background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(201,162,75,.09))}
+html[data-lume-theme="capodanno"] .wa-avatar{border-color:rgba(243,210,122,.9)}
+html[data-lume-theme="capodanno"] .terms-card{background:linear-gradient(170deg,rgba(29,23,16,.98),rgba(15,12,9,.98));border-color:rgba(243,210,122,.55)}
+html[data-lume-theme="capodanno"] input,html[data-lume-theme="capodanno"] textarea{background-color:rgba(18,14,10,.96)!important}
+.lume-sparkles{position:fixed;inset:0;z-index:1;pointer-events:none;display:none;overflow:hidden}
+html[data-lume-theme="capodanno"] .lume-sparkles{display:block}
+.lume-sparkles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#f3d27a;box-shadow:0 0 9px 2px rgba(243,210,122,.55);opacity:.28;animation:lumeSparkle 3.4s ease-in-out infinite alternate}
+.lume-sparkles i:nth-child(3n){width:2px;height:2px}.lume-sparkles i:nth-child(5n){width:4px;height:4px}
+@keyframes lumeSparkle{from{opacity:.14;transform:scale(.72)}to{opacity:.78;transform:scale(1.18)}}
+@media(prefers-reduced-motion:reduce){.lume-sparkles{display:none!important}.lume-sparkles i{animation:none}}
+/* CTA mobile seria: prima idea gratuita, senza coprire WhatsApp/musica */
+.lume-idea-cta{display:none}
+@media(max-width:760px){
+ html{scroll-padding-bottom:104px}
+ .lume-idea-cta{position:fixed;left:14px;right:86px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;justify-content:center;min-height:52px;padding:13px 16px;border:1px solid rgba(243,210,122,.78);border-radius:999px;background:linear-gradient(135deg,#eed28e,#c9a24b 58%,#a97f31);color:#171410;font:800 15.5px/1.15 var(--sans);letter-spacing:.01em;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.48);cursor:pointer;opacity:1;visibility:visible;transform:translateY(0);transition:opacity .24s ease,transform .24s ease,visibility .24s}
+ .lume-idea-cta:active{transform:translateY(1px) scale(.99)}
+ .lume-idea-cta:focus-visible{outline:2px solid #fff3d6;outline-offset:3px}
+ html[data-lume-theme="natale"] .lume-idea-cta{background:#8f1d22;color:#fff7e6;border-color:rgba(243,210,122,.72)}
+ html.show-welcome .lume-idea-cta,html.show-terms .lume-idea-cta,body.wa-open .lume-idea-cta,html.lume-idea-cta-hidden .lume-idea-cta{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px)}
+ footer{padding-bottom:154px!important}
+ .email-form-wrap{margin-bottom:96px}
+ html[data-lume-theme="natale"] .lume-tree{bottom:78px!important;left:7px!important}
+ html[data-lume-theme="natale"] .lume-gift{display:none!important}
+ .lume-music{right:14px!important;bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ .wa-fixed{right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:360px){.lume-idea-cta{font-size:14.5px;left:10px;right:78px;padding-left:10px;padding-right:10px}}
+@media(prefers-reduced-motion:reduce){.lume-idea-cta{transition:none}}
+</style>
 </head>
 <body>
 <header id="header"><div class="wrap header-in">
@@ -1613,6 +1678,56 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
  });
  var openBtn=document.getElementById('terms-open');
  if(openBtn)openBtn.addEventListener('click',showTerms);
+})();
+</script>
+
+<script id="lume-idea-cta-script">
+(function(){
+ if(window.__lumeIdeaCta)return;window.__lumeIdeaCta=true;
+ function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}
+ ready(function(){
+  var btn=document.querySelector('.lume-idea-cta');
+  if(!btn){
+   btn=document.createElement('button');btn.type='button';btn.className='lume-idea-cta';
+   btn.textContent='Voglio la prima idea gratis';
+   btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-controls','wa-slide');
+   document.body.appendChild(btn);
+  }
+  btn.addEventListener('click',function(){
+   var wrap=document.getElementById('wa-slide-wrap'),slide=document.getElementById('wa-slide');
+   if(wrap&&slide){
+    window.__lumeWaFocus=btn;
+    wrap.classList.add('open');wrap.setAttribute('aria-hidden','false');wrap.removeAttribute('inert');
+    document.body.classList.add('wa-open');
+    setTimeout(function(){var c=slide.querySelector('.wa-close');if(c)c.focus({preventScroll:true});},60);
+    return;
+   }
+   var people=document.getElementById('persone');
+   if(people){
+    people.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    setTimeout(function(){var first=people.querySelector('.wa-write');if(first)first.focus({preventScroll:true});},650);
+   }
+  });
+  var observer=null,visible=new Set(),refreshTimer=null;
+  function sync(){document.documentElement.classList.toggle('lume-idea-cta-hidden',visible.size>0);}
+  function refresh(){
+   if(observer)observer.disconnect();
+   visible.clear();sync();
+   if(!('IntersectionObserver' in window))return;
+   observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+     if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target);
+    });sync();
+   },{threshold:.06,rootMargin:'0px 0px -72px 0px'});
+   document.querySelectorAll('footer,.email-form-wrap,#email-form').forEach(function(el){observer.observe(el);});
+  }
+  refresh();
+  if('MutationObserver' in window){
+   new MutationObserver(function(){
+    clearTimeout(refreshTimer);refreshTimer=setTimeout(refresh,80);
+   }).observe(document.body,{childList:true,subtree:true});
+  }
+ });
 })();
 </script>
 </body>

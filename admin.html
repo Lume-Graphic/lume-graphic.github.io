@@ -36,6 +36,8 @@ input[type=password]:focus{border-color:var(--gold)}
 .theme .prev{height:110px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
 .prev.normale{background:radial-gradient(300px 140px at 85% 0%,rgba(201,162,75,.4),transparent 60%),#171410}
 .prev.natale{background:radial-gradient(300px 140px at 85% 0%,rgba(193,39,45,.65),transparent 62%),radial-gradient(220px 120px at 10% 0%,rgba(201,162,75,.35),transparent 60%),#1d0f10}
+.prev.capodanno{background:radial-gradient(300px 140px at 85% 0%,rgba(201,162,75,.52),transparent 62%),radial-gradient(220px 120px at 8% 0%,rgba(243,210,122,.22),transparent 60%),#0d0b08}
+@media(min-width:641px){.themes{grid-template-columns:repeat(3,1fr)}.theme{padding:16px}.theme .prev{height:96px}.theme h3{font-size:17px}}
 .prev b{position:absolute;left:16px;bottom:12px;font-family:var(--serif);font-size:24px;letter-spacing:.18em}
 .prev i{position:absolute;top:10px;width:8px;height:8px;border-radius:50%}
 .theme h3{font-size:19px;margin-bottom:4px}.theme p{font-size:14px}
@@ -116,6 +118,10 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
         <div class="prev natale"><b>LUME 🎅</b></div>
         <h3>Natale 🎄</h3><p>Rosso, oro e nero: neve, luci e cappello sul logo.</p>
       </button>
+      <button type="button" class="theme" data-theme="capodanno">
+        <div class="prev capodanno"><b>LUME ✦</b></div>
+        <h3>Capodanno ✨</h3><p>Nero e oro elegante: scintille sobrie, logo normale.</p>
+      </button>
     </div>
     <div class="row">
       <button class="btn" id="save-btn" type="button">Salva tema per tutti</button>
@@ -135,6 +141,8 @@ document.querySelector('.back-site').addEventListener('click',function(){
 // luci anteprima natale
 var prev=document.querySelector('.prev.natale'),cols=['#e63946','#f3d27a','#2a9d5c','#fff3d6'];
 for(var i=0;i<14;i++){var d=document.createElement('i');d.style.left=(4+i*7)+'%';d.style.top=(8+(i*29)%16)+'px';d.style.background=cols[i%4];d.style.boxShadow='0 0 10px 2px '+cols[i%4];prev.appendChild(d);}
+var prevCapodanno=document.querySelector('.prev.capodanno');
+for(var j=0;j<18;j++){var spark=document.createElement('i');spark.style.left=(5+(j*37)%90)+'%';spark.style.top=(8+(j*29)%58)+'px';spark.style.width=spark.style.height=(j%4===0?'4px':'2px');spark.style.background='#f3d27a';spark.style.boxShadow='0 0 10px 2px rgba(243,210,122,.75)';prevCapodanno.appendChild(spark);}
 
 var selected='normale',password=sessionStorage.getItem('lume-admin-pw')||'';
 
@@ -159,8 +167,9 @@ function jsonp(params,cb){
   document.head.appendChild(s);
   setTimeout(function(){if(!done){done=true;delete window[name];cb(null);}},7000);
 }
+function themeLabel(t){return t==='natale'?'Natale 🎄':(t==='capodanno'?'Capodanno ✨':'Normale LUME');}
 function select(t){
-  selected=t;
+  selected=(t==='natale'||t==='capodanno')?t:'normale';t=selected;
   document.querySelectorAll('.theme').forEach(function(el){el.classList.toggle('sel',el.dataset.theme===t);});
   $('preview-link').href='index.html?tema='+t;
 }
@@ -168,7 +177,7 @@ document.querySelectorAll('.theme').forEach(function(el){el.addEventListener('cl
 function showPanel(){
   $('login').classList.add('hidden');$('setup').classList.add('hidden');$('panel').classList.remove('hidden');
   readTheme(function(t){
-    $('current').textContent=t==='natale'?'Natale 🎄':(t==='normale'?'Normale LUME':'non raggiungibile (controlla lo script)');
+    $('current').textContent=(t==='natale'||t==='capodanno'||t==='normale')?themeLabel(t):'non raggiungibile (controlla lo script)';
     if(t)select(t);
   });
 }
@@ -220,8 +229,8 @@ $('save-btn').addEventListener('click',function(){
         btn.disabled=false;
         if(t===selected){
           try{localStorage.setItem('lume-theme',t)}catch(e){}
-          $('current').textContent=t==='natale'?'Natale 🎄':'Normale LUME';
-          msg.className='msg ok';msg.textContent='Fatto: tema "'+(t==='natale'?'Natale':'Normale LUME')+'" attivo per tutti i visitatori.';
+          $('current').textContent=themeLabel(t);
+          msg.className='msg ok';msg.textContent='Fatto: tema "'+themeLabel(t)+'" attivo per tutti i visitatori.';
         }else{
           msg.className='msg err';msg.textContent='Non confermato dal server: password cambiata o script non aggiornato.';
         }
