@@ -48,6 +48,11 @@ a{color:var(--gold2)}
 .hidden{display:none!important}
 .hint{margin-top:22px;font-size:13.5px;color:#9c8f74}
 kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit}
+
+.prev.capodanno{background:radial-gradient(circle at 16% 24%,transparent 0 13px,rgba(243,210,122,.75) 14px 15px,transparent 16px),radial-gradient(circle at 84% 20%,transparent 0 10px,rgba(243,210,122,.8) 11px 12px,transparent 13px),radial-gradient(300px 140px at 85% 0%,rgba(201,162,75,.52),transparent 62%),radial-gradient(220px 120px at 8% 0%,rgba(243,210,122,.22),transparent 60%),#0d0b08}
+.prev.capodanno .ny-year{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:4px 9px;border:1px solid rgba(243,210,122,.58);border-radius:999px;color:#f3d27a;font-size:10.5px;font-weight:700;letter-spacing:.08em;white-space:nowrap;background:rgba(13,11,8,.62)}
+.prev.capodanno .ny-toast{position:absolute;right:10px;bottom:7px;font-size:27px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55))}
+@media(prefers-reduced-motion:reduce){.prev.capodanno i{animation:none!important}}
 </style>
 <style id="lume-admin-mobile">
 *{box-sizing:border-box}html,body{max-width:100%;overflow-x:clip}img{max-width:100%}
@@ -119,8 +124,8 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
         <h3>Natale 🎄</h3><p>Rosso, oro e nero: neve, luci e cappello sul logo.</p>
       </button>
       <button type="button" class="theme" data-theme="capodanno">
-        <div class="prev capodanno"><b>LUME ✦</b></div>
-        <h3>Capodanno ✨</h3><p>Nero e oro elegante: scintille sobrie, logo normale.</p>
+        <div class="prev capodanno"><span class="ny-year"></span><span class="ny-toast" aria-hidden="true">🥂</span><b>LUME ✦</b></div>
+        <h3>Capodanno ✨</h3><p>Fuochi dorati, brindisi e countdown. Nero e oro elegante, logo normale.</p>
       </button>
     </div>
     <div class="row">
@@ -142,7 +147,9 @@ document.querySelector('.back-site').addEventListener('click',function(){
 var prev=document.querySelector('.prev.natale'),cols=['#e63946','#f3d27a','#2a9d5c','#fff3d6'];
 for(var i=0;i<14;i++){var d=document.createElement('i');d.style.left=(4+i*7)+'%';d.style.top=(8+(i*29)%16)+'px';d.style.background=cols[i%4];d.style.boxShadow='0 0 10px 2px '+cols[i%4];prev.appendChild(d);}
 var prevCapodanno=document.querySelector('.prev.capodanno');
-for(var j=0;j<18;j++){var spark=document.createElement('i');spark.style.left=(5+(j*37)%90)+'%';spark.style.top=(8+(j*29)%58)+'px';spark.style.width=spark.style.height=(j%4===0?'4px':'2px');spark.style.background='#f3d27a';spark.style.boxShadow='0 0 10px 2px rgba(243,210,122,.75)';prevCapodanno.appendChild(spark);}
+var nyNow=new Date(),nyYear=(nyNow<new Date(nyNow.getFullYear(),0,8))?nyNow.getFullYear():nyNow.getFullYear()+1;
+var nyYearEl=prevCapodanno.querySelector('.ny-year');if(nyYearEl)nyYearEl.textContent='✦ Buon '+nyYear;
+for(var j=0;j<26;j++){var spark=document.createElement('i');spark.style.left=(5+(j*37)%90)+'%';spark.style.top=(8+(j*29)%58)+'px';spark.style.width=spark.style.height=(j%4===0?'4px':'2px');spark.style.background='#f3d27a';spark.style.boxShadow='0 0 10px 2px rgba(243,210,122,.75)';prevCapodanno.appendChild(spark);}
 
 var selected='normale',password=sessionStorage.getItem('lume-admin-pw')||'';
 
