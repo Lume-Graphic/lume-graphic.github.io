@@ -208,8 +208,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
   footer{padding-bottom:104px}
 }
 
-/* nomi, prezzi, 48 ore + correzioni verifica */
-.hero-visual{min-height:400px}
+/* nomi, preventivo chiaro.hero-visual{min-height:400px}
 .mini-poster{right:38%;top:14px;width:42%;transform:rotate(-3deg)}
 .mini-menu{right:3%;top:92px;width:38%;transform:rotate(2.5deg)}
 .mini-phone{right:29%;bottom:18px;width:27%;transform:rotate(-1.5deg)}
@@ -364,8 +363,7 @@ body.wa-open{overflow:hidden}
 @media(max-width:480px){.mini-poster{right:47%;width:42%}.mini-menu{right:0;top:48px;width:38%}.mini-phone{right:23%;bottom:18px;width:26%}}
 @media(prefers-reduced-motion:reduce){.wa-slide,.wa-backdrop{transition:none}.wa-close:hover{transform:none}}
 
-/* prezzi chiarissimi + foto popup */
-.hero-caption{z-index:6;right:0;bottom:-4px;white-space:nowrap;color:var(--cream);border-color:rgba(217,188,119,.55)}
+/* preventivo chiaro.hero-caption{z-index:6;right:0;bottom:-4px;white-space:nowrap;color:var(--cream);border-color:rgba(217,188,119,.55)}
 .service{grid-template-columns:52px minmax(190px,.9fr) minmax(260px,1.25fr) minmax(136px,auto);align-items:center;gap:22px;padding:20px 12px}
 .service p{line-height:1.55;max-width:560px}
 .service .price{min-width:136px;padding:12px 16px;border:1px solid rgba(217,188,119,.42);border-radius:16px;background:linear-gradient(145deg,rgba(217,188,119,.16),rgba(201,162,75,.045));box-shadow:0 18px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14);font-size:25px;line-height:1.05}
@@ -393,8 +391,7 @@ body.wa-open{overflow:hidden}
 }
 @media(max-width:480px){.hero-caption{left:0;right:auto;bottom:-8px;font-size:10.5px;padding:5px 9px}.service h3{font-size:21px}.service .price{min-width:102px}}
 
-/* popup più grande, prezzi minimalisti, performance mobile */
-header{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* popup più grande, preventivo chiarolur(8px);-webkit-backdrop-filter:blur(8px)}
 .hero-visual::before{filter:none}
 @keyframes heroRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .reveal{filter:none;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
@@ -833,33 +830,7 @@ function applyPhotos(t,root){
   if(src&&img.getAttribute('src')!==src)img.setAttribute('src',src);
  });
 }
-function applyPrices(t,root){
- root=root||document.body;
- if(!root)return;
- if(t!=='natale'){
-  root.querySelectorAll('.lume-discount').forEach(function(el){el.replaceWith(document.createTextNode(el.getAttribute('data-original')));});
-  return;
- }
- var map={'19,99':'13,99','39,99':'27,99','9,99':'6,99','79,99':'54,99','24,99':'16,99','149,99':'104,99'};
- var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
-  if(!/(149,99|19,99|39,99|9,99|79,99|24,99)\s*€/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
-  var p=n.parentElement;
-  if(!p||p.closest('script,style,.lume-discount,.lume-deco,.lume-discount-badge'))return NodeFilter.FILTER_REJECT;
-  return NodeFilter.FILTER_ACCEPT;
- }});
- var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(function(node){
-  var frag=document.createDocumentFragment(),last=0,m,re=/(149,99|19,99|39,99|9,99|79,99|24,99)(\s*€)/g;
-  while((m=re.exec(node.nodeValue))){
-   frag.appendChild(document.createTextNode(node.nodeValue.slice(last,m.index)));
-   var wrap=document.createElement('span');wrap.className='lume-discount';wrap.setAttribute('data-original',m[0]);
-   wrap.innerHTML='<del class="lume-old-price">'+m[1]+' €</del><strong class="lume-new-price">'+map[m[1]]+' €</strong>';
-   frag.appendChild(wrap);last=m.index+m[0].length;
-  }
-  frag.appendChild(document.createTextNode(node.nodeValue.slice(last)));
-  node.parentNode.replaceChild(frag,node);
- });
-}
+function applyPrices(t,root){/* niente preventivo chiaro*/}
 function decorate(){
  ensureDiscountBadge();
  if(!document.querySelector('.lume-logo-natale')){var brand0=document.querySelector('header .brand');if(brand0){var lg0=document.createElement('img');lg0.className='lume-logo-natale';lg0.src='logo-natale.png?v=20261221-3';lg0.alt='';lg0.setAttribute('aria-hidden','true');brand0.insertBefore(lg0,brand0.firstChild);}}
@@ -882,8 +853,8 @@ function decorate(){
 function ensureDiscountBadge(root){
  root=root||document;
  if(root.querySelector('.lume-discount-badge'))return;
- var db=document.createElement('div');db.className='lume-discount-badge';db.textContent='🎄 Sconto Natale -30%';
- var anchor=root.querySelector('.vet-tabs,.lead');
+ var db=document.createElement('div');db.className='lume-discount-badge';db.textContent='Sconto di Natale −30% sul preventivo';
+ var anchor=root.querySelector('#servizi .lead');
  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(db,anchor.nextSibling);
 }
 function musicInit(){
@@ -954,11 +925,53 @@ function initPageContent(){
   d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.faq details[open]').forEach(function(o){if(o!==d)o.open=false;});});
  });
  bindWa();
+ bindIdea60();
  bindWelcome();
  bindVetrina();
  bindForm();
  if(document.documentElement.getAttribute('data-lume-theme')==='natale'){ensureDiscountBadge();applyPrices('natale');}
 }
+
+function bindIdea60(){
+ document.querySelectorAll('[data-idea60]').forEach(function(box){
+  if(box.dataset.ideaBound)return;box.dataset.ideaBound='1';
+  var sel={};
+  var tipi={bar:'il tuo bar',ristorante:'il tuo ristorante',pizzeria:'la tua pizzeria',negozio:'il tuo negozio'};
+  var stili={elegante:'elegante, nero e oro, pochi elementi e tanto respiro',moderno:'moderno, pulito, con un colore che si ricorda',classico:'classico, caldo, con tipografia tradizionale curata nei dettagli'};
+  var idee={
+   clienti:{t:'Una locandina che ferma chi passa',d:'Partiremmo da una locandina {stile}: una frase sola, grande, che dice perché entrare da te e non dal vicino. La stessa idea diventa post social, così chi ti vede in strada ti ritrova anche sul telefono.'},
+   menu:{t:'Un menu che fa scegliere in fretta',d:'Partiremmo dal menu {stile}: piatti in ordine di desiderio, descrizioni corte e le specialità in evidenza. Chi legge bene, ordina meglio — e il tavolo gira più sereno.'},
+   social:{t:'Post che sembrano fatti da un’agenzia',d:'Partiremmo da un post {stile}: foto vera del locale, titolo chiaro e la tua firma sempre uguale. Tre post coerenti valgono più di dieci improvvisati.'},
+   sito:{t:'Il tuo locale, trovato in un tocco',d:'Partiremmo dalla home del sito {stile}: nome, foto vera, menu e pulsante WhatsApp subito visibili da telefono. Chi ti cerca, ti trova e ti scrive senza giri.'}
+  };
+  function render(){
+   var done=['tipo','obiettivo','stile'].filter(function(k){return sel[k]}).length;
+   var prog=box.querySelector('[data-idea-progress]'),res=box.querySelector('[data-idea-result]');
+   if(done<3){prog.textContent=done===0?'Scegli le tre cose: l’idea appare qui sotto.':'Ancora '+(3-done)+(3-done===1?' scelta':' scelte')+' e l’idea è pronta.';res.classList.remove('show');return;}
+   prog.textContent='Ecco da dove partiremmo per '+tipi[sel.tipo]+'.';
+   var idea=idee[sel.obiettivo];
+   box.querySelector('[data-idea-title]').textContent=idea.t;
+   box.querySelector('[data-idea-text]').textContent=idea.d.replace('{stile}',stili[sel.stile])+' Te la prepariamo gratis come prima bozza: la guardi e decidi con calma, senza impegno.';
+   var labels={bar:'Bar',ristorante:'Ristorante',pizzeria:'Pizzeria',negozio:'Negozio',clienti:'più clienti',menu:'menu nuovo',social:'social',sito:'sito web',elegante:'elegante',moderno:'moderno',classico:'classico'};
+   var msg='Ciao Matteo! Ho fatto la prima idea in 60 secondi sul sito LUME: attività '+labels[sel.tipo]+', obiettivo '+labels[sel.obiettivo]+', stile '+labels[sel.stile]+'. Vorrei la prima idea gratuita per il mio locale.';
+   box.querySelector('[data-idea-cta]').href='https://wa.me/393715402893?text='+encodeURIComponent(msg);
+   res.classList.add('show');
+  }
+  box.querySelectorAll('.idea-step').forEach(function(step){
+   step.querySelectorAll('.idea-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+     step.querySelectorAll('.idea-chip').forEach(function(c){c.setAttribute('aria-pressed','false')});
+     chip.setAttribute('aria-pressed','true');sel[step.dataset.group]=chip.dataset.value;render();
+    });
+   });
+  });
+  box.querySelector('[data-idea-reset]').addEventListener('click',function(){
+   sel={};box.querySelectorAll('.idea-chip').forEach(function(c){c.setAttribute('aria-pressed','false')});render();
+  });
+ });
+}
+/* idea60-dom-ready */
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindIdea60);else bindIdea60();
 function bindWa(){
  var wrap=document.getElementById('wa-slide-wrap'),slide=document.getElementById('wa-slide');
  document.querySelectorAll('[data-wa-open]').forEach(function(el){
@@ -1325,6 +1338,94 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
 }
 .hero{padding-top:154px!important}@media(max-width:640px){.hero{padding-top:136px!important}}
 </style>
+
+<style id="lume-serio-style">
+/* LUME serio 2026-12-23: ordine, respiro, niente eccessi */
+:root{--line:rgba(217,188,119,.22)}
+body{letter-spacing:.002em}
+h1,h2{letter-spacing:-.015em;text-wrap:balance}
+h1 em,h2 em{text-shadow:none!important}
+.lead,.hero-sub{line-height:1.6;max-width:34ch}
+header{box-shadow:none!important;border-bottom:1px solid var(--line)}
+nav a{position:relative}
+nav a.active{color:var(--gold-soft)!important;text-shadow:none!important}
+nav a.active::after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:1px;background:var(--gold)}
+.btn,.btn-wa,.btn-email,.welcome-btn,.terms-accept{box-shadow:none!important}
+.arch{box-shadow:0 24px 60px rgba(0,0,0,.45)!important}
+.collage figure{box-shadow:none!important}
+.vet-price{letter-spacing:.14em;text-transform:uppercase;font-size:10.5px!important;font-weight:700}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust div{padding:22px 18px;text-align:left;border-left:1px solid var(--line)}
+.trust div:first-child{border-left:0;padding-left:0}
+.trust b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--cream);margin-bottom:4px}
+.trust span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.promise{max-width:760px;margin:0 auto;text-align:center;padding:8px 0 4px}
+.promise h2{margin-bottom:12px}.promise p{color:var(--muted);line-height:1.65;max-width:58ch;margin:0 auto}
+.service{align-items:center}
+.service .price{text-align:right;font-family:var(--sans)!important;font-size:13px!important;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap}
+.service .price small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--faint);margin-bottom:3px}
+.lume-discount-badge{background:transparent!important;border:1px solid rgba(243,210,122,.65)!important;color:#f3d27a!important;box-shadow:none!important;font-weight:700;letter-spacing:.1em}
+.step,.scene,.wa-person{box-shadow:none!important}
+.visit-counter{opacity:.55;font-size:11px!important}
+footer{border-top:1px solid var(--line)}
+/* Natale elegante: decorazioni piccole, ai bordi, mai sul testo */
+html[data-lume-theme="natale"] body{background:radial-gradient(900px 520px at 85% -10%,rgba(143,29,34,.35),transparent 60%),linear-gradient(180deg,#20060a,#170407 55%,#120306)}
+html[data-lume-theme="natale"] header{background:rgba(32,6,10,.96)!important;box-shadow:none!important}
+html[data-lume-theme="natale"] .btn,html[data-lume-theme="natale"] .btn-wa,html[data-lume-theme="natale"] .btn-email,html[data-lume-theme="natale"] .welcome-btn,html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:#8f1d22!important;border:1px solid rgba(243,210,122,.55)!important;color:#fff7e6!important}
+html[data-lume-theme="natale"] .lume-lights{opacity:.55}
+html[data-lume-theme="natale"] .lume-snow{opacity:.35}
+html[data-lume-theme="natale"] .lume-tree{width:64px;opacity:.85}
+html[data-lume-theme="natale"] .lume-gift{width:40px;opacity:.85}
+html[data-lume-theme="natale"] .lume-stockings{opacity:.85;transform:scale(.72);transform-origin:top right}
+html[data-lume-theme="natale"] .arch{border-color:rgba(243,210,122,.5)!important;box-shadow:0 24px 60px rgba(0,0,0,.5)!important}
+html[data-lume-theme="natale"] .collage figure{border-color:rgba(243,210,122,.3)!important}
+html[data-lume-theme="natale"] .collage figcaption{background:rgba(32,6,10,.82)!important;border-color:rgba(243,210,122,.35)!important}
+html[data-lume-theme="natale"] .wa-slide{box-shadow:0 28px 70px rgba(0,0,0,.6)!important}
+@media(max-width:760px){
+ .trust-in{grid-template-columns:1fr 1fr}
+ .trust div{padding:16px 12px;border-left:0;border-top:1px solid var(--line)}
+ .trust div:nth-child(-n+2){border-top:0}
+ .trust b{font-size:17px}
+ .service .price{white-space:normal}
+ html[data-lume-theme="natale"] .lume-tree{width:42px}
+ html[data-lume-theme="natale"] .lume-gift{display:none}
+}
+
+/* Prima idea in 60 secondi */
+.idea60{padding:64px 0}
+.idea60-card{border:1px solid var(--line);border-radius:24px;padding:34px;background:linear-gradient(160deg,rgba(255,248,232,.045),rgba(255,248,232,.012))}
+html[data-lume-theme="natale"] .idea60-card{background:linear-gradient(160deg,rgba(143,29,34,.22),rgba(255,248,232,.015));border-color:rgba(243,210,122,.35)}
+.idea60 h2{margin:0 0 8px}.idea60 .lead{margin:0 0 26px}
+.idea-step{margin:0 0 20px}.idea-step>p{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.idea-chips{display:flex;flex-wrap:wrap;gap:9px}
+.idea-chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--cream);font:600 15px var(--sans);padding:11px 18px;border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s,color .2s;min-height:46px}
+.idea-chip:hover{border-color:var(--gold)}
+.idea-chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#171410}
+html[data-lume-theme="natale"] .idea-chip[aria-pressed="true"]{background:#8f1d22;border-color:rgba(243,210,122,.7);color:#fff7e6}
+.idea-result{display:none;margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+.idea-result.show{display:block;animation:ideaIn .45s cubic-bezier(.16,.8,.24,1) both}
+@keyframes ideaIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.idea-result small{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
+.idea-result h3{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:600;margin:8px 0 10px;color:var(--cream);text-wrap:balance}
+.idea-result p{color:var(--muted);line-height:1.65;max-width:62ch;margin:0 0 20px}
+.idea-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.idea-cta{display:inline-flex;align-items:center;gap:9px;background:#25d366;color:#0b2e1a;font-weight:700;padding:14px 24px;border-radius:999px;text-decoration:none;min-height:52px}
+.idea-reset{background:none;border:0;color:var(--faint);font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px}
+.idea-progress{color:var(--faint);font-size:13px;margin-top:4px}
+/* servizi: preventivo senza scatola, mobile allineato */
+.service .price{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-width:0!important;text-shadow:none!important}
+@media(max-width:760px){
+ .idea60{padding:44px 0}.idea60-card{padding:24px 20px;border-radius:20px}
+ .idea-chip{flex:1 1 42%;padding:11px 10px}
+ .idea-cta{width:100%;justify-content:center}
+ .service{grid-template-columns:34px 1fr!important;gap:6px 14px!important;padding:18px 2px!important}
+ .service .num{grid-row:1/4}
+ .service h3,.service p,.service .price{grid-column:2}
+ .service .price{text-align:left!important;white-space:normal!important}
+ .service .price small{display:inline!important;margin:0 8px 0 0!important}
+}
+</style>
 </head>
 <body>
 <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
@@ -1340,7 +1441,7 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div>
 <h1>Il tuo locale merita di essere <em>notato</em>.</h1>
-<p class="hero-sub">Locandine, menu, post, loghi e siti web per bar e locali a Napoli.</p>
+<p class="hero-sub">Locandine, menu, post, loghi e siti web per bar e locali a Napoli. Prima idea gratuita: la guardi, poi decidi.</p>
 
 </div><div class="hero-visual">
 <div class="arch-wrap">
@@ -1349,11 +1450,11 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
 <div class="arch-shade"></div><div class="arch-glow"></div>
 <div class="arch-sign">LUME</div>
 <div class="vet-stage">
-<article class="vet-work vet-locandina active"><small>Locandina</small><div class="vet-moon"></div><b>Aperitivo<br><em>del venerdì</em></b><span class="vet-price">da 19,99 €</span></article>
-<article class="vet-work vet-menu"><small>Menu</small><b>MENU</b><ul><li><span>Calice</span><span>6 €</span></li><li><span>Spritz</span><span>7 €</span></li><li><span>Tagliere</span><span>12 €</span></li></ul><span class="vet-price">da 39,99 €</span></article>
-<article class="vet-work vet-post"><img src="foto-spritz.jpg" alt=""><div class="vet-post-in"><small>Post social</small><b>Venerdì in terrazza</b><span class="vet-price">da 9,99 €</span></div></article>
-<article class="vet-work vet-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lv"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lv)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><b>LUME</b><small>Logo su misura</small><span class="vet-price">da 79,99 €</span></article>
-<article class="vet-work vet-sito"><small>Sito web</small><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-in"><b>Il tuo locale</b><span>Menu · Contatti · WhatsApp<br>Perfetto da telefono</span></div></div><span class="vet-price">da 149,99 €</span></article>
+<article class="vet-work vet-locandina active"><small>Locandina</small><div class="vet-moon"></div><b>Aperitivo<br><em>del venerdì</em></b><span class="vet-price">Prima idea gratuita</span></article>
+<article class="vet-work vet-menu"><small>Menu</small><b>MENU</b><ul><li><span>Calice</span><span>·</span></li><li><span>Spritz</span><span>·</span></li><li><span>Tagliere</span><span>·</span></li></ul><span class="vet-price">Prima idea gratuita</span></article>
+<article class="vet-work vet-post"><img src="foto-spritz.jpg" alt=""><div class="vet-post-in"><small>Post social</small><b>Venerdì in terrazza</b><span class="vet-price">Prima idea gratuita</span></div></article>
+<article class="vet-work vet-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lv"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lv)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><b>LUME</b><small>Logo su misura</small><span class="vet-price">Prima idea gratuita</span></article>
+<article class="vet-work vet-sito"><small>Sito web</small><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-in"><b>Il tuo locale</b><span>Menu · Contatti · WhatsApp<br>Perfetto da telefono</span></div></div><span class="vet-price">Prima idea gratuita</span></article>
 </div>
 </div>
 <div class="arch-base" aria-hidden="true"></div>
@@ -1367,6 +1468,40 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
 <div class="vet-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i></div>
 </div></div></div></section>
 
+<section class="trust"><div class="wrap trust-in reveal">
+<div><b>Prima idea gratuita</b><span>La vedi prima di decidere. Se non ti convince, non paghi.</span></div>
+<div><b>Preventivo chiuso</b><span>Totale chiaro prima di iniziare. Nessuna sorpresa dopo.</span></div>
+<div><b>48 ore</b><span>Per le grafiche. Per i siti, tempi concordati prima.</span></div>
+<div><b>Risposta entro 1 ora</b><span>Su WhatsApp, direttamente con chi disegna.</span></div>
+</div></section>
+<section class="idea60" id="idea-60"><div class="wrap"><div class="idea60-card reveal" data-idea60>
+<h2>La tua prima idea, <em>in 60 secondi</em>.</h2>
+<p class="lead">Tre tocchi. Ti mostriamo subito da dove partiremmo per il tuo locale.</p>
+<div class="idea-step" data-group="tipo"><p>1 · Che attività hai?</p><div class="idea-chips">
+<button class="idea-chip" type="button" aria-pressed="false" data-value="bar">Bar</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="ristorante">Ristorante</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="pizzeria">Pizzeria</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="negozio">Negozio</button>
+</div></div>
+<div class="idea-step" data-group="obiettivo"><p>2 · Cosa ti serve di più?</p><div class="idea-chips">
+<button class="idea-chip" type="button" aria-pressed="false" data-value="clienti">Più clienti</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="menu">Menu nuovo</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="social">Social</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="sito">Sito web</button>
+</div></div>
+<div class="idea-step" data-group="stile"><p>3 · Che stile senti tuo?</p><div class="idea-chips">
+<button class="idea-chip" type="button" aria-pressed="false" data-value="elegante">Elegante</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="moderno">Moderno</button>
+<button class="idea-chip" type="button" aria-pressed="false" data-value="classico">Classico</button>
+</div></div>
+<p class="idea-progress" data-idea-progress aria-live="polite">Scegli le tre cose: l’idea appare qui sotto.</p>
+<div class="idea-result" data-idea-result aria-live="polite">
+<small>La prima idea per te · gratuita</small>
+<h3 data-idea-title></h3><p data-idea-text></p>
+<div class="idea-actions"><a class="idea-cta" data-idea-cta href="https://wa.me/393715402893" target="_blank" rel="noopener">Voglio questa prima idea gratis</a>
+<button class="idea-reset" type="button" data-idea-reset>Ricomincia</button></div>
+</div>
+</div></div></section>
 <section class="welcome"><div class="wrap"><div class="collage reveal">
 <figure class="c-pizza"><img src="foto-pizza.jpg" alt="Pizza napoletana appena sfornata davanti al forno a legna" loading="lazy" decoding="async"><figcaption>Pizzerie</figcaption></figure>
 <figure class="c-drink"><img src="foto-drink.jpg" alt="Cocktail ambrato sul bancone scuro di un bar" loading="lazy" decoding="async"><figcaption>Bar &amp; drink</figcaption></figure>
@@ -1376,7 +1511,7 @@ html[data-lume-theme="natale"] .wa-close{top:32px!important;right:16px!important
 
 
 <section class="section" id="chi-siamo"><div class="wrap"><div class="studio-brief reveal">
-<div><h2>Uno studio piccolo, <em>fatto di amici</em></h2><p class="team-names">Siamo <em>Matteo e Giovanni</em>.</p><p>Parli direttamente con chi disegna.</p></div>
+<div><h2>Uno studio piccolo, <em>fatto di amici</em></h2><p class="team-names">Siamo <em>Matteo e Giovanni</em>.</p><p>Niente agenzie, niente giri di parole: parli direttamente con chi disegna il tuo locale. Se la prima idea non ti convince, non paghi.</p></div>
 <figure><img src="foto-locale.jpg" alt="Persone a tavola in un locale la sera" width="1200" height="800" loading="lazy" decoding="async"></figure>
 </div></div></section>
 
@@ -1552,8 +1687,8 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
    <ul class="terms-list">
     <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi, volantini e siti web per bar e locali. Napoli e online.</li>
     <li><strong>Prima idea gratis</strong>, senza impegno. Se non piace, non paghi.</li>
-    <li><strong>Prezzi “a partire da”:</strong> totale fissato prima di iniziare. Nessuna sorpresa.</li>
-    <li><strong>Sconti Natale:</strong> solo con tema Natale attivo, come indicato sul sito.</li>
+    <li><strong>Preventivo chiaro:</strong> il totale si comunica e si chiude prima di iniziare. Nessuna sorpresa.</li>
+    <li><strong>Sconto di Natale −30%:</strong> con tema Natale attivo, applicato sul preventivo.</li>
     <li><strong>Consegna max 48 ore per le grafiche</strong>, salvo diverso accordo preso prima. <strong>Per i siti web serve più tempo: tempi concordati prima</strong>, in base a pagine e materiali. Dominio e hosting concordati prima.</li>
     <li><strong>2 giri di modifiche inclusi</strong>. Extra concordati prima.</li>
     <li><strong>Stampa esclusa:</strong> file pronti per la stampa inclusi.</li>
@@ -1571,7 +1706,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
     </details>
     <details>
      <summary>Quanto costa davvero?</summary>
-     <p>“A partire da” = versione base. Prima di iniziare fissiamo il totale: nessun costo a sorpresa. Sconti Natale solo con tema Natale attivo.</p>
+     <p>Ogni lavoro ha un preventivo su misura: prima di iniziare ti comunichiamo il totale chiuso, senza costi a sorpresa. Con il tema Natale attivo, sconto −30% sul preventivo.</p>
     </details>
     <details>
      <summary>Tempi e modifiche?</summary>
@@ -1587,7 +1722,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
     </details>
     <details>
      <summary>Fate anche siti web?</summary>
-     <p>Sì: sito vetrina per il locale, perfetto da telefono, con menu, contatti e WhatsApp. Prezzo a partire da 149,99 €, totale fissato prima. Per i siti serve più tempo di attesa: tempi, dominio e hosting si concordano prima di iniziare.</p>
+     <p>Sì: sito vetrina per il locale, perfetto da telefono, con menu, contatti e WhatsApp. Preventivo chiaro e totale fissato prima di iniziare. Per i siti serve più tempo di attesa: tempi, dominio e hosting si concordano prima di iniziare.</p>
     </details>
     <details>
      <summary>Contatti e pagamento?</summary>
