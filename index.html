@@ -975,7 +975,7 @@ function fireworksCapodanno(){
 function ensureDiscountBadge(root,theme){
  root=root||document;
  theme=theme||document.documentElement.getAttribute('data-lume-theme');
- var text=(theme==='capodanno')?('✦ Buon '+lumeNewYearInfo().year+' · Prima idea gratuita per Capodanno'):'Sconto di Natale −30% sul preventivo';
+ var text=(theme==='capodanno')?'Sconto Feste −30% sul preventivo':'Sconto di Natale −30% sul preventivo';
  var db=root.querySelector('.lume-discount-badge');
  if(db){db.textContent=text;return;}
  db=document.createElement('div');db.className='lume-discount-badge';db.textContent=text;
@@ -1860,7 +1860,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
     <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi, volantini e siti web per bar e locali. Napoli e online.</li>
     <li><strong>Prima idea gratis</strong>, senza impegno. Se non piace, non paghi.</li>
     <li><strong>Preventivo chiaro:</strong> il totale si comunica e si chiude prima di iniziare. Nessuna sorpresa.</li>
-    <li><strong>Sconto di Natale −30%:</strong> con tema Natale attivo, applicato sul preventivo.</li>
+    <li><strong>Sconto Feste −30%:</strong> con tema Natale o Capodanno attivo, applicato sul preventivo.</li>
     <li><strong>Consegna max 48 ore per le grafiche</strong>, salvo diverso accordo preso prima. <strong>Per i siti web serve più tempo: tempi concordati prima</strong>, in base a pagine e materiali. Dominio e hosting concordati prima.</li>
     <li><strong>2 giri di modifiche inclusi</strong>. Extra concordati prima.</li>
     <li><strong>Stampa esclusa:</strong> file pronti per la stampa inclusi.</li>
