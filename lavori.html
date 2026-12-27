@@ -1027,7 +1027,7 @@ function ensureCapodannoCountdown(root){
  if(!window.__lumeNyTimer){window.__lumeNyTimer=setInterval(function(){
   document.querySelectorAll('.lume-ny-countdown').forEach(function(el){el.textContent=lumeCountdownText();});
   document.querySelectorAll('.lume-discount-badge').forEach(function(el){
-   if(document.documentElement.getAttribute('data-lume-theme')==='capodanno')el.textContent='✦ Buon '+lumeNewYearInfo().year+' · Prima idea gratuita per Capodanno';
+   if(document.documentElement.getAttribute('data-lume-theme')==='capodanno')el.textContent='✦ Buon '+lumeNewYearInfo().year+' · Prima idea Il resto lo decidi tu. per Capodanno';
   });
  },60000);}
 }
@@ -1288,7 +1288,7 @@ function bindForm(){
   fetch(endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
    .then(function(){form.reset();showStatus('success','Messaggio inviato. Grazie: ti rispondiamo appena possibile, di solito entro un’ora.');})
    .catch(function(){showStatus('error','Non siamo riusciti a inviare il messaggio. Riprova tra poco oppure scrivici su WhatsApp qui sotto.');})
-   .finally(function(){button.disabled=false;button.textContent='Invia email';});
+   .finally(function(){button.disabled=false;button.textContent='Mandami la prima idea gratis';});
  });
 }
 function pageName(url){var p=url.pathname.split('/').pop();return (p||'index.html').replace('.html','');}
@@ -1745,7 +1745,7 @@ html[data-lume-theme="capodanno"] .lume-sparkles{display:block}
 .lume-sparkles i:nth-child(3n){width:2px;height:2px}.lume-sparkles i:nth-child(5n){width:4px;height:4px}
 @keyframes lumeSparkle{from{opacity:.14;transform:scale(.72)}to{opacity:.78;transform:scale(1.18)}}
 @media(prefers-reduced-motion:reduce){.lume-sparkles{display:none!important}.lume-sparkles i{animation:none}}
-/* CTA mobile seria: prima idea gratuita, senza coprire WhatsApp/musica */
+/* CTA mobile seria: prima idea Il resto lo decidi tu., senza coprire WhatsApp/musica */
 .lume-idea-cta{display:none}
 @media(max-width:760px){
  html{scroll-padding-bottom:104px}
@@ -1797,9 +1797,9 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 </div></header>
 <main id="top">
 <section class="section alt works-page" id="lavori"><div class="wrap">
-<div class="works-intro reveal"><h1>Come si vede <em>il tuo locale</em></h1>
+<div class="works-intro reveal"><h1>Immagina così, <em>così</em></h1>
 
-<p class="disclaimer">Nota onesta: sono <strong>soltanto bozze indicative</strong> del nostro stile. <strong>Non sono lavori reali</strong> né lavori fatti per clienti.</p>
+<p class="disclaimer">Te lo diciamo chiaro: sono <strong>bozze indicative</strong> del nostro stile, fatte su locali veri di Napoli. <strong>Non sono lavori commissionati</strong> Il prossimo nome su una grafica così può essere il tuo.</p>
 </div>
 <style>
 .lw-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;margin-top:44px}
@@ -1851,7 +1851,7 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 <div class="lw-hero"><div class="lw-hero-copy"><small>Dal 1965</small><h4>La cucina napoletana, come a casa.</h4><p>Paccheri al ragù, genovese e i piatti di sempre, a due passi da via Toledo.</p><div class="lw-btns"><span class="b1">Prenota su WhatsApp</span><span class="b2">Vedi il menu</span></div></div><img src="lavoro-gobbetto.webp" alt=""></div>
 <div class="lw-strip"><span>🕐 Tutti i giorni 12–15 · 19–23</span><span>📍 Quartieri Spagnoli</span><span>☎ Prenotazioni su WhatsApp</span></div>
 </div></div>
-<div class="lw-cap"><h3>Il sito del tuo locale</h3><span>Sito web</span></div>
+<div class="lw-cap"><h3>E questo è il tuo sito, dal telefono di un cliente</h3><span>Sito web</span></div>
 </div>
 </div></div>
 </div></section>
@@ -1859,8 +1859,8 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 <section class="welcome works-photo"><div class="wrap"><figure class="welcome-photo reveal"><img src="foto-spritz.jpg" alt="Spritz sul bancone di un bar" width="900" height="1200" loading="lazy" decoding="async"></figure></div></section>
 
 <section class="contact works-contact"><div class="wrap reveal">
-<h2>Vuoi vederlo sul <em>tuo locale?</em></h2>
-<div class="works-actions"><a class="btn-wa" href="contatti.html">Prima idea gratuita</a></div>
+<h2>Vuoi vederlo con <em>il tuo nome?</em></h2>
+<div class="works-actions"><a class="btn-wa" href="contatti.html">Prima idea Il resto lo decidi tu.</a></div>
 </div></section>
 </main>
 <footer><div class="wrap footer-in">
@@ -1868,7 +1868,7 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 <button class="terms-open" id="terms-open" type="button">Termini e FAQ</button>
 <span class="visit-counter" id="visit-counter" title="Visite reali al sito"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>Visite: <b id="visit-count"></b></span>
 </div></footer>
-<button class="wa-fixed" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide" aria-label="Contattaci su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
+<button class="wa-fixed" type="button" data-wa-open aria-haspopup="dialog" aria-controls="wa-slide" aria-label="Scrivici su WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></button>
 
 <div class="wa-slide-wrap" id="wa-slide-wrap" aria-hidden="true" inert>
 <div class="wa-backdrop" data-wa-close></div>
@@ -1876,8 +1876,8 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 <button class="wa-close" type="button" data-wa-close aria-label="Chiudi">×</button>
 <h2 id="wa-slide-title">Con chi vuoi <em>parlare?</em></h2>
 <div class="wa-people">
-<div class="wa-person"><span class="wa-avatar"><img src="foto-matteo.jpg?v=9" data-foto-normale="foto-matteo.jpg?v=9" data-foto-natale="foto-matteo-natale.jpg?v=3" alt="Foto di Matteo" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Matteo</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
-<div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg?v=7" data-foto-normale="foto-giovanni.jpg?v=7" data-foto-natale="foto-giovanni-natale.jpg?v=1" alt="Foto di Giovanni" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Di solito risponde entro un’ora</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-matteo.jpg?v=9" data-foto-normale="foto-matteo.jpg?v=9" data-foto-natale="foto-matteo-natale.jpg?v=3" alt="Foto di Matteo" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Matteo</strong><span>Risponde entro un’ora, di solito molto prima</span></span><a class="wa-write" href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Matteo su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli ora</a></div>
+<div class="wa-person"><span class="wa-avatar"><img src="foto-giovanni.jpg?v=7" data-foto-normale="foto-giovanni.jpg?v=7" data-foto-natale="foto-giovanni-natale.jpg?v=1" alt="Foto di Giovanni" width="480" height="480" loading="lazy"></span><span class="wa-person-info"><strong>Giovanni</strong><span>Risponde entro un’ora, di solito molto prima</span></span><a class="wa-write" href="https://wa.me/393512119382?text=Ciao%20Giovanni!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener" aria-label="Scrivi a Giovanni su WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="#0b2e1a" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>Scrivigli ora</a></div>
 </div>
 </aside>
 </div>
@@ -1993,58 +1993,58 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
 <div class="terms-overlay" id="terms-overlay" role="dialog" aria-modal="true" aria-labelledby="terms-title" hidden>
  <div class="terms-card">
   <div class="terms-scroll" id="terms-scroll">
-   <h2 id="terms-title" tabindex="-1"><em>Due cose chiare</em></h2>
+   <h2 id="terms-title" tabindex="-1"><em>Tutto chiaro, prima</em></h2>
 
-   <h3>Termini e servizi</h3>
+   <h3>Come lavoriamo, senza sorprese</h3>
    <ul class="terms-list">
-    <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi, volantini e siti web per bar e locali. Napoli e online.</li>
-    <li><strong>Prima idea gratis</strong>, senza impegno. Se non piace, non paghi.</li>
-    <li><strong>Preventivo chiaro:</strong> il totale si comunica e si chiude prima di iniziare. Nessuna sorpresa.</li>
-    <li><strong>Sconto Feste −30%:</strong> con tema Natale o Capodanno attivo, applicato sul preventivo.</li>
-    <li><strong>Consegna max 48 ore per le grafiche</strong>, salvo diverso accordo preso prima. <strong>Per i siti web serve più tempo: tempi concordati prima</strong>, in base a pagine e materiali. Dominio e hosting concordati prima.</li>
-    <li><strong>2 giri di modifiche inclusi</strong>. Extra concordati prima.</li>
-    <li><strong>Stampa esclusa:</strong> file pronti per la stampa inclusi.</li>
-    <li><strong>Pagamento e modalità</strong> concordati prima di iniziare.</li>
-    <li><strong>Portfolio:</strong> bozze indicative, non lavori reali di clienti.</li>
-    <li><strong>Contatti:</strong> email e WhatsApp. Su WhatsApp rispondiamo entro 1 ora.</li>
-    <li><strong>Privacy:</strong> dati del modulo usati solo per risponderti.</li>
+    <li><strong>Cosa facciamo:</strong> locandine, menu, post, loghi, volantini e siti web per bar e locali. Napoli e online, ovunque tu sia.</li>
+    <li><strong>Prima idea gratis</strong>, senza impegno: la guardi, e solo se ti piace andiamo avanti. Se non piace, non paghi.</li>
+    <li><strong>Prezzo detto prima chiaro:</strong> il totale te lo diciamo e lo chiudiamo prima di iniziare. Dopo non si muove, qualunque cosa succeda.</li>
+    <li><strong>Sconto Feste −30%:</strong> con tema Natale o Capodanno attivo, già tolto dal preventivo che ti diciamo.</li>
+    <li><strong>Consegna max Pronto in 48 ore per le grafiche</strong>, salvo diverso accordo preso prima insieme. <strong>Per i siti web serve più tempo: te lo diciamo prima</strong>, in base a pagine e materiali. Dominio e hosting concordati prima, senza costi nascosti.</li>
+    <li><strong>2 giri di modifiche inclusi</strong>. Se serve altro, lo concordiamo prima: mai a sorpresa.</li>
+    <li><strong>Stampa esclusa:</strong> ti diamo i file già pronti, da stampare dove vuoi tu.</li>
+    <li><strong>Pagamento e modalità</strong> concordati prima di iniziare, in modo semplice.</li>
+    <li><strong>Portfolio:</strong> bozze indicative del nostro stile, non lavori commissionati da clienti.</li>
+    <li><strong>Contatti:</strong> email e WhatsApp. Su WhatsApp rispondiamo entro 1 ora, noi in persona.</li>
+    <li><strong>Privacy:</strong> i dati del modulo servono solo a risponderti. Nient’altro.</li>
    </ul>
 
-   <h3>Domande frequenti</h3>
+   <h3>Le domande che ci fanno tutti</h3>
    <div class="terms-faq">
     <details>
-     <summary>Come si inizia?</summary>
-     <p>Scrivici su WhatsApp o via email: locale e cosa serve. Prima idea gratis e senza impegno; se piace, concordiamo tutto e partiamo.</p>
+     <summary>Tre passi. inizia?</summary>
+     <p>Due righe su WhatsApp o via email: nome del locale e cosa ti serve. Ti mandiamo la prima idea gratis; se ti piace, concordiamo prezzo e tempi e partiamo. Se non ti piace, finisce lì.</p>
     </details>
     <details>
-     <summary>Quanto costa davvero?</summary>
-     <p>Ogni lavoro ha un preventivo su misura: prima di iniziare ti comunichiamo il totale chiuso, senza costi a sorpresa. Con il tema Natale attivo, sconto −30% sul preventivo.</p>
+     <summary>E quanto mi costa, davvero?</summary>
+     <p>Dipende dal lavoro, ma una cosa è certa: il totale te lo diciamo prima di iniziare e non cambia dopo. Con il tema Feste attivo hai anche il −30% sul preventivo.</p>
     </details>
     <details>
-     <summary>Tempi e modifiche?</summary>
-     <p>Grafiche: max 48 ore, salvo diverso accordo prima. Siti web: più tempo di attesa, tempi concordati prima. Inclusi 2 giri di modifiche; altri concordati prima.</p>
+     <summary>In quanto tempo è pronto?</summary>
+     <p>Grafiche: max Pronto in 48 ore, salvo diverso accordo prima. Siti web: più tempo di attesa, tempi concordati prima. Inclusi 2 giri di modifiche; altri concordati prima.</p>
     </details>
     <details>
-     <summary>La stampa è inclusa?</summary>
-     <p>No. Sono inclusi i file pronti per la stampa, da stampare dove vuoi.</p>
+     <summary>E la stampa?</summary>
+     <p>La stampa la fai dove vuoi tu: noi ti diamo i file già pronti, perfetti per la tipografia.</p>
     </details>
     <details>
-     <summary>I lavori nel portfolio sono veri?</summary>
-     <p>Sono bozze indicative di stile, non lavori reali per clienti.</p>
+     <summary>I lavori che vedo sono di clienti veri?</summary>
+     <p>Sono bozze indicative fatte da noi su locali veri di Napoli, per farti vedere lo stile. Te lo diciamo chiaro perché la fiducia si costruisce così.</p>
     </details>
     <details>
-     <summary>Fate anche siti web?</summary>
-     <p>Sì: sito vetrina per il locale, perfetto da telefono, con menu, contatti e WhatsApp. Preventivo chiaro e totale fissato prima di iniziare. Per i siti serve più tempo di attesa: tempi, dominio e hosting si concordano prima di iniziare.</p>
+     <summary>Fate anche il sito del locale?</summary>
+     <p>Sì: sito vetrina per il locale, perfetto da telefono, con menu, contatti e WhatsApp. Prezzo detto prima chiaro e totale fissato prima di iniziare. Per i siti serve più tempo di attesa: tempi, dominio e hosting si concordano prima di iniziare.</p>
     </details>
     <details>
-     <summary>Contatti e pagamento?</summary>
-     <p>Puoi scriverci a <a href="mailto:lume.studio.napoli@gmail.com">lume.studio.napoli@gmail.com</a> o su WhatsApp (risposta entro 1 ora). Pagamento e modalità concordati prima. Dati del modulo solo per risponderti.</p>
+     <summary>Come vi contatto e come pago?</summary>
+     <p>Puoi scriverci a <a href="mailto:lume.studio.napoli@gmail.com">lume.studio.napoli@gmail.com</a> o su WhatsApp: rispondiamo entro 1 ora. Pagamento e modalità li concordiamo prima, in modo semplice. I dati del modulo servono solo a risponderti.</p>
     </details>
    </div>
   </div>
   <div class="terms-actions">
-   <button class="terms-accept" id="terms-accept" type="button">Ho capito, chiudi</button>
-   <p class="terms-contact">Vuoi parlarne? Scrivici:
+   <button class="terms-accept" id="terms-accept" type="button">Perfetto, ho capito</button>
+   <p class="terms-contact">Il primo passo è gratis. Scrivici:
     <a href="mailto:lume.studio.napoli@gmail.com">via email</a> oppure
     <a href="https://wa.me/393715402893?text=Ciao%20Matteo!%20Ho%20visto%20il%20sito%20di%20LUME%20e%20vorrei%20qualche%20informazione%20sulle%20grafiche%20per%20il%20mio%20locale." target="_blank" rel="noopener">su WhatsApp</a>.
    </p>
