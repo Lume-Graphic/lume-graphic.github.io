@@ -83,34 +83,7 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
     <a class="back-site" href="index.html">← Torna al sito</a>
   </div>
 
-
-  <section id="setup" class="hidden">
-    <h1>Crea password admin</h1>
-    <p>Prima configurazione: scegli la password per gestire il tema del sito. Verrà salvata solo in forma protetta (hash), mai in chiaro.</p>
-    <form id="setup-form">
-      <label for="setup-pw">Nuova password (minimo 8 caratteri)</label>
-      <input type="password" id="setup-pw" autocomplete="new-password" minlength="8" placeholder="La tua password" required>
-      <label for="setup-pw2">Ripeti password</label>
-      <input type="password" id="setup-pw2" autocomplete="new-password" minlength="8" placeholder="La tua password" required>
-      <button class="btn" id="setup-btn" type="submit">Crea password ed entra</button>
-      <div class="msg" id="setup-msg" role="status"></div>
-    </form>
-    <p class="hint">Scorciatoia da PC: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>)</p>
-  </section>
-
-  <section id="login" class="hidden">
-    <h1>Area admin</h1>
-    <p>Gestisci il tema del sito per tutti i visitatori.</p>
-    <form id="login-form">
-      <label for="pw">Password admin</label>
-      <input type="password" id="pw" autocomplete="current-password" placeholder="La tua password" required>
-      <button class="btn" id="login-btn" type="submit">Entra</button>
-      <div class="msg" id="login-msg" role="status"></div>
-    </form>
-    <p class="hint">Scorciatoia da PC: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>)</p>
-  </section>
-
-  <section id="panel" class="hidden">
+  <section id="panel">
     <h1>Tema del sito</h1>
     <p>Scegli il tema: verrà applicato a tutte le pagine, per tutti.</p>
     <div class="state">Tema attuale sul sito: <b id="current">…</b></div>
@@ -131,18 +104,15 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
     <div class="row">
       <button class="btn" id="save-btn" type="button">Salva tema per tutti</button>
       <a class="btn ghost" id="preview-link" href="index.html?tema=natale" target="_blank" rel="noopener" style="text-decoration:none">Anteprima</a>
-      <button class="btn ghost" id="logout-btn" type="button">Esci</button>
     </div>
     <div class="msg" id="panel-msg" role="status"></div>
+    <p class="hint">Scorciatoia da PC: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>)</p>
   </section>
 </main>
 <script>
 (function(){
 var ENDPOINT='https://script.google.com/macros/s/AKfycby48DNbV-HEsvIS5r8KC6VMGeedqxVSVD2q1N5-_ICJQZXhdDxhFroAeQx4-LthBEuz/exec';
 var $=function(id){return document.getElementById(id)};
-document.querySelector('.back-site').addEventListener('click',function(){
-  sessionStorage.removeItem('lume-admin-pw');
-});
 // luci anteprima natale
 var prev=document.querySelector('.prev.natale'),cols=['#e63946','#f3d27a','#2a9d5c','#fff3d6'];
 for(var i=0;i<14;i++){var d=document.createElement('i');d.style.left=(4+i*7)+'%';d.style.top=(8+(i*29)%16)+'px';d.style.background=cols[i%4];d.style.boxShadow='0 0 10px 2px '+cols[i%4];prev.appendChild(d);}
@@ -151,7 +121,7 @@ var nyNow=new Date(),nyYear=(nyNow<new Date(nyNow.getFullYear(),0,8))?nyNow.getF
 var nyYearEl=prevCapodanno.querySelector('.ny-year');if(nyYearEl)nyYearEl.textContent='✦ Buon '+nyYear;
 for(var j=0;j<26;j++){var spark=document.createElement('i');spark.style.left=(5+(j*37)%90)+'%';spark.style.top=(8+(j*29)%58)+'px';spark.style.width=spark.style.height=(j%4===0?'4px':'2px');spark.style.background='#f3d27a';spark.style.boxShadow='0 0 10px 2px rgba(243,210,122,.75)';prevCapodanno.appendChild(spark);}
 
-var selected='normale',password=sessionStorage.getItem('lume-admin-pw')||'';
+var selected='normale';
 
 function postJSON(data){ // no-cors: la risposta è opaca, verifichiamo via JSONP
   return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
@@ -182,56 +152,16 @@ function select(t){
 }
 document.querySelectorAll('.theme').forEach(function(el){el.addEventListener('click',function(){select(el.dataset.theme);});});
 function showPanel(){
-  $('login').classList.add('hidden');$('setup').classList.add('hidden');$('panel').classList.remove('hidden');
+  $('panel').classList.remove('hidden');
   readTheme(function(t){
     $('current').textContent=(t==='natale'||t==='capodanno'||t==='normale')?themeLabel(t):'non raggiungibile (controlla lo script)';
     if(t)select(t);
   });
 }
-$('setup-form').addEventListener('submit',function(e){
-  e.preventDefault();
-  var pw=$('setup-pw').value,pw2=$('setup-pw2').value,btn=$('setup-btn'),msg=$('setup-msg');
-  if(pw.length<8){msg.className='msg err';msg.textContent='Password troppo corta: minimo 8 caratteri.';return;}
-  if(pw!==pw2){msg.className='msg err';msg.textContent='Le due password non coincidono.';return;}
-  btn.disabled=true;msg.className='msg';msg.textContent='Creazione password…';
-  var nonce='s'+Date.now()+Math.floor(Math.random()*1e6);
-  postJSON({action:'setupPassword',password:pw,nonce:nonce}).then(function(){
-    setTimeout(function(){
-      jsonp('action=setupResult&nonce='+nonce,function(d){
-        btn.disabled=false;
-        if(d&&d.ok){password=pw;sessionStorage.setItem('lume-admin-pw',pw);msg.textContent='';showPanel();}
-        else if(d&&d.setupDone){msg.className='msg err';msg.textContent='Password già impostata: usa il login.';$('setup').classList.add('hidden');$('login').classList.remove('hidden');}
-        else{msg.className='msg err';msg.textContent='Non confermato dal server: script aggiornato? Riprova.';}
-      });
-    },700);
-  }).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Errore di rete, riprova.';});
-});
-$('login-form').addEventListener('submit',function(e){
-  e.preventDefault();
-  var pw=$('pw').value,btn=$('login-btn'),msg=$('login-msg');
-  btn.disabled=true;msg.className='msg';msg.textContent='Verifica in corso…';
-  function attempt(n){
-    var nonce='n'+Date.now()+Math.floor(Math.random()*1e6);
-    postJSON({action:'login',password:pw,nonce:nonce}).then(function(){
-      setTimeout(function(){
-        jsonp('action=loginResult&nonce='+nonce,function(d){
-          if(d&&d.ok){btn.disabled=false;password=pw;sessionStorage.setItem('lume-admin-pw',pw);msg.textContent='';showPanel();}
-          else if(d){btn.disabled=false;msg.className='msg err';msg.textContent='Password errata.';}
-          else if(n<3){msg.textContent='Server lento, riprovo… ('+(n+1)+'/3)';attempt(n+1);}
-          else{btn.disabled=false;msg.className='msg err';msg.textContent='Server non raggiungibile: riprova tra poco.';}
-        });
-      },700);
-    }).catch(function(){
-      if(n<3){msg.textContent='Server lento, riprovo… ('+(n+1)+'/3)';setTimeout(function(){attempt(n+1);},1000);}
-      else{btn.disabled=false;msg.className='msg err';msg.textContent='Errore di rete, riprova.';}
-    });
-  }
-  attempt(1);
-});
 $('save-btn').addEventListener('click',function(){
   var btn=$('save-btn'),msg=$('panel-msg');
   btn.disabled=true;msg.className='msg';msg.textContent='Salvataggio…';
-  postJSON({action:'setTheme',password:password,theme:selected}).then(function(){
+  postJSON({action:'setTheme',theme:selected}).then(function(){
     setTimeout(function(){
       readTheme(function(t){
         btn.disabled=false;
@@ -240,26 +170,13 @@ $('save-btn').addEventListener('click',function(){
           $('current').textContent=themeLabel(t);
           msg.className='msg ok';msg.textContent='Fatto: tema "'+themeLabel(t)+'" attivo per tutti i visitatori.';
         }else{
-          msg.className='msg err';msg.textContent='Non confermato dal server: password cambiata o script non aggiornato.';
+          msg.className='msg err';msg.textContent='Non confermato dal server: riprova tra poco.';
         }
       });
     },900);
   }).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Errore di rete, riprova.';});
 });
-$('logout-btn').addEventListener('click',function(){
-  password='';sessionStorage.removeItem('lume-admin-pw');
-  $('panel').classList.add('hidden');$('login').classList.remove('hidden');$('pw').value='';
-});
-(function(){var m0=$('login-msg');if(m0&&!password){m0.className='msg';m0.textContent='Connessione al server…';}})();
-jsonp('action=adminStatus',function(d){
-  var mInit=$('login-msg');if(mInit&&mInit.textContent==='Connessione al server…')mInit.textContent='';
-  if(d&&d.setupDone===false){
-    password='';sessionStorage.removeItem('lume-admin-pw');
-    $('setup').classList.remove('hidden');
-  }else if(password){showPanel();}
-  else{$('login').classList.remove('hidden');
-    if(!d){var m=$('login-msg');m.className='msg err';m.textContent='Server non raggiungibile: riprova tra poco.';}}
-});
+showPanel();
 select('normale');
 })();
 </script>
