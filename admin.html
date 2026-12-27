@@ -203,7 +203,7 @@ $('save-btn').addEventListener('click',function(){
 // Password admin: nel codice c'è solo l'impronta SHA-256, mai la password.
 // Se l'impronta è vuota, l'admin chiede di crearla e mostra il codice da
 // mandare a fra per fissarla nel sito.
-var ADMIN_HASH='';
+var ADMIN_HASH='3fcf4d265f8fa06f81ee9216e95679ffeb479dcdd8c8590c6328519306a23a4d';
 function sha256hex(txt){
   return crypto.subtle.digest('SHA-256',new TextEncoder().encode('lume-admin::'+txt)).then(function(buf){
     return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
