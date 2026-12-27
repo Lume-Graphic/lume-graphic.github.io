@@ -1699,6 +1699,19 @@ html[data-lume-theme="capodanno"] .btn-wa,html[data-lume-theme="capodanno"] .wel
 html[data-lume-theme="normale"] .nav-bubble{border-color:rgba(255,225,170,.5)}
 header{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
 </style>
+<style id="copy-underline">
+.u{text-decoration:underline;text-decoration-color:rgba(243,210,122,.85);text-decoration-thickness:2px;text-underline-offset:5px}
+html[data-lume-theme="natale"] .u{text-decoration-color:rgba(230,57,70,.9)}
+button,.vet-tab,input[type="submit"],a.btn{
+ border-radius:999px!important;border:1px solid rgba(255,225,170,.5)!important;
+ background:linear-gradient(180deg,rgba(255,220,160,.26),rgba(255,190,100,.10) 55%,rgba(255,170,80,.16))!important;
+ color:#fff7e6!important;backdrop-filter:blur(10px) saturate(1.6);-webkit-backdrop-filter:blur(10px) saturate(1.6);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -7px 12px rgba(255,180,90,.15),0 10px 26px rgba(0,0,0,.4)!important;
+ transition:transform .35s cubic-bezier(.3,1.4,.4,1)}
+button:active,.vet-tab:active{transform:scale(.97)}
+.vet-tab.active{background:linear-gradient(180deg,rgba(255,226,170,.45),rgba(255,200,110,.22))!important;color:#2a1c08!important}
+.wa-fixed{background:linear-gradient(180deg,rgba(120,255,170,.5),rgba(37,211,102,.55))!important;backdrop-filter:blur(8px) saturate(1.6);border:1px solid rgba(200,255,220,.6)!important}
+</style>
 </head>
 <body>
 <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
@@ -1714,7 +1727,7 @@ header{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14p
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div>
 <h1>La gente passa davanti al tuo locale ogni giorno. <em>Falla fermare</em>.</h1>
-<p class="hero-sub">Locandine, menu, post, loghi e siti web per bar e locali a Napoli. La prima idea te la facciamo vedere gratis: se non ti fa dire «wow», non paghi niente.</p>
+<p class="hero-sub">Locandine, menu, post, loghi e siti web per bar e locali a Napoli. La prima idea te la facciamo vedere gratis: se non ti fa dire «wow», <span class="u">non paghi niente</span>.</p>
 
 </div><div class="hero-visual">
 <div class="arch-wrap">
@@ -1742,10 +1755,10 @@ header{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14p
 </div></div></div></section>
 
 <section class="trust"><div class="wrap trust-in reveal">
-<div><b>Prima idea gratuita</b><span>Prima la guardi. Poi, solo se ti piace, paghi. Il rischio è nostro, non tuo.</span></div>
-<div><b>Il prezzo lo sai prima</b><span>Un totale solo, detto prima di iniziare. Dopo non cambia. Mai.</span></div>
-<div><b>Pronto in 48 ore</b><span>La serata è sabato? La grafica è pronta prima. Per i siti, tempi chiari da subito.</span></div>
-<div><b>Risposta entro 1 ora</b><span>Niente segreterie: ti risponde chi disegnerà così.</span></div>
+<div><b>Prima idea gratuita</b><span><span class="u">Prima la guardi</span>. Poi, solo se ti piace, paghi. <span class="u">Il rischio è nostro, non tuo</span>.</span></div>
+<div><b><span class="u">Il prezzo lo sai prima</span></b><span>Un totale solo, detto prima di iniziare. Dopo non cambia. Mai.</span></div>
+<div><b><span class="u">Pronto in 48 ore</span></b><span>La serata è sabato? La grafica è pronta prima. Per i siti, tempi chiari da subito.</span></div>
+<div><b><span class="u">Risposta entro 1 ora</span></b><span>Niente segreterie: ti risponde chi disegnerà così.</span></div>
 </div></section>
 <section class="welcome"><div class="wrap"><div class="collage reveal">
 <figure class="c-pizza"><img src="foto-pizza.jpg" alt="Pizza napoletana appena sfornata davanti al forno a legna" loading="lazy" decoding="async"><figcaption>Pizzerie</figcaption></figure>
@@ -1938,7 +1951,7 @@ html[data-lume-theme="natale"] .terms-accept:not(:disabled){background:repeating
     <li><strong>2 giri di modifiche inclusi</strong>. Se serve altro, lo concordiamo prima: mai a sorpresa.</li>
     <li><strong>Stampa esclusa:</strong> ti diamo i file già pronti, da stampare dove vuoi tu.</li>
     <li><strong>Pagamento e modalità</strong> concordati prima di iniziare, in modo semplice.</li>
-    <li><strong>Portfolio:</strong> bozze indicative del nostro stile, non lavori commissionati da clienti.</li>
+    <li><strong>Portfolio:</strong> <span class="u">bozze indicative</span> del nostro stile, non lavori commissionati da clienti.</li>
     <li><strong>Contatti:</strong> email e WhatsApp. Su WhatsApp rispondiamo entro 1 ora, noi in persona.</li>
     <li><strong>Privacy:</strong> i dati del modulo servono solo a risponderti. Nient’altro.</li>
    </ul>
