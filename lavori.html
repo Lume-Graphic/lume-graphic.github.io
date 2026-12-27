@@ -1027,7 +1027,7 @@ function ensureCapodannoCountdown(root){
  if(!window.__lumeNyTimer){window.__lumeNyTimer=setInterval(function(){
   document.querySelectorAll('.lume-ny-countdown').forEach(function(el){el.textContent=lumeCountdownText();});
   document.querySelectorAll('.lume-discount-badge').forEach(function(el){
-   if(document.documentElement.getAttribute('data-lume-theme')==='capodanno')el.textContent='✦ Buon '+lumeNewYearInfo().year+' · Prima idea Il resto lo decidi tu. per Capodanno';
+   if(document.documentElement.getAttribute('data-lume-theme')==='capodanno')el.textContent='✦ Buon '+lumeNewYearInfo().year+' · Prima idea gratuita per Capodanno';
   });
  },60000);}
 }
@@ -1745,7 +1745,7 @@ html[data-lume-theme="capodanno"] .lume-sparkles{display:block}
 .lume-sparkles i:nth-child(3n){width:2px;height:2px}.lume-sparkles i:nth-child(5n){width:4px;height:4px}
 @keyframes lumeSparkle{from{opacity:.14;transform:scale(.72)}to{opacity:.78;transform:scale(1.18)}}
 @media(prefers-reduced-motion:reduce){.lume-sparkles{display:none!important}.lume-sparkles i{animation:none}}
-/* CTA mobile seria: prima idea Il resto lo decidi tu., senza coprire WhatsApp/musica */
+/* CTA mobile seria: prima idea gratuita, senza coprire WhatsApp/musica */
 .lume-idea-cta{display:none}
 @media(max-width:760px){
  html{scroll-padding-bottom:104px}
@@ -1799,7 +1799,7 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 <section class="section alt works-page" id="lavori"><div class="wrap">
 <div class="works-intro reveal"><h1>Immagina così, <em>così</em></h1>
 
-<p class="disclaimer">Te lo diciamo chiaro: sono <strong>bozze indicative</strong> del nostro stile, fatte su locali veri di Napoli. <strong>Non sono lavori commissionati</strong> Il prossimo nome su una grafica così può essere il tuo.</p>
+<p class="disclaimer">Te lo diciamo chiaro: sono <strong>bozze indicative</strong> del nostro stile, fatte su locali veri di Napoli. <strong>Non sono lavori commissionati</strong>. Il prossimo nome su una grafica così può essere il tuo.</p>
 </div>
 <style>
 .lw-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;margin-top:44px}
@@ -1876,7 +1876,7 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 <div class="lw-info"><div><h5>Dove siamo</h5><p>Vico Sergente Maggiore<br>Quartieri Spagnoli, Napoli<br>Metro Toledo a 3 minuti</p></div><div><h5>Orari e prenotazioni</h5><p>Tutti i giorni 12:00–15:00 · 19:00–23:00<br>Prenota su WhatsApp, ti rispondiamo subito.<br>Gruppi e cene private su richiesta.</p></div></div>
 <div class="lw-foot"><span>© Il Gobbetto — Osteria napoletana</span><span>Privacy · Cookie</span><span>Sito realizzato da LUME</span></div>
 </div></div></div>
-<div class="lw-cap"><h3>E questo è il tuo sito, dal telefono di un cliente</h3><span>Sito web</span></div>
+<div class="lw-cap"><h3>E questo è il tuo sito, come lo vede un cliente</h3><span>Sito web</span></div>
 </div></div>
 </div></section>
 
@@ -1884,7 +1884,7 @@ html[data-lume-theme="capodanno"] .lume-discount-badge{box-shadow:0 10px 28px rg
 
 <section class="contact works-contact"><div class="wrap reveal">
 <h2>Vuoi vederlo con <em>il tuo nome?</em></h2>
-<div class="works-actions"><a class="btn-wa" href="contatti.html">Prima idea Il resto lo decidi tu.</a></div>
+<div class="works-actions"><a class="btn-wa" href="contatti.html">Prima idea gratuita</a></div>
 </div></section>
 </main>
 <footer><div class="wrap footer-in">
