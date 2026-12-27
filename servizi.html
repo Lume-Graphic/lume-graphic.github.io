@@ -1965,5 +1965,24 @@ nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',functio
 addEventListener('resize',function(){move(active())});}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();})();
 </script>
+<style id="page-transitions">
+@keyframes pageIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes pageInL{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+main{animation:pageIn .55s cubic-bezier(.22,.9,.3,1) both}
+main.from-left{animation-name:pageInL}
+main.leaving-r{opacity:0;transform:translateX(-46px);transition:opacity .28s ease,transform .28s cubic-bezier(.5,0,.8,.4)}
+main.leaving-l{opacity:0;transform:translateX(46px);transition:opacity .28s ease,transform .28s cubic-bezier(.5,0,.8,.4)}
+@media(prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+<script>
+(function(){var order=['index.html','lavori.html','servizi.html','contatti.html'];
+try{var d=sessionStorage.getItem('lume-dir');if(d==='l'){var m=document.querySelector('main');if(m)m.classList.add('from-left')}}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest('header nav a');if(!a)return;
+var cur=order.indexOf(location.pathname.split('/').pop()||'index.html');
+var nxt=order.indexOf((a.getAttribute('href')||'').split('/').pop());
+if(cur<0||nxt<0||cur===nxt)return;
+var dir=nxt>cur?'r':'l';try{sessionStorage.setItem('lume-dir',dir)}catch(err){}
+var main=document.querySelector('main');if(main)main.classList.add(dir==='r'?'leaving-r':'leaving-l');},true);})();
+</script>
 </body>
 </html>
