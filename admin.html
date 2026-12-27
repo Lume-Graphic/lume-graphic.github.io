@@ -83,7 +83,19 @@ kbd{background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-
     <a class="back-site" href="index.html">← Torna al sito</a>
   </div>
 
-  <section id="panel">
+    <section id="login">
+    <h1 id="login-title">Area admin</h1>
+    <p id="login-sub">Inserisci la password per gestire il tema del sito.</p>
+    <form id="login-form">
+      <label for="pw">Password admin</label>
+      <input type="password" id="pw" autocomplete="current-password" placeholder="La tua password" required>
+      <button class="btn" id="login-btn" type="submit">Entra</button>
+      <div class="msg" id="login-msg" role="status"></div>
+    </form>
+    <p class="hint">Scorciatoia da PC: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (Mac: <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>)</p>
+  </section>
+
+<section id="panel" class="hidden">
     <h1>Tema del sito</h1>
     <p>Scegli il tema: verrà applicato a tutte le pagine, per tutti.</p>
     <div class="state">Tema attuale sul sito: <b id="current">…</b></div>
@@ -187,7 +199,37 @@ $('save-btn').addEventListener('click',function(){
     },900);
   }).catch(function(){btn.disabled=false;msg.className='msg err';msg.textContent='Errore di rete, riprova.';});
 });
-showPanel();
+
+// Password admin: nel codice c'è solo l'impronta SHA-256, mai la password.
+// Se l'impronta è vuota, l'admin chiede di crearla e mostra il codice da
+// mandare a fra per fissarla nel sito.
+var ADMIN_HASH='';
+function sha256hex(txt){
+  return crypto.subtle.digest('SHA-256',new TextEncoder().encode('lume-admin::'+txt)).then(function(buf){
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  });
+}
+if(!ADMIN_HASH){
+  $('login-title').textContent='Crea la password admin';
+  $('login-sub').textContent='Scegli la password che vuoi: ti mostro un codice da mandare a fra, la password non esce da questa pagina.';
+  $('login-btn').textContent='Crea codice';
+}
+$('login-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var pw=$('pw').value,msg=$('login-msg');
+  sha256hex(pw).then(function(h){
+    if(!ADMIN_HASH){
+      msg.className='msg ok';
+      msg.innerHTML='Codice da mandare a fra:<br><b style="word-break:break-all;user-select:all">'+h+'</b>';
+    }else if(h===ADMIN_HASH){
+      try{sessionStorage.setItem('lume-admin-ok','1');}catch(err){}
+      $('login').classList.add('hidden');showPanel();
+    }else{
+      msg.className='msg err';msg.textContent='Password errata.';
+    }
+  });
+});
+if(ADMIN_HASH&&sessionStorage.getItem('lume-admin-ok')==='1'){$('login').classList.add('hidden');showPanel();}
 select('normale');
 })();
 </script>
