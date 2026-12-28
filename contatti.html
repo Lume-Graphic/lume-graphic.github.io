@@ -1755,7 +1755,15 @@ if(t!=='pasqua')return;document.documentElement.setAttribute('data-lume-theme','
 [['pasqua-coniglio.png','pasqua-deco pasqua-coniglio'],['pasqua-cestello.png','pasqua-deco pasqua-cestello'],['pasqua-uovo-cioccolato.png','pasqua-deco pasqua-uovo']].forEach(function(a){var i=document.createElement('img');i.src=a[0];i.className=a[1];i.alt='';document.body.appendChild(i)});
 document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&/Sconto (Feste|di Natale)/.test(e.textContent))e.textContent='Sconto di Pasqua −30% sul preventivo'});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,350)});else setTimeout(go,350);})();
-</script></head>
+</script><style id="pasqua-deep">
+html[data-lume-theme="pasqua"] .btn-wa,html[data-lume-theme="pasqua"] .wa-write,html[data-lume-theme="pasqua"] .welcome-btn,html[data-lume-theme="pasqua"] button[type=submit],html[data-lume-theme="pasqua"] .cta{
+background:linear-gradient(135deg,rgba(255,183,213,.34),rgba(168,230,207,.22))!important;border:1px solid rgba(255,220,235,.55)!important;color:#fff7fa!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}
+html[data-lume-theme="pasqua"] .nav-bubble{background:linear-gradient(135deg,rgba(255,183,213,.30),rgba(168,230,207,.20))!important;border:1px solid rgba(255,220,235,.5)!important}
+html[data-lume-theme="pasqua"] nav a.active,html[data-lume-theme="pasqua"] nav a:hover{color:#ffb7d5!important}
+html[data-lume-theme="pasqua"] .badge,html[data-lume-theme="pasqua"] [class*=discount],html[data-lume-theme="pasqua"] [class*=sconto]{border-color:rgba(255,183,213,.55)!important}
+html[data-lume-theme="pasqua"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+background:radial-gradient(circle 3px at 8% 18%,#ffb7d5 98%,transparent),radial-gradient(circle 3px at 92% 24%,#a8e6cf 98%,transparent),radial-gradient(circle 2.5px at 18% 72%,#c9b8ff 98%,transparent),radial-gradient(circle 3px at 84% 68%,#ffe29a 98%,transparent),radial-gradient(circle 2.5px at 50% 10%,#ffb7d5 98%,transparent),radial-gradient(circle 2.5px at 36% 88%,#a8e6cf 98%,transparent),radial-gradient(circle 3px at 66% 84%,#ffb7d5 98%,transparent)}
+</style></head>
 <body>
 <header id="header"><div class="wrap header-in">
 <a class="brand" href="index.html" aria-label="LUME Studio Creativo"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lc"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lc)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><span><span class="brand-name">LUME</span><span class="brand-sub">Studio Creativo</span></span></a>
