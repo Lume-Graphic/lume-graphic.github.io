@@ -52,7 +52,7 @@ html[data-lume-theme="pasqua"] .u{text-decoration-color:#a8e6cf!important}
 var t=q||document.documentElement.getAttribute('data-lume-theme');
 if(t!=='pasqua')return;document.documentElement.setAttribute('data-lume-theme','pasqua');
 [['pasqua-coniglio.png','pasqua-deco pasqua-coniglio'],['pasqua-cestello.png','pasqua-deco pasqua-cestello'],['pasqua-uovo-cioccolato.png','pasqua-deco pasqua-uovo']].forEach(function(a){var i=document.createElement('img');i.src=a[0];i.className=a[1];i.alt='';document.body.appendChild(i)});
-document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&/Sconto (Feste|di Natale)/.test(e.textContent))e.textContent='Sconto di Pasqua −30% sul preventivo'});}
+document.querySelectorAll('img').forEach(function(i){if(/logo-definitivo/.test(i.src))i.src='logo-pasqua.png'});document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&/Sconto (Feste|di Natale)/.test(e.textContent))e.textContent='Sconto di Pasqua −30% sul preventivo'});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,350)});else setTimeout(go,350);})();
 </script><style id="pasqua-deep">
 html[data-lume-theme="pasqua"] .btn-wa,html[data-lume-theme="pasqua"] .wa-write,html[data-lume-theme="pasqua"] .welcome-btn,html[data-lume-theme="pasqua"] button[type=submit],html[data-lume-theme="pasqua"] .cta{
