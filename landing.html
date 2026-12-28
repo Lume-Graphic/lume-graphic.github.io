@@ -53,7 +53,7 @@ var t=q||document.documentElement.getAttribute('data-lume-theme');
 if(t!=='pasqua')return;document.documentElement.setAttribute('data-lume-theme','pasqua');
 [['pasqua-coniglio.png','pasqua-deco pasqua-coniglio'],['pasqua-cestello.png','pasqua-deco pasqua-cestello'],['pasqua-uovo-cioccolato.png','pasqua-deco pasqua-uovo']].forEach(function(a){var i=document.createElement('img');i.src=a[0];i.className=a[1];i.alt='';if(!document.querySelector('.'+a[1].split(' ')[1]))document.body.appendChild(i)});
 document.querySelectorAll('img').forEach(function(i){if(/logo-/.test(i.src)&&!/pasqua/.test(i.src))i.src='logo-pasqua.png'});document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&/Sconto (Feste|di Natale)/.test(e.textContent))e.textContent='Sconto di Pasqua −30% sul preventivo'});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,100);setTimeout(go,600);setTimeout(go,1500);new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true})});else setTimeout(go,100);setTimeout(go,600);setTimeout(go,1500);new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});})();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,100);setTimeout(go,600);setTimeout(go,1500);setInterval(go,2000);new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true})});else setTimeout(go,100);setTimeout(go,600);setTimeout(go,1500);setInterval(go,2000);new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true});})();
 </script><style id="pasqua-deep">
 html[data-lume-theme="pasqua"] .btn-wa,html[data-lume-theme="pasqua"] .wa-write,html[data-lume-theme="pasqua"] .welcome-btn,html[data-lume-theme="pasqua"] button[type=submit],html[data-lume-theme="pasqua"] .cta{
 background:linear-gradient(135deg,rgba(255,183,213,.34),rgba(168,230,207,.22))!important;border:1px solid rgba(255,220,235,.55)!important;color:#fff7fa!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6)}
@@ -85,8 +85,8 @@ background:radial-gradient(circle 3px at 8% 18%,#ffb7d5 98%,transparent),radial-
 <script>
 (function(){var q=new URLSearchParams(location.search).get('tema');
 function set(t){if(!['normale','natale','capodanno','pasqua'].includes(t))return;document.documentElement.dataset.lumeTheme=t;
-document.getElementById('logo').src=t==='natale'?'logo-natale.png':'logo-definitivo-mark.png';
-document.getElementById('badge').textContent=t==='natale'?'Sconto di Natale −30% sul preventivo':'Sconto Feste −30% sul preventivo';}
+document.getElementById('logo').src=t==='natale'?'logo-natale.png':(t==='pasqua'?'logo-pasqua.png':'logo-definitivo-mark.png');
+document.getElementById('badge').textContent=t==='natale'?'Sconto di Natale −30% sul preventivo':(t==='pasqua'?'Sconto di Pasqua −30% sul preventivo':'Sconto Feste −30% sul preventivo');}
 if(q){set(q);return}
 fetch('https://countapi.mileshilliard.com/api/v1/get/lume_tema_sito').then(r=>r.json()).then(d=>set(['normale','natale','capodanno','pasqua'][d.value]||'capodanno')).catch(()=>set('capodanno'));})();
 </script>
