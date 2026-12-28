@@ -1293,7 +1293,7 @@ if(!qs){
  fetch('https://countapi.mileshilliard.com/api/v1/get/lume_tema_sito',{cache:'no-store'})
   .then(function(r){return r.json();})
   .then(function(d){
-   var t=(d&&d.value===1)?'natale':((d&&d.value===2)?'capodanno':((d&&d.value===0)?'normale':null));
+   var t=(d&&d.value===1)?'natale':((d&&d.value===2)?'capodanno':((d&&d.value===3)?'pasqua':((d&&d.value===0)?'normale':null)));
    if(t){doneTheme=true;apply(t);}else themeFromGoogle();
   })
   .catch(themeFromGoogle);
@@ -1736,7 +1736,26 @@ input,textarea,select{border-radius:11px!important}
  .btn-wa:hover,.wa-write:hover,.welcome-btn:hover,button[type=submit]:hover,.cta:hover{transform:translateY(-2px);filter:brightness(1.12)}
  .nav-bubble{backdrop-filter:blur(16px) saturate(1.8)!important;-webkit-backdrop-filter:blur(16px) saturate(1.8)!important}
 }
-</style></head>
+</style><style id="tema-pasqua">
+html[data-lume-theme="pasqua"]{--bg:#17121a;--bg2:#1f1822;--panel:#241c28;--line:rgba(242,181,68,.34)}
+html[data-lume-theme="pasqua"] body{background:radial-gradient(900px 520px at 85% -10%,rgba(255,183,213,.30),transparent 60%),radial-gradient(760px 480px at 5% 0%,rgba(168,230,207,.22),transparent 58%),radial-gradient(600px 400px at 50% 110%,rgba(201,184,255,.18),transparent),linear-gradient(180deg,#1a1420,#17121a 55%,#100c14)!important}
+html[data-lume-theme="pasqua"] header{background:rgba(23,18,26,.96)!important;border-bottom:1px solid rgba(242,181,68,.4)}
+html[data-lume-theme="pasqua"] h1 em,html[data-lume-theme="pasqua"] h2 em{color:#ffb7d5!important}
+html[data-lume-theme="pasqua"] .u{text-decoration-color:#a8e6cf!important}
+.pasqua-deco{position:fixed;z-index:1;pointer-events:none;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45))}
+.pasqua-coniglio{left:8px;bottom:86px;width:150px}
+.pasqua-cestello{right:8px;bottom:86px;width:150px}
+.pasqua-uovo{right:14px;top:84px;width:92px}
+@media(max-width:700px){.pasqua-coniglio,.pasqua-cestello{width:92px;bottom:150px}.pasqua-uovo{width:62px;top:76px}}
+</style>
+<script>
+(function(){function go(){var q=new URLSearchParams(location.search).get('tema');
+var t=q||document.documentElement.getAttribute('data-lume-theme');
+if(t!=='pasqua')return;document.documentElement.setAttribute('data-lume-theme','pasqua');
+[['pasqua-coniglio.png','pasqua-deco pasqua-coniglio'],['pasqua-cestello.png','pasqua-deco pasqua-cestello'],['pasqua-uovo-cioccolato.png','pasqua-deco pasqua-uovo']].forEach(function(a){var i=document.createElement('img');i.src=a[0];i.className=a[1];i.alt='';document.body.appendChild(i)});
+document.querySelectorAll('*').forEach(function(e){if(e.children.length===0&&/Sconto (Feste|di Natale)/.test(e.textContent))e.textContent='Sconto di Pasqua −30% sul preventivo'});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,350)});else setTimeout(go,350);})();
+</script></head>
 <body>
 <header id="header"><div class="wrap header-in">
 <a class="brand" href="index.html" aria-label="LUME Studio Creativo"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="lc"><rect x="2" y="2" width="44" height="44" rx="6"/></clipPath></defs><rect x="2" y="2" width="44" height="44" rx="6" fill="#c9a24b"/><g clip-path="url(#lc)"><polygon points="29.7,0 48,0 48,18.3" fill="#dec17c"/></g><path d="M10.5 11h9.6v13.8l4.1 4.1h15.1v9.9H10.5z" fill="#12100d"/></svg><span><span class="brand-name">LUME</span><span class="brand-sub">Studio Creativo</span></span></a>
