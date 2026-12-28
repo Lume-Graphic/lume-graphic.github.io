@@ -1727,7 +1727,18 @@ footer button,.terms-open,.footer-terms{background:none!important;border:none!im
 input,textarea,select{border-radius:11px!important}
 .countdown,.hero-badge,.discount-badge{border-radius:10px!important}
 </style>
-</head>
+
+<style id="glass-pc">
+@media(min-width:900px){
+ .btn-wa,.wa-write,.welcome-btn,button[type=submit],.lume-cta-mobile,.cta-mobile,.cta{
+  backdrop-filter:blur(18px) saturate(1.7)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7)!important;
+  border:1px solid rgba(255,224,160,.45)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -10px 22px rgba(0,0,0,.18),0 14px 36px rgba(0,0,0,.38)!important;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,filter .35s!important}
+ .btn-wa:hover,.wa-write:hover,.welcome-btn:hover,button[type=submit]:hover,.cta:hover{transform:translateY(-2px);filter:brightness(1.12)}
+ .nav-bubble{backdrop-filter:blur(16px) saturate(1.8)!important;-webkit-backdrop-filter:blur(16px) saturate(1.8)!important}
+}
+</style></head>
 <body>
 <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
 <div class="welcome-card">
