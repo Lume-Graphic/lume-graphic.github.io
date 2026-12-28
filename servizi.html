@@ -724,7 +724,7 @@ function updateFavicon(t){
  link.href=href;
  old.parentNode.replaceChild(link,old);
 }
-function apply(t){t=(t==='natale'||t==='capodanno')?t:'normale';currentTheme=t;document.documentElement.setAttribute('data-lume-theme',t);updateFavicon(t);if(t!=='natale'&&window.__lumeMusicStop)window.__lumeMusicStop();try{localStorage.setItem(KEY,t)}catch(e){}
+function apply(t){t=(t==='natale'||t==='capodanno'||t==='pasqua')?t:'normale';currentTheme=t;document.documentElement.setAttribute('data-lume-theme',t);updateFavicon(t);if(t!=='natale'&&window.__lumeMusicStop)window.__lumeMusicStop();try{localStorage.setItem(KEY,t)}catch(e){}
  if(document.readyState==='loading'){
   if(!domApplyQueued){domApplyQueued=true;document.addEventListener('DOMContentLoaded',function(){domApplyQueued=false;applyPhotos(currentTheme);applyPrices(currentTheme);if(currentTheme==='natale')decorate();else if(currentTheme==='capodanno')decorateCapodanno();});}
  }else{applyPhotos(t);applyPrices(t);if(t==='natale')decorate();else if(t==='capodanno')decorateCapodanno();}
@@ -1174,7 +1174,7 @@ function snow(){
  }
  requestAnimationFrame(tick);
 }
-// tema immediato da cache o anteprima ?tema=natale|capodanno|normale
+// tema immediato da cache o anteprima ?tema=natale|capodanno|pasqua|normale
 var qs=new URLSearchParams(location.search).get('tema');
 var cached=null;try{cached=localStorage.getItem(KEY)}catch(e){}
 apply(qs||cached||'normale');
