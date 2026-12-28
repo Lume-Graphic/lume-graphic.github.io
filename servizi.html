@@ -1994,7 +1994,7 @@ var cur=order.indexOf(location.pathname.split('/').pop()||'index.html');
 var nxt=order.indexOf((a.getAttribute('href')||'').split('/').pop());
 if(cur<0||nxt<0||cur===nxt)return;
 var dir=nxt>cur?'r':'l';try{sessionStorage.setItem('lume-dir',dir)}catch(err){}
-var main=document.querySelector('main');if(main)main.classList.add(dir==='r'?'leaving-r':'leaving-l');},true);})();
+var main=document.querySelector('main');if(main)main.classList.add(dir==='r'?'leaving-r':'leaving-l');e.preventDefault();e.stopImmediatePropagation();var href=a.href;setTimeout(function(){location.href=href},640);},true);})();
 </script>
 <style id="welcome-anim">
 .welcome-overlay.closing{opacity:0;transition:opacity .6s ease!important}
